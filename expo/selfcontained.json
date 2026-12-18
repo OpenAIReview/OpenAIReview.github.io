@@ -1,0 +1,655 @@
+{
+"WassersteinDRO_Duality_empiricalDistribution--p2m": {
+"ok": true
+},
+"PlugInRisk_empiricalMeasure--p2m": {
+"ok": true
+},
+"SubsampVB_Consist_Empirical--p2m": {
+"ok": true
+},
+"PersuadeFly_empiricalDist--p2m": {
+"ok": true
+},
+"WassersteinDRO_Guarantees_empiricalDistribution--p2m": {
+"ok": true
+},
+"WassersteinDRO_Regularization_empiricalDistribution--p2m": {
+"ok": true
+},
+"WassersteinDRO_ConvexLossP1_empirical--p2m": {
+"ok": true
+},
+"RegimeDRCVaR_empiricalMeasure--p2m": {
+"ok": true
+},
+"SampleComplexityRL_Exploration_Empirical--p2m": {
+"ok": true
+},
+"AubinLipschitz_effDom--p2m": {
+"ok": true
+},
+"DiscreteConvex_AlgorithmsC_DomR--p2m": {
+"ok": true
+},
+"DualityStability_StrongDuality_Supplement_EffectiveDomains--p2m": {
+"ok": false,
+"why": "Conjugate g* defined only by reference (2.5); equation numbers and Program unexplained"
+},
+"EthierKurtz_itoStepSum--p2m": {
+"ok": false,
+"why": "Process, integrand, partition not specified; no formula"
+},
+"EthierKurtz_itoStepSum--gen-formal": {
+"ok": true
+},
+"EthierKurtz_itoStepSum--gen-intuition": {
+"ok": true
+},
+"EthierKurtz_itoStepSum--gen-example": {
+"ok": true
+},
+"EthierKurtz_itoStepValue--p2m": {
+"ok": false,
+"why": "Coefficients, partition and function not specified; no formula"
+},
+"EthierKurtz_itoStepValue--gen-formal": {
+"ok": true
+},
+"EthierKurtz_itoStepValue--gen-intuition": {
+"ok": true
+},
+"EthierKurtz_itoStepValue--gen-example": {
+"ok": true
+},
+"RandomGradFree_Nonsmooth_IsMetricProjection--p2m": {
+"ok": true
+},
+"PerspEpi_projC--p2m": {
+"ok": true
+},
+"ConstrSOSP_IsProj--p2m": {
+"ok": true
+},
+"OrabonaOL_OGD_IsEuclideanProj--p2m": {
+"ok": true
+},
+"SolodovSvaiterVI_Alg21_projOnto--p2m": {
+"ok": true
+},
+"PolicyGradTheory_ProjGA_Projection--p2m": {
+"ok": true
+},
+"HOTrap_boxProj--p2m": {
+"ok": true
+},
+"HighDimProb_SparseRecovery_L2Norm--p2m": {
+"ok": true
+},
+"GeomRescale_norm2--p2m": {
+"ok": true
+},
+"MahlerConjecture--p2m": {
+"ok": true
+},
+"MahlerConjecture--gen-formal": {
+"ok": true
+},
+"MahlerConjecture--gen-intuition": {
+"ok": true
+},
+"MahlerConjecture--gen-example": {
+"ok": true
+},
+"Supermodularity_Cooperative_ShapleyValue--p2m": {
+"ok": true
+},
+"MondererShapley_Participation_shapleyOn--p2m": {
+"ok": true
+},
+"WildeQIT_binaryEntropy--p2m": {
+"ok": true
+},
+"SelectiveDPT_H2--p2m": {
+"ok": true
+},
+"EthierKurtz_HasBrownianItoIntegral--p2m": {
+"ok": false,
+"why": "Relation's objects and conditions unspecified; vague description only"
+},
+"EthierKurtz_HasBrownianItoIntegral--gen-formal": {
+"ok": true
+},
+"EthierKurtz_HasBrownianItoIntegral--gen-intuition": {
+"ok": true
+},
+"EthierKurtz_HasBrownianItoIntegral--gen-example": {
+"ok": true
+},
+"MasulloRH_RegularizedTrace--p2m": {
+"ok": true
+},
+"MasulloRH_RegularizedTrace--gen-formal": {
+"ok": true
+},
+"MasulloRH_RegularizedTrace--gen-intuition": {
+"ok": true
+},
+"MasulloRH_RegularizedTrace--gen-role": {
+"ok": true
+},
+"MasulloRH_RegularizedTrace--gen-example": {
+"ok": true
+},
+"MasulloRH_RationalTrace--p2m": {
+"ok": false,
+"why": "Objects only named, no formulas; Masullo theorem referenced"
+},
+"MasulloRH_RationalTrace--gen-formal": {
+"ok": true
+},
+"MasulloRH_RationalTrace--gen-intuition": {
+"ok": true
+},
+"MasulloRH_RationalTrace--gen-role": {
+"ok": true
+},
+"MasulloRH_RationalTrace--gen-example": {
+"ok": true
+},
+"ConnesRZ_weil_defs--p2m": {
+"ok": true
+},
+"ConnesRZ_weil_defs--gen-formal": {
+"ok": true
+},
+"ConnesRZ_weil_defs--gen-intuition": {
+"ok": true
+},
+"ConnesRZ_weil_defs--gen-role": {
+"ok": true
+},
+"ConnesRZ_weil_defs--gen-example": {
+"ok": true
+},
+"Zeta23_Tail--p2m": {
+"ok": false,
+"why": "Uses undefined A, G, L, T, a, C_1, X, A_0, φ, Defs.lean"
+},
+"Zeta23_Tail--gen-formal": {
+"ok": false,
+"why": "Undefined L, T_0, P.d, τ_k, φ̂, γ_ρ, N(t,t+1)"
+},
+"Zeta23_Tail--gen-role": {
+"ok": false,
+"why": "Undefined K, C_1, X, A_0, E, a, L, Assembly.TailInputs"
+},
+"Zeta23_Tail--gen-example": {
+"ok": false,
+"why": "Undefined L, C_1, grid τ_k, φ̂, sub-lemmas"
+},
+"Zeta23_Assembly_Inputs--p2m": {
+"ok": false,
+"why": "Undefined Z, P, A, E, s_1, s_2, N_on, a, L, prop:block"
+},
+"Zeta23_Assembly_Inputs--gen-formal": {
+"ok": false,
+"why": "ZeroConfig, Params, P.hat, Az, s_1, s_2, N_on undefined"
+},
+"Zeta23_Assembly_Inputs--gen-intuition": {
+"ok": false,
+"why": "Matrices A, E, s_1, s_2, N(I'), a, L undefined"
+},
+"Zeta23_Assembly_Inputs--gen-role": {
+"ok": false,
+"why": "Relies on undefined files, matrices, s_1, s_2, N_on, a, L"
+},
+"Zeta23_Assembly_Inputs--gen-example": {
+"ok": false,
+"why": "s_1, s_2, N(I'), a, L, matrices undefined"
+},
+"Zeta23_Defs--p2m": {
+"ok": false,
+"why": "ZeroConfig and taper data only named, not defined"
+},
+"Zeta23_Defs--gen-formal": {
+"ok": false,
+"why": "mu, PiX, PX, nuX, taper data, N_0 variants undefined"
+},
+"Zeta23_Defs--gen-intuition": {
+"ok": false,
+"why": "Densities, taper parameters, counting variants N_0 etc. undefined"
+},
+"Zeta23_Defs--gen-role": {
+"ok": false,
+"why": "ZeroConfig, Z.N, mu, PiX, nuX, TaperProfile, Params undefined"
+},
+"Zeta23_LinAlg_HermitianPosPart--p2m": {
+"ok": true
+},
+"Zeta23_LinAlg_HermitianPosPart--gen-formal": {
+"ok": true
+},
+"Zeta23_LinAlg_HermitianPosPart--gen-intuition": {
+"ok": true
+},
+"Zeta23_LinAlg_HermitianPosPart--gen-role": {
+"ok": true
+},
+"Zeta23_LinAlg_HermitianPosPart--gen-example": {
+"ok": true
+},
+"Zeta23_LinAlg_PosIndex--p2m": {
+"ok": true
+},
+"Zeta23_LinAlg_PosIndex--gen-formal": {
+"ok": true
+},
+"Zeta23_LinAlg_PosIndex--gen-intuition": {
+"ok": true
+},
+"Zeta23_LinAlg_PosIndex--gen-role": {
+"ok": true
+},
+"Zeta23_LinAlg_PosIndex--gen-example": {
+"ok": true
+},
+"Zeta23_LinAlg_Sylvester--p2m": {
+"ok": true
+},
+"Zeta23_LinAlg_Sylvester--gen-formal": {
+"ok": true
+},
+"Zeta23_LinAlg_Sylvester--gen-intuition": {
+"ok": true
+},
+"Zeta23_LinAlg_Sylvester--gen-role": {
+"ok": true
+},
+"Zeta23_LinAlg_Sylvester--gen-example": {
+"ok": true
+},
+"Zeta23_LinAlg_VonNeumann--p2m": {
+"ok": true
+},
+"Zeta23_LinAlg_VonNeumann--gen-formal": {
+"ok": true
+},
+"Zeta23_LinAlg_VonNeumann--gen-intuition": {
+"ok": true
+},
+"Zeta23_LinAlg_VonNeumann--gen-role": {
+"ok": true
+},
+"Zeta23_LinAlg_VonNeumann--gen-example": {
+"ok": true
+},
+"Zeta23_Tail_Basic--p2m": {
+"ok": false,
+"why": "T₀ value, l, eq:D0, eq:Gdef, prop:tail referenced without definition"
+},
+"Zeta23_Tail_Basic--gen-formal": {
+"ok": true
+},
+"Zeta23_Tail_Basic--gen-intuition": {
+"ok": true
+},
+"Zeta23_Tail_Basic--gen-example": {
+"ok": true
+},
+"Zeta23_Tail_RankOne--p2m": {
+"ok": false,
+"why": "u_ρ, τ_k, tail matrix E, θ, eq/prop labels undefined"
+},
+"FlexRigidity_traceNorm--p2m": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_EulerMaclaurin--p2m": {
+"ok": true
+},
+"EulerMaclaurin_defs--p2m": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_Sobolev--p2m": {
+"ok": true
+},
+"PrimeNumberTheoremAnd_Sobolev--p2m": {
+"ok": false,
+"why": "No mathematical content; only vague reference to other development"
+},
+"Zeta23_FromPNTPlus_Rectangle--p2m": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_Rectangle--gen-formal": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_Rectangle--gen-intuition": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_Rectangle--gen-role": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_Rectangle--gen-example": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_ResidueCalcOnRectangles--p2m": {
+"ok": true
+},
+"ResidueCalcOnRectangles_defs--p2m": {
+"ok": true
+},
+"GroundTheory_GlobalFields_ComplexMultiplication_RectangleIntegral--p2m": {
+"ok": false,
+"why": "No mathematical content; only vague reference to upstream library"
+},
+"Zeta23_FromPNTPlus_StrongPNTPrefix--p2m": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_StrongPNTPrefix--gen-formal": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_StrongPNTPrefix--gen-intuition": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_StrongPNTPrefix--gen-example": {
+"ok": true
+},
+"Zeta23_FromPNTPlus_ZetaBounds--p2m": {
+"ok": true
+},
+"ZetaBounds_defs--p2m": {
+"ok": true
+},
+"Zeta23_Hypotheses--p2m": {
+"ok": false,
+"why": "PaperInputs and paper's hypotheses undefined"
+},
+"Zeta23_Hypotheses--gen-formal": {
+"ok": false,
+"why": "ZeroConfig, Wsummand, ν, ℓ1, mu, PaperInputs undefined"
+},
+"Zeta23_Hypotheses--gen-intuition": {
+"ok": false,
+"why": "PaperInputs, ZeroConfig, ν_{e^L}, mu undefined"
+},
+"Zeta23_Hypotheses--gen-example": {
+"ok": false,
+"why": "ZeroConfig, PaperInputs, ExplicitFormulaPaper, MVHilbert, GammaFacts undefined"
+},
+"Zeta23_RvM_LocalCount--p2m": {
+"ok": true
+},
+"Zeta23_RvM_LocalCount--gen-formal": {
+"ok": true
+},
+"Zeta23_RvM_LocalCount--gen-intuition": {
+"ok": true
+},
+"Zeta23_RvM_LocalCount--gen-example": {
+"ok": true
+},
+"Zeta23_Statement--p2m": {
+"ok": true
+},
+"Zeta23_Statement--gen-formal": {
+"ok": true
+},
+"Zeta23_Statement--gen-intuition": {
+"ok": true
+},
+"Zeta23_Statement--gen-role": {
+"ok": true
+},
+"Zeta23_Statement--gen-example": {
+"ok": true
+},
+"Zeta23_Statement_SeamClosed--p2m": {
+"ok": false,
+"why": "ZetaSeam, ZeroConfig, referenced files and lemmas undefined"
+},
+"Zeta23_Statement_SeamClosed--gen-formal": {
+"ok": false,
+"why": "ZeroConfig, zetaZeros, IsNontrivialZero not defined; relies on file references"
+},
+"Zeta23_Statement_SeamClosed--gen-intuition": {
+"ok": true
+},
+"Zeta23_Statement_SeamClosed--gen-example": {
+"ok": true
+},
+"Zeta23_ExplicitFormula--p2m": {
+"ok": false,
+"why": "paperFT, γ_ρ, m_ρ, ν_X, μ, eq labels undefined"
+},
+"Zeta23_ExplicitFormula--gen-formal": {
+"ok": false,
+"why": "Zero configuration Z, γ_ρ, m_ρ, paperFT undefined"
+},
+"Zeta23_ExplicitFormula--gen-intuition": {
+"ok": true
+},
+"Zeta23_ExplicitFormula--gen-role": {
+"ok": false,
+"why": "ExplicitFormulaPaper, ν_X, ZetaSeam, EF_lit_zeta undefined"
+},
+"Zeta23_ExplicitFormula--gen-example": {
+"ok": true
+},
+"Zeta23_GammaFacts_Series--p2m": {
+"ok": true
+},
+"Zeta23_GammaFacts_Series--gen-formal": {
+"ok": true
+},
+"Zeta23_GammaFacts_Series--gen-intuition": {
+"ok": true
+},
+"Zeta23_GammaFacts_Series--gen-role": {
+"ok": false,
+"why": "wTerm never defined; Theorem A, H-Γ fields, GammaSeq, digamma_series unexplained"
+},
+"Zeta23_GammaFacts_Series--gen-example": {
+"ok": true
+},
+"Zeta23_GammaFacts_StirlingVert--p2m": {
+"ok": true
+},
+"Zeta23_GammaFacts_StirlingVert--gen-formal": {
+"ok": true
+},
+"Zeta23_GammaFacts_StirlingVert--gen-intuition": {
+"ok": true
+},
+"Zeta23_GammaFacts_StirlingVert--gen-role": {
+"ok": true
+},
+"Zeta23_GammaFacts_StirlingVert--gen-example": {
+"ok": true
+},
+"Zeta23_WeilEF_FullLine--p2m": {
+"ok": false,
+"why": "h, k's transform paperFT, rectangle_identity, H-RvM undefined"
+},
+"Zeta23_WeilEF_FullLine--gen-formal": {
+"ok": false,
+"why": "H_k, 'the transform of k' never defined"
+},
+"Zeta23_WeilEF_FullLine--gen-intuition": {
+"ok": false,
+"why": "H(s) never defined"
+},
+"Zeta23_WeilEF_FullLine--gen-role": {
+"ok": false,
+"why": "Hfn, paperFT, Hfn_mirror, test function class undefined"
+},
+"Zeta23_WeilEF_FullLine--gen-example": {
+"ok": true
+},
+"Zeta23_WeilEF_VerticalLine--p2m": {
+"ok": false,
+"why": "paperFT 'paper-convention Fourier transform' not defined"
+},
+"Zeta23_WeilEF_VerticalLine--gen-formal": {
+"ok": true
+},
+"Zeta23_WeilEF_VerticalLine--gen-intuition": {
+"ok": false,
+"why": "Fourier transform convention of k-hat not defined"
+},
+"Zeta23_WeilEF_VerticalLine--gen-role": {
+"ok": false,
+"why": "paperFT not defined; relies on file header and named theorems"
+},
+"Zeta23_WeilEF_VerticalLine--gen-example": {
+"ok": true
+},
+"Zeta23_WeilEF_ZeroSummability--p2m": {
+"ok": true
+},
+"Zeta23_WeilEF_ZeroSummability--gen-intuition": {
+"ok": true
+},
+"Zeta23_WeilEF_ZeroSummability--gen-example": {
+"ok": true
+},
+"fenchelConjugate--p2m": {
+"ok": true
+},
+"DualTwoStageRO_conj--p2m": {
+"ok": true
+},
+"DiscreteConvex_CombinatorialB_Conjugate--p2m": {
+"ok": true
+},
+"DiscreteConvex_IntegralConvexityB_ConjF--p2m": {
+"ok": true
+},
+"RockafellarMaxMono_Shared_Conj--p2m": {
+"ok": true
+},
+"SConvexGS_convexConj--p2m": {
+"ok": true
+},
+"PWDB_conj--p2m": {
+"ok": true
+},
+"dualCone--p2m": {
+"ok": true
+},
+"ConeLifts_Shared_dualCone--p2m": {
+"ok": true
+},
+"RegimeDRCVaR_dualCone--p2m": {
+"ok": true
+},
+"ConvexOptimization_IsKKTPoint--p2m": {
+"ok": true
+},
+"KallMayerSLP_KKT_IsKKT--p2m": {
+"ok": false,
+"why": "program (3.1), f, g_i undefined"
+},
+"Polyhedron--p2m": {
+"ok": true
+},
+"CombOpt_MatchingPolytope_IsPolyhedron--p2m": {
+"ok": true
+},
+"CombOpt_ChvatalRank_IsPolyhedron--p2m": {
+"ok": true
+},
+"RobustToDynamics_polyhedron--p2m": {
+"ok": true
+},
+"PConeEB_IsPolyhedralSet--p2m": {
+"ok": true
+},
+"CombOpt_MatroidIntersectionPolytope_polyhedron--p2m": {
+"ok": true
+},
+"ActiveConstraints--p2m": {
+"ok": true
+},
+"KallMayerSLP_KKT_activeSet--p2m": {
+"ok": true
+},
+"CalamaiMore_ActiveSet_polyhedron--p2m": {
+"ok": true
+},
+"TotalVariationDist--p2m": {
+"ok": true
+},
+"FoundationsRL_DECLower_tvDist--p2m": {
+"ok": true
+},
+"PlantedSubgraphLD_tvDist--p2m": {
+"ok": true
+},
+"GevreyGibbsSep_tv--p2m": {
+"ok": true
+},
+"ProcessingNetworks_MArP_IsDTMC--p2m": {
+"ok": true
+},
+"TierneyMH_Peskun_chainMeasure--p2m": {
+"ok": true
+},
+"MarkovSA_IsMarkovWrt--p2m": {
+"ok": true
+},
+"QuantileMDP_Supplement_IsFiniteMarkovChain--p2m": {
+"ok": true
+},
+"PoissonDirichlet_Chain_Markov--p2m": {
+"ok": true
+},
+"TentNoise_pathLaw--p2m": {
+"ok": true
+},
+"BBPSSW_Distill_shannonBits--p2m": {
+"ok": true
+},
+"FuchsVdGraaf_entropy--p2m": {
+"ok": true
+},
+"EliasGlobalClock_LowerBound_finiteEntropy--p2m": {
+"ok": true
+},
+"WildeQIT_entropy--p2m": {
+"ok": true
+},
+"FuchsThesis_Types_entropy--p2m": {
+"ok": true
+},
+"RobustKellyTV_kl--p2m": {
+"ok": false,
+"why": "P_0 in information number undefined"
+},
+"FlexRigidity_klDiv--p2m": {
+"ok": true
+},
+"BousquetElisseeff_KLReg_relEnt--p2m": {
+"ok": true
+},
+"WildeQIT_mutualInfo--p2m": {
+"ok": true
+},
+"ThompsonTutorial_InfoRatio_mutualInfo--p2m": {
+"ok": true
+},
+"PureNashHard_IsPNE--p2m": {
+"ok": true
+},
+"ImbalPricing_IsPureNash--p2m": {
+"ok": true
+},
+"NashStackelberg_IsPNE--p2m": {
+"ok": true
+},
+"BartlettBousquetMendelson_LocalRad_rademacherAvg--p2m": {
+"ok": true
+},
+"EffRobustLearn_rademacherD--p2m": {
+"ok": true
+}
+}

@@ -1,0 +1,654 @@
+{
+ "StochasticBandit": {
+  "IntroBandits_Model": {
+   "label": "variant",
+   "reason": "Reuses StochasticBandit but bundles reward-interval assumption, regret, confidence bounds and clean event, of which the environment is only one part."
+  },
+  "RegretBandits_Stochastic_model": {
+   "label": "variant",
+   "reason": "Describes a stochastic bandit as independent random reward stacks on a probability space with moment conditions and pseudo-regret, not a tuple of reward measures with optimal mean and gaps."
+  },
+  "ExploreFirst_Asymptotic_Setting": {
+   "label": "variant",
+   "reason": "Defines model classes of laws, optimal-arm sets and uniformly fast convergent strategies, a different notion built on top of StochasticBandit."
+  }
+ },
+ "banditRegret": {
+  "FoundationsRL_Bandits_regret": {
+   "label": "variant",
+   "reason": "Sums per-round gaps for a known mean function and given per-round decision weights, with no environment, policy or interaction measure."
+  },
+  "SparseBatchBandit_regret": {
+   "label": "variant",
+   "reason": "Contextual linear-bandit regret against the per-round best arm, a random quantity rather than n*mu* minus expected reward."
+  },
+  "ShrinkingUCB_regret": {
+   "label": "variant",
+   "reason": "Combinatorial semi-bandit regret comparing mean sums of offered sets against a benchmark set S*, a different object."
+  }
+ },
+ "ucbPolicy": {
+  "ImprovedLinBandits_UCBDelta_IsUCBDeltaRun": {
+   "label": "variant",
+   "reason": "Same unpulled-first then argmax-index structure but on a sample-path run with a different confidence width c(N) rather than a policy kernel with sqrt(2 log(1/delta)/T_i)."
+  },
+  "LightTailBandit_IsUCBRun": {
+   "label": "variant",
+   "reason": "Sample-path run of UCB with a different bonus rad (horizon, sigma, eta parameters) rather than the UCB(delta) policy predicate on Markov kernels."
+  }
+ },
+ "fenchelConjugate": {
+  "DualTwoStageRO_conj": {
+   "label": "same",
+   "reason": "Sup over R^n of s.y - g(y) in EReal for real-valued g, with Fin n -> R and dotProduct instead of EuclideanSpace."
+  },
+  "DiscreteConvex_CombinatorialB_Conjugate": {
+   "label": "special_case",
+   "reason": "Same conjugate of a real-valued function but on R^V for a general finite index type V (anchor is R^n)."
+  },
+  "DiscreteConvex_IntegralConvexityB_ConjF": {
+   "label": "special_case",
+   "reason": "Same conjugate on R^V but for EReal-valued f, generalizing the real-valued anchor."
+  },
+  "RockafellarMaxMono_Shared_Conj": {
+   "label": "special_case",
+   "reason": "Conjugate of an EReal-valued function on a normed space with values on its dual, generalizing the R^n real-valued anchor."
+  },
+  "SConvexGS_convexConj": {
+   "label": "special_case",
+   "reason": "Conjugate on R^n of EReal-valued g with the sup restricted to dom g, which agrees with the anchor for real-valued f."
+  },
+  "PWDB_conj": {
+   "label": "special_case",
+   "reason": "Conjugate of EReal-valued function on a real inner product space, generalizing the R^n real-valued anchor."
+  }
+ },
+ "fenchelBiconjugate": {
+  "IsodiamVar_Simplex_Supplement_Legendre": {
+   "label": "variant",
+   "reason": "Biconjugate of one specific function phi_K built via a generic conjugate on continuous linear functionals, not the generic biconjugate of a real-valued function."
+  }
+ },
+ "dualCone": {
+  "ConeLifts_Shared_dualCone": {
+   "label": "same",
+   "reason": "Identical definition {y | forall x in K, 0 <= <x,y>} on EuclideanSpace R (Fin m)."
+  },
+  "RegimeDRCVaR_dualCone": {
+   "label": "special_case",
+   "reason": "Same dual cone definition but on the product space R^I x R with the split inner product, a specific encoding of R^{I+1}."
+  }
+ },
+ "ConvexOptimization_lagrangeDuality": {
+  "FirstOrderOpt_ConvexTheory_lagrangian": {
+   "label": "variant",
+   "reason": "Only the Lagrangian (one of three objects) and with general equality functions h_j rather than affine constraints with b_j; no feasible set or dual function."
+  },
+  "KallMayerSLP_KKT_lagrangian": {
+   "label": "variant",
+   "reason": "Only the Lagrangian for inequality constraints without equality constraints; no feasible set or dual function."
+  }
+ },
+ "ConvexOptimization_IsKKTPoint": {
+  "KallMayerSLP_KKT_IsKKT": {
+   "label": "special_case",
+   "reason": "Same KKT conditions with no equality constraints and the objective gradient taken as Mathlib's gradient f."
+  },
+  "TRSHolderKL_IsKKT": {
+   "label": "variant",
+   "reason": "KKT system of one specific trust-region subproblem, including a positive-semidefiniteness (second-order) condition, not the general KKT predicate."
+  },
+  "GhostPenalty_IsKKT": {
+   "label": "variant",
+   "reason": "Defines a KKT solution via feasibility and nonemptiness of a multiplier set M1, not the explicit stationarity/complementarity conditions."
+  }
+ },
+ "Polyhedron": {
+  "CombOpt_MatchingPolytope_IsPolyhedron": {
+   "label": "same",
+   "reason": "Predicate that a set is {x | Ax <= b} for some finite system; only sign convention, index type and predicate-vs-set encoding differ."
+  },
+  "CombOpt_ChvatalRank_IsPolyhedron": {
+   "label": "same",
+   "reason": "Existential predicate that P = {x | Ax <= b} on Fin n -> R, same notion up to sign convention and encoding."
+  },
+  "RobustToDynamics_polyhedron": {
+   "label": "same",
+   "reason": "Set {x | Ax <= b} for given A,b, the same construction as the anchor's {x | Ax >= b} up to inequality direction."
+  },
+  "PConeEB_IsPolyhedralSet": {
+   "label": "special_case",
+   "reason": "Same finite-inequality-system notion stated over a general real inner product space, of which R^n is an instance."
+  },
+  "CombOpt_MatroidIntersectionPolytope_polyhedron": {
+   "label": "special_case",
+   "reason": "Same {x | Ax <= b} set but with rational data cast to reals and arbitrary finite index types."
+  }
+ },
+ "ActiveConstraints": {
+  "KallMayerSLP_KKT_activeSet": {
+   "label": "special_case",
+   "reason": "Indices where g_i(x)=0 for general constraint functions; the anchor's linear a_i'x=b_i is the instance g_i = a_i'x - b_i."
+  },
+  "CalamaiMore_ActiveSet_polyhedron": {
+   "label": "special_case",
+   "reason": "Active set {j | <c_j,x> = delta_j} for a pure >= system in an inner product space, a restricted (no tagged relations) version of the anchor's mixed system."
+  }
+ },
+ "BasicSolution": {
+  "EnvelopeMSLP_basicSolution": {
+   "label": "variant",
+   "reason": "Constructs the vector with x_beta = D_beta^{-1} b and zeros elsewhere from a basis, rather than the predicate of active, linearly independent constraints."
+  }
+ },
+ "Vertex": {
+  "CombOpt_MatchingPolytope_IsVertex": {
+   "label": "variant",
+   "reason": "Defines a vertex as a point v with {v} a face of P, a different definition (equivalent only by a theorem) from the unique-linear-minimizer definition."
+  }
+ },
+ "TotalVariationDistance": {
+  "FoundationsRL_DECLower_tvDist": {
+   "label": "same",
+   "reason": "Supremum over measurable sets of |mu(A).toReal - nu(A).toReal|, identical up to iSup vs sSup encoding."
+  },
+  "PlantedSubgraphLD_tvDist": {
+   "label": "special_case",
+   "reason": "Same sup_A |mu(A)-nu(A)| formula specialized to laws on a finite set given as mass functions."
+  },
+  "HybridXorLift_tvDist": {
+   "label": "variant",
+   "reason": "Uses the half-L1 formula on a finite set, which equals the sup form only for probability measures, a different definition."
+  },
+  "SamplingAC0_tvDist": {
+   "label": "variant",
+   "reason": "Half-L1 statistical distance on PMFs over a finite type, a different formula equal to the anchor only for probability distributions."
+  },
+  "GevreyGibbsSep_tv": {
+   "label": "special_case",
+   "reason": "Same sup over measurable sets of |mu(A)-nu(A)| specialized to measures on the torus."
+  },
+  "QiOPoQ_samplerTV": {
+   "label": "variant",
+   "reason": "Signed sup (no absolute value) of expectations of indicators for specific sampler outputs, not the general measure-based definition."
+  }
+ },
+ "ShannonEntropy": {
+  "FuchsVdGraaf_entropy": {
+   "label": "same",
+   "reason": "Identical -sum p log2 p on a finite type with real-valued function argument."
+  },
+  "EliasGlobalClock_LowerBound_finiteEntropy": {
+   "label": "special_case",
+   "reason": "Same formula in nats on a PMF rather than bits on a real vector."
+  },
+  "WildeQIT_entropy": {
+   "label": "same",
+   "reason": "Same bits entropy, only wrapped in a FinDist structure."
+  },
+  "FuchsThesis_Types_entropy": {
+   "label": "special_case",
+   "reason": "Same entropy formula in nats (negMulLog) instead of bits."
+  }
+ },
+ "KLDivergence": {
+  "FlexRigidity_klDiv": {
+   "label": "special_case",
+   "reason": "Same finite-set KL with infinity convention, but base 2 and EReal-valued on a general finite type."
+  },
+  "BousquetElisseeff_KLReg_relEnt": {
+   "label": "special_case",
+   "reason": "KL between densities via Mathlib klDiv on general measures, of which the finite pmf KL is an instance."
+  }
+ },
+ "MutualInformation": {
+  "ThompsonTutorial_InfoRatio_mutualInfo": {
+   "label": "special_case",
+   "reason": "General measure-theoretic I(U;V)=KL(joint||product) in nats, equal to H(X)-H(X|Y) in the finite case."
+  },
+  "BayesianHistoryMutualInformation": {
+   "label": "variant",
+   "reason": "Mutual information fixed to a bandit history and optimal action under a specific Bayesian law, not a generic definition."
+  }
+ },
+ "NashEquilibrium": {
+  "ImbalPricing_IsPureNash": {
+   "label": "special_case",
+   "reason": "Pure Nash with general strategy sets and real payoffs (non-strict deviation form), generalizing the finite-action anchor."
+  },
+  "NashStackelberg_IsPNE": {
+   "label": "special_case",
+   "reason": "Pure Nash with feasible sets and minimized costs, the same unilateral-deviation notion in a more general setting."
+  },
+  "QuasiStrictNE_IsNE": {
+   "label": "variant",
+   "reason": "Mixed-strategy Nash equilibrium of a bimatrix game via supports and best responses, not pure."
+  },
+  "CompDesignBFM_IsPNE": {
+   "label": "variant",
+   "reason": "Equilibrium of a specific marginal-contribution set game with join/leave conditions, not a general normal-form game."
+  },
+  "HRRPIncentives_SchemeI_IsEquilibrium": {
+   "label": "variant",
+   "reason": "Pure Nash tied to a specific hospital payoff game with box strategy sets, not a generic definition."
+  }
+ },
+ "Regret": {
+  "MohriFoML_OnlineToBatch_regret": {
+   "label": "variant",
+   "reason": "Realized regret against the best hypothesis in hindsight for an online algorithm, versus fixed-optimal-decision linear regret."
+  },
+  "UCalibDirichlet_regret": {
+   "label": "variant",
+   "reason": "Expected regret of a randomized forecaster against the best fixed forecast in hindsight, EReal-valued."
+  },
+  "IAFTRL_regretVs": {
+   "label": "variant",
+   "reason": "Expected regret against a fixed comparator arm under a measure, versus deterministic cumulative regret."
+  },
+  "FirstOrderFG_Reg": {
+   "label": "variant",
+   "reason": "Expected loss minus best-fixed-action cumulative loss L* for a specific bandit-feedback-graph algorithm."
+  }
+ },
+ "RademacherComplexity": {
+  "EffRobustLearn_rademacherD": {
+   "label": "same",
+   "reason": "Same expectation over iid sample of the empirical Rademacher complexity sup, integrated against product measure."
+  }
+ },
+ "ConnesRZ_weil_defs": {
+  "ConnesGreen_small_support_constants": {
+   "label": "different",
+   "reason": "Defines numeric cutoff/radius constants built from gammaBracket, not the Weil distribution or zero sum."
+  }
+ },
+ "Zeta23_ExplicitFormula": {
+  "Formalism_PeriodIntegrals_ExplicitFormula": {
+   "label": "variant",
+   "reason": "Defines a psi0-with-zeros explicit-formula error bound for Dirichlet characters, not the Weil test-function explicit formula (literatureRHS, EF_lit)."
+  }
+ },
+ "Zeta23_FromPNTPlus_EulerMaclaurin": {
+  "EulerMaclaurin_defs": {
+   "label": "same",
+   "reason": "Identical definition B1 x = x - floor x - 1/2."
+  },
+  "NumberTheory_DedekindSum": {
+   "label": "variant",
+   "reason": "Rational sawtooth that is 0 at integers plus Dedekind sums, differing from the real B1 function."
+  },
+  "Zeta5_SourcePoleFun": {
+   "label": "different",
+   "reason": "Bernoulli-number functional, binomial basis and residue toolkit for Apery bounds, not the B1 sawtooth."
+  }
+ },
+ "Zeta23_FromPNTPlus_Rectangle": {
+  "ResidueCalcOnRectangles_defs": {
+   "label": "variant",
+   "reason": "Defines rectangle contour integrals and border integrability but not the RectangleBorder set."
+  }
+ },
+ "Zeta23_FromPNTPlus_ResidueCalcOnRectangles": {
+  "ResidueCalcOnRectangles_defs": {
+   "label": "same",
+   "reason": "Same HIntegral, VIntegral, RectangleIntegral, VerticalIntegral, HolomorphicOn and RectangleBorderIntegrable definitions."
+  },
+  "GroundTheory_GlobalFields_ComplexMultiplication_RectangleIntegral": {
+   "label": "same",
+   "reason": "rectIntegral is the same counterclockwise rectangle integral formula, with an additional boundary set."
+  },
+  "ArdaRH65K_RS_Strip": {
+   "label": "different",
+   "reason": "Integrals along slanted infinite lines of slope plus or minus 1, not rectangle integrals."
+  },
+  "Operator_Crouzeix_ContourIntegral": {
+   "label": "variant",
+   "reason": "Contour integral along a general 2pi-parametrised closed curve, not the axis-parallel rectangle integral."
+  }
+ },
+ "Zeta23_FromPNTPlus_Sobolev": {
+  "PrimeNumberTheoremAnd_Sobolev": {
+   "label": "same",
+   "reason": "Same CS, trunc, W1, W21 structures and W21 norm (with extra API lemmas and funscale)."
+  },
+  "DeGiorgi_SobolevSpace": {
+   "label": "different",
+   "reason": "Contains only a set_option line and defines nothing."
+  },
+  "GroundTheory_AutomorphicForms_PartialDifferential_Sobolev": {
+   "label": "variant",
+   "reason": "Defines H^s Sobolev submodule of tempered distributions via Bessel potentials, not the C_c^n / W^{1,n} function classes."
+  }
+ },
+ "Zeta23_FromPNTPlus_StrongPNTPrefix": {
+  "InfoShareH2_Hardy": {
+   "label": "variant",
+   "reason": "Hardy-space H^2 vocabulary with infinite Blaschke products, not the finite zero-counting Blaschke factor machinery SetOfZeros/Cf/BlaschkeB."
+  }
+ },
+ "Zeta23_FromPNTPlus_ZetaBounds": {
+  "ZetaBounds_defs": {
+   "label": "same",
+   "reason": "Identical riemannZeta0 and its derivative zeta0'."
+  },
+  "dusart_psi_433_20261014_ZetaEMDefs": {
+   "label": "same",
+   "reason": "Same riemannZeta0 and zeta0' formulas, plus an extra B1 definition, only recast with explicit casts."
+  }
+ },
+ "Zeta23_GammaFacts_Series": {
+  "dusart_psi_433_20261014_GammaDigammaSeries": {
+   "label": "variant",
+   "reason": "Same module renamed to DusartSmoothing, but the shown content is the digamma-series theorem bundle rather than just the wTerm definition (def not visible)."
+  }
+ },
+ "Zeta23_GammaFacts_StirlingVert": {
+  "dusart_psi_433_20261014_GammaStirling": {
+   "label": "variant",
+   "reason": "Renamed copy of the StirlingVert module but the shown Lean is a set of bound lemmas using eps/rho, with the defs not visible, so it is not the same definition bundle."
+  }
+ },
+ "Zeta23_LinAlg_HermitianPosPart": {
+  "SQMeanEstimation_posPart": {
+   "label": "variant",
+   "reason": "Coordinatewise positive part of a real vector, versus the spectral positive/negative part of a Hermitian matrix."
+  }
+ },
+ "Zeta23_LinAlg_Sylvester": {
+  "Formalism_HermitianCurvature_HermitianCurvatureProofs_HermitianFormBasics": {
+   "label": "different",
+   "reason": "Defines projection matrices prj/rhoOf, not the form x -> Re(x^H A x) or positive-definiteness on a subspace."
+  },
+  "Development_AutomorphicArithmetic_IntegralCasts_CapelliIdentities_HermitianForm": {
+   "label": "variant",
+   "reason": "Defines a complex-valued sesquilinear form z.(H w-bar) on Fin g, related to but not the real-valued quadratic form Re(x^H A x), and no PosDefOn."
+  }
+ },
+ "Zeta23_RvM_LocalCount": {
+  "Hadamard_ZeroCounting": {
+   "label": "different",
+   "reason": "Defines the order of growth of an entire function via log log of the max modulus, not a window zero count."
+  },
+  "P2M_Def_Development_AbelianVarietyTheory_PublishedTheorems_AutomorphicForms__ZeroCount_7adbd364936f9fe0": {
+   "label": "different",
+   "reason": "A Prop bounding zero sums for Dirichlet L-functions of primitive characters, not the unit-window count of zeta zeros."
+  }
+ },
+ "Zeta23_Statement": {
+  "Kawahira_zeta": {
+   "label": "variant",
+   "reason": "Defines nontrivial zeros of zeta with a different condition (not the trivial zeros, no strip) plus nu functions and xi, with no multiplicities or counting functions."
+  }
+ },
+ "Zeta23_Tail_RankOne": {
+  "FlexRigidity_traceNorm": {
+   "label": "special_case",
+   "reason": "Tr sqrt(X^H X) for general complex matrices, which equals the sum of |eigenvalues| in the Hermitian case the anchor defines."
+  },
+  "QEC_Semantics_Channels_TraceNorm": {
+   "label": "different",
+   "reason": "Only a variable/namespace skeleton with no trace norm definition."
+  },
+  "QEC_Semantics_Core_OperatorTraceNorm": {
+   "label": "variant",
+   "reason": "Defines trace norm as the dual norm of the trace pairing on operators of a finite quantum system, within a bundle of other operator definitions, not the eigenvalue-sum on Hermitian matrices."
+  }
+ },
+ "Zeta23_WeilEF_ZeroSummability": {
+  "Development_AbelianVarietyTheory_Proofs_GlobalInterpolation_LogDerivRiemannZetaLocalZeroSum": {
+   "label": "different",
+   "reason": "Empty namespace with no definitions."
+  },
+  "dusart_psi_433_20261014_PsiZeroSum": {
+   "label": "different",
+   "reason": "A lemma on psi smoothing error with zero sum, not totalWeight or the unit-window key."
+  }
+ },
+ "MarkovChain": {
+  "MarkovSA_IsMarkovWrt": {
+   "label": "special_case",
+   "reason": "Process Y with conditional law P(Y_{k+1}=y|G_k)=P(Y_k,y) for a transition matrix, but restricted to a finite state space and phrased relative to a filtration."
+  },
+  "QuantileMDP_Supplement_IsFiniteMarkovChain": {
+   "label": "special_case",
+   "reason": "Real-valued finite-state process with the Markov property (possibly inhomogeneous), with no transition matrix or initial law."
+  },
+  "PoissonDirichlet_Chain_Markov": {
+   "label": "special_case",
+   "reason": "Real-valued sequence whose conditional law of the next state given the past is a transition kernel, i.e. a Markov chain on R."
+  },
+  "KellyReversibility_Reversibility_MarkovChain": {
+   "label": "variant",
+   "reason": "Central objects are the equilibrium distribution and reversibility of a stationary finite chain, defined only via a matrix, not a Markov process."
+  },
+  "KellyKolmogorov_IsMarkov": {
+   "label": "variant",
+   "reason": "Markov property of a real-time-indexed (continuous-time) process with no transition matrix or kernel."
+  },
+  "TentNoise_pathLaw": {
+   "label": "special_case",
+   "reason": "Path law from an initial law and kernel (the anchor's path law), restricted to real-valued states and a finite horizon."
+  },
+  "SpacePropTest_MarkovChain": {
+   "label": "variant",
+   "reason": "Only a stochastic matrix with n-step occupation and long-run Cesaro probabilities; no process or law."
+  },
+  "CEPolytopeHard_IsStochastic": {
+   "label": "variant",
+   "reason": "Only a stochastic matrix and stationary distribution predicates, no process or law."
+  },
+  "actuarial_isFiniteMarkovKernel": {
+   "label": "variant",
+   "reason": "Only a nonnegative row-sum-one matrix predicate, no process or law."
+  },
+  "MarkovChain": {
+   "label": "variant",
+   "reason": "Bundle on stationarity, total variation, Doeblin minorization and reversibility for a stochastic matrix; no process."
+  },
+  "mm_basic": {
+   "label": "variant",
+   "reason": "Vocabulary of finite chains (irreducibility, period, reversibility, walks) on a transition matrix; no process or law."
+  },
+  "DurrettProbability_MarkovChain": {
+   "label": "variant",
+   "reason": "Matrix-level n-step, first-passage, recurrence and stationarity definitions; no process or law."
+  },
+  "QueueingFundamentals_Foundations_MarkovChain": {
+   "label": "variant",
+   "reason": "Transition matrix structure plus recurrence, periodicity and stationarity notions; no process or law."
+  },
+  "UnbiasedTimeAvg_ChainModel": {
+   "label": "variant",
+   "reason": "Standing assumptions (iid noise, measurability, square-integrability) for a chain X_{i+1}=g(X_i,U_i), not a Markov chain definition itself."
+  },
+  "TierneyMH_Peskun_chainMeasure": {
+   "label": "same",
+   "reason": "Law on path space of the chain with initial distribution pi and Markov kernel H on a general measurable space; the path sum is a minor helper."
+  },
+  "FiniteTD_Markov_Chain": {
+   "label": "variant",
+   "reason": "Finite stochastic matrix with stationary-start path probabilities and mixing assumptions; main content is mixing for TD learning."
+  },
+  "LowRankMarkov_RankMLE_Chain": {
+   "label": "variant",
+   "reason": "Finite chain vocabulary centered on primitivity, pi_min/max and the spectral gap rho_plus, not on the Markov chain itself."
+  },
+  "HedgePSNV_IsMarkovWrt": {
+   "label": "variant",
+   "reason": "Continuous-time Markov property relative to a filtration on [0,T], with no transition matrix or kernel."
+  }
+ },
+ "AubinLipschitz_effDom": {
+  "TiltedCvx_effDom": {
+   "label": "variant",
+   "reason": "Excludes -infinity as well (f finite), whereas the anchor only requires f x < +infinity."
+  },
+  "DiscreteConvex_IntegralConvexityB_DomE": {
+   "label": "variant",
+   "reason": "Requires -inf < f < +inf on functions (V -> R) -> EReal, a different set than the anchor's {f < +inf}."
+  },
+  "DiscreteConvex_AlgorithmsC_DomR": {
+   "label": "special_case",
+   "reason": "Same {g x != top} condition but restricted to functions on (V -> R) valued in WithTop R."
+  },
+  "DualityStability_StrongDuality_Supplement_EffectiveDomains": {
+   "label": "special_case",
+   "reason": "effDomF is the anchor's {f < +inf} but for the fixed program function in locally convex spaces, bundled with domains of g and g*."
+  }
+ },
+ "HighDimProb_SparseRecovery_L2Norm": {
+  "GeomRescale_norm2": {
+   "label": "special_case",
+   "reason": "Same sqrt of sum of squares but only on Fin n -> R."
+  },
+  "KTUnitary_Synth_vecNorm": {
+   "label": "variant",
+   "reason": "Euclidean norm of complex vectors indexed by Bits N, a complex-valued generalization rather than the real l2 norm."
+  },
+  "DynTargetMV_sqNorm": {
+   "label": "variant",
+   "reason": "Squared Euclidean norm (dot product) rather than the norm."
+  }
+ },
+ "Supermodularity_Cooperative_ShapleyValue": {
+  "MondererShapley_Participation_shapleyOn": {
+   "label": "same",
+   "reason": "Same Shapley weighted marginal-contribution sum, with an explicit player subset S (S = univ recovers the anchor)."
+  },
+  "CompDesign_Supplement_shapleyPay": {
+   "label": "variant",
+   "reason": "Payment rule normalizing the Shapley value by v(S) and scaling by budget B, not the Shapley value itself."
+  }
+ },
+ "WildeQIT_binaryEntropy": {
+  "SelectiveDPT_H2": {
+   "label": "same",
+   "reason": "Binary entropy in bits via Real.binEntropy / ln 2, equal to the anchor's formula."
+  },
+  "HoneycombCodes_H2": {
+   "label": "variant",
+   "reason": "Bundle with J map and g = H2 o J as central objects, although H2 itself is identical to the anchor."
+  },
+  "SquashedKey_KeyBoundFunction": {
+   "label": "variant",
+   "reason": "Bundle whose central object is the correction function f1 built from binary entropy."
+  },
+  "KSATSingleFlip_Connect_WitnessRate": {
+   "label": "variant",
+   "reason": "Natural-log binary entropy bundled with a witness rate function, not the base-2 binary entropy."
+  }
+ },
+ "WassersteinDRO_Duality_empiricalDistribution": {
+  "PlugInRisk_empiricalMeasure": {
+   "label": "special_case",
+   "reason": "Empirical measure of the first N points of a random sequence at a sample point, delegating to the same uniform Dirac mixture."
+  },
+  "SubsampVB_Consist_Empirical": {
+   "label": "same",
+   "reason": "Identical (1/k) sum of Diracs over a Fin k sample."
+  },
+  "PersuadeFly_empiricalDist": {
+   "label": "special_case",
+   "reason": "Empirical distribution of a finite sample as a probability mass function on a finite state type rather than a measure."
+  },
+  "WassersteinDRO_Guarantees_empiricalDistribution": {
+   "label": "special_case",
+   "reason": "Same definition specialized to samples in EuclideanSpace R^m."
+  },
+  "WassersteinDRO_Regularization_empiricalDistribution": {
+   "label": "same",
+   "reason": "Verbatim same definition in another namespace."
+  },
+  "WassersteinDRO_ConvexLossP1_empirical": {
+   "label": "same",
+   "reason": "Verbatim same definition."
+  },
+  "RegimeDRCVaR_empiricalMeasure": {
+   "label": "special_case",
+   "reason": "Same uniform Dirac mixture but for return samples in R^I per regime k."
+  },
+  "SampleComplexityRL_Exploration_Empirical": {
+   "label": "special_case",
+   "reason": "Empirical frequencies of samples in Fin N, the pmf form on a finite set."
+  }
+ },
+ "EthierKurtz_itoStepSum": {
+  "GPhNGIDiffusion_OccupationCLT_Ito": {
+   "label": "variant",
+   "reason": "Central object is the Ito integral as L2 limit of d-dimensional dyadic sums; the riemannSum is a vector inner-product version bundled with the limit predicate."
+  },
+  "PeskirShiryaev_LocalTime_LTBasic": {
+   "label": "variant",
+   "reason": "Large bundle of clocks and stochastic-integral definitions with a clamped-grid Riemann sum, not centered on the dyadic left-point sum."
+  }
+ },
+ "RandomGradFree_Nonsmooth_IsMetricProjection": {
+  "PerspEpi_projC": {
+   "label": "same",
+   "reason": "Nearest-point projection onto C in a normed space, as a choice function instead of a predicate."
+  },
+  "ConstrSOSP_IsProj": {
+   "label": "special_case",
+   "reason": "Same nearest-point predicate restricted to Fin d -> R with the Euclidean norm."
+  },
+  "OrabonaOL_OGD_IsEuclideanProj": {
+   "label": "special_case",
+   "reason": "Same predicate specialized to EuclideanSpace R^d."
+  },
+  "SolodovSvaiterVI_Alg21_projOnto": {
+   "label": "special_case",
+   "reason": "Nearest-point projection as a chosen function, restricted to EuclideanSpace R^n."
+  },
+  "PolicyGradTheory_ProjGA_Projection": {
+   "label": "same",
+   "reason": "Predicate that a map sends each z to a nearest point of C, the same nearest-point notion in a normed space."
+  },
+  "HOTrap_boxProj": {
+   "label": "special_case",
+   "reason": "Euclidean projection onto the specific set [0,1]^d given as a coordinatewise clamp."
+  }
+ },
+ "MahlerConjecture": {
+  "UniversalBarrier_NSC_Model": {
+   "label": "variant",
+   "reason": "Bundle centered on the universal barrier and densities; polarAt is a polar set with respect to a point x, only one of many definitions."
+  },
+  "LovaszSchrijver_Defect_Basic": {
+   "label": "variant",
+   "reason": "Polar cone with >= 0 condition and cone definitions, not the <= 1 coordinate polar set."
+  }
+ },
+ "EthierKurtz_itoStepValue": {
+  "KLSModular_LevyStochCalc_Brownian_ItoAlgebraAssociativity": {
+   "label": "variant",
+   "reason": "Specific simple predictable indicator integrands 1_(a,b], not the dyadic step function with coefficients a k."
+  },
+  "BrownianMotion_StochasticIntegral_SimpleProcess_F000": {
+   "label": "variant",
+   "reason": "General simple process and elementary predictable set bundle on arbitrary index sets, not the dyadic step integrand."
+  },
+  "KLSModular_LevyStochCalc_Brownian_ItoFormulaGrid": {
+   "label": "variant",
+   "reason": "Uniform grid and a structure packaging cell coefficients as a simple predictable integrand; related but a different construction."
+  },
+  "KLSModular_LevyStochCalc_Brownian_ItoIncrementMomentRestrict": {
+   "label": "variant",
+   "reason": "Indicator step integrand 1_(a,b], not the dyadic coefficient step function."
+  }
+ },
+ "EthierKurtz_HasBrownianItoIntegral": {
+  "KLSModular_LevyStochCalc_Brownian_ItoL2CompletionApi": {
+   "label": "variant",
+   "reason": "Constructs the L2 Ito integral as a function with isometry lemmas, not the step-approximation relation in probability."
+  },
+  "BrownianMotion_StochasticIntegral_StochasticIntegral_F000": {
+   "label": "variant",
+   "reason": "Axiomatic characterization of stochastic integrals, a different formulation of the integral."
+  },
+  "DRSB_SILin": {
+   "label": "variant",
+   "reason": "Lemmas about grids and simple evaluations for existence and linearity of stochastic integrals, not the integral relation."
+  }
+ }
+}
