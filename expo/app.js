@@ -299,11 +299,22 @@
   const rateHref = (x) => `#/c/${x.c.id}/d/${encodeURIComponent(x.n)}/rate`;
 
   // Level navigation: previous / next level, and a dropdown of every level in order.
-  function conceptNav(cur) {
+  // The "i / N" button with the list of all definitions, left of the breadcrumb.
+  function levelMenu(cur) {
     const ls = levels(), i = ls.findIndex((x) => x.n === cur);
     const items = ls.map((x, k) => `<a class="lvl${k === i ? " current" : ""}" href="${esc(rateHref(x))}">` +
       `<span class="k">${k + 1}</span><span class="t inline-math">${md(def(x.n).title, true)}</span>` +
       `${unfinished(x) ? "" : `<span class="ok" title="All pairs rated">✓</span>`}</a>`).join("");
+    return `<div class="burger-wrap">
+      <button class="btn ghost burger" id="level-menu-btn" aria-haspopup="true" aria-expanded="false" title="All definitions" aria-label="All definitions">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="level-menu" id="level-menu" hidden>${items}</div>
+    </div>`;
+  }
+
+  function conceptNav(cur) {
+    const ls = levels(), i = ls.findIndex((x) => x.n === cur);
     // ← and → on the keyboard do the same; the key chips say so.
     const arrow = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const btn = (id, k, label, d) => {
@@ -312,13 +323,6 @@
         : `<span class="btn ghost arrow key disabled" aria-label="${label}">${inner}</span>`;
     };
     return `<div class="concept-nav">${btn("prev-level", i - 1, "Previous definition (←)", "M13 8H3M7 4 3 8l4 4")}
-      <div class="burger-wrap">
-        <button class="btn ghost burger" id="level-menu-btn" aria-haspopup="true" aria-expanded="false" title="All definitions">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>${i + 1} / ${ls.length}</span>
-        </button>
-        <div class="level-menu" id="level-menu" hidden>${items}</div>
-      </div>
       ${btn("next-level", i + 1, "Next definition (→)", "M3 8h10M9 4l4 4-4 4")}</div>`;
   }
 
@@ -411,11 +415,10 @@
     app.innerHTML = `<div class="wrap wide">
       ${intro}
       <div class="rate-top">
-        <div class="crumb" style="margin:0">${crumb}</div>
+        <div class="crumb-row">${levelMenu(pair.def)}<div class="crumb" style="margin:0">${crumb}</div></div>
         <div class="progress"><span>${st.mine} of ${st.pairs} pairs rated</span><div class="bar"><i style="width:${pct(st.pairs ? st.mine / st.pairs : 0)}"></i></div></div>
       </div>
       <div class="q">
-        ${conceptNav(pair.def)}
         ${d.area ? `<div class="area-tag">${esc(d.area)}</div>` : ""}
         <h2 class="inline-math">${md(d.title, true)}</h2>
       </div>
@@ -428,6 +431,7 @@
         </div>
       </div></div>
       ${d.lean ? `<details class="lean"><summary>Lean source of <code>${esc(pair.def)}</code></summary><pre class="code">${lean(d.lean)}</pre></details>` : ""}
+      ${conceptNav(pair.def)}
     </div>`;
 
     app.querySelector("#level-menu-btn").onclick = (e) => { e.stopPropagation(); toggleLevelMenu(); };

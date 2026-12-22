@@ -58,7 +58,7 @@ button { font: inherit; cursor: pointer; }
   line-height: 1.25; max-width: 720px; margin: 0 auto 14px;
 }
 .hero .lede { font-size: 16px; line-height: 1.65; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
-.intro { text-align: center; margin: 0 auto 34px; max-width: 760px; }
+.intro { text-align: center; margin: 0 auto 34px; max-width: 1000px; }
 .intro h1 { font-family: 'Lora', Georgia, serif; font-size: 32px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.25; margin-bottom: 12px; }
 .intro .lede { font-size: 16px; line-height: 1.65; color: #374151; padding: 20px 0 32px; }
 .intro .lede b { color: var(--text); }
@@ -195,15 +195,17 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
 .progress { font-size: 13px; color: #374151; display: flex; align-items: center; gap: 10px; }
 .progress .bar { width: 140px; height: 8px; margin: 0; background: #e5e7eb; }
 .q { text-align: center; margin: 6px auto 22px; max-width: 760px; }
-.concept-nav { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 40px; }
+.concept-nav { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 40px; }
 .concept-nav .btn.arrow { display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; }
 .concept-nav .btn.key { gap: 8px; padding: 6px 12px; color: #374151; }
 .concept-nav .btn.key:hover { color: var(--accent); border-color: var(--accent); }
-.burger-wrap { position: relative; }
-.concept-nav .burger { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.concept-nav .burger[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.crumb-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.crumb-row .crumb { min-width: 0; overflow-wrap: anywhere; }
+.burger-wrap { position: relative; flex: none; }
+.burger-wrap .burger { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13.5px; padding: 8px; color: #374151; }
+.burger-wrap .burger[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .level-menu {
-  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 50;
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 50;
   width: min(460px, 92vw); max-height: 60vh; overflow-y: auto; text-align: left;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); padding: 6px;
 }
@@ -240,7 +242,7 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
   width: 26px; height: 26px; border-radius: 7px; background: var(--text); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center;
 }
 .choice .who { font-size: 12.5px; color: var(--text-secondary); }
-.choice .prose { padding: 14px 22px 16px; flex: 1; }
+.choice .prose { padding: 14px 22px 16px; flex: 1; font-size: 20px; }
 .pair-col > .flags { display: flex; gap: 8px; padding: 0 4px; flex-wrap: wrap; }
 .choice.pickable { cursor: pointer; }
 .choice.pickable:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-sm); }
@@ -360,7 +362,7 @@ pre.code {
 <body>
 
 <div class="header">
-  <a class="logo" href="../index.html">OpenAIReview</a>
+  <a class="logo" href="../index.html">OpenExposition</a>
   <div class="header-links">
     <a href="#/" class="current">Explain</a>
     <a href="../reviewer.html" class="wide-link">Review your paper</a>
@@ -374,7 +376,7 @@ pre.code {
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="data.js?v=1797627591"></script>
-<script src="app.js?v=1797627591"></script>
+<script src="data.js?v=1797983016"></script>
+<script src="app.js?v=1797983016"></script>
 </body>
 </html>
