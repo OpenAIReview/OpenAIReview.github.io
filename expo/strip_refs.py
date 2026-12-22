@@ -9,10 +9,16 @@ import json, re, sys
 from pathlib import Path
 
 NUM = r"[\s~]*\(?\d+(?:\.\d+)*(?:\([a-z]+\))?"
+TERM = (r"\b(?:Theorem|Thm|Lemma|Lem|Proposition|Prop|Corollary|Cor|Definition|Def|Claim|Fact|Conjecture|Observation|"
+        r"Axiom|Hypothesis|Property|Assumption|Condition|Remark|Note|Example|Exercise|Problem|Algorithm|Procedure|"
+        r"Construction|Formula|Equation|Eqn|Eq|Inequality|Identity|Section|Sec|Subsection|Chapter|Appendix|Part|"
+        r"Figure|Fig|Table|Footnote|Lemmata|Corollaries|Hypotheses|Properties|Appendices)(?:s|es)?\b")
+# "EC.1", "A.3", "B2", "IV" or a single letter; always capitals, so "a formula in" does not match.
+LETTERED = r"(?-i:[A-Z]{1,3}\.?\d+(?:\.\d+)*|[IVX]{2,}|[A-Z])\b(?![\w$-])"
 REF = re.compile("|".join([
-    r"\b(?:Theorem|Thm|Lemma|Proposition|Prop|Corollary|Definition|Def|Section|Sec|Chapter|Equation|Eq|Example|Assumption|Algorithm)s?\b\.?" + NUM,
+    TERM + r"\.?" + NUM,
+    TERM + r"\.?[\s~]+\(?" + LETTERED,
     r"§",
-    r"\bAppendix [A-Z]\b|\b(?:Figure|Fig\.|Table|footnote|Part|Condition|Problem|Remark|Exercise)\s*\(?\d",
     r"(?<=[a-z\x01] )\(\d{1,3}[a-z]?\)",   # equation number after a word: "the update (9)"
     r"(?<!\w)\(\d+\.\d+[a-z]?\)",
     r"\[(?:prop|thm|lem|def|eq|sec|cor):[^\]]*\]|\b(?:prop|lem|eq):\w+",
@@ -39,6 +45,7 @@ PHRASES = [
     ("matrices of `Defs.lean` in tilde", "matrices in tilde"), ("A/L$ [eq:AE] and", "A/L$ and"),
     ("A/(aL^2)$ [eq:hatunits].", "A/(aL^2)$."),
     (" in Tierney's Theorem 4.", "."),
+    ("the actual objects that Theorems A, B and C are phrased with: nontrivial", "the actual objects: nontrivial"),
     (" of section 3 of Connes' paper", ""), (" of eq. (12), written", ", written"),
     (" — which is the goal of this mission", ""), ("**Extension (5).**", "**Extension.**"),
     ("It appears in the regularity condition RC 0 and in the necessary optimality condition.", ""),
