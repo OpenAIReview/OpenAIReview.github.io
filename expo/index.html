@@ -60,8 +60,9 @@ button { font: inherit; cursor: pointer; }
 .hero .lede { font-size: 16px; line-height: 1.65; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
 .intro { text-align: center; margin: 0 auto 34px; max-width: 760px; }
 .intro h1 { font-family: 'Lora', Georgia, serif; font-size: 32px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.25; margin-bottom: 12px; }
-.intro .lede { font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
+.intro .lede { font-size: 16px; line-height: 1.65; color: #374151; padding: 20px 0 32px; }
 .intro .lede b { color: var(--text); }
+.intro .lede-next { display: block; margin-top: 14px; }
 .stamp {
   display: inline-block; margin-bottom: 18px; color: var(--accent); border: 1.5px solid var(--accent);
   border-radius: 4px; padding: 1px 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -76,9 +77,9 @@ button { font: inherit; cursor: pointer; }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 80px; }
 .narrow { max-width: 760px; margin: 0 auto; }
-.wrap.wide { max-width: 1680px; }
+.wrap.wide { max-width: 1400px; }
 /* Rating layout: [Lean A] [A] [B] [Lean B] */
-.pair.quad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "la a b lb" ". act act ."; }
+.pair.quad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a b" "la lb" "act act"; }
 .pair.quad > #act { grid-area: act; }
 .pair.quad > [data-side="a"] { grid-area: la; }
 .pair.quad > [data-side="b"] { grid-area: lb; }
@@ -86,13 +87,8 @@ button { font: inherit; cursor: pointer; }
 .pair.quad > .pair-col:nth-child(3) { grid-area: b; }
 .lean-side { position: relative; }
 .lean-side .lean-label { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); margin: 2px 0 6px; }
-.lean-side pre.code { max-height: none; overflow-y: visible; margin: 0; border-radius: 4px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+.lean-side pre.code { max-height: 420px; overflow-y: auto; margin: 0; border-radius: 4px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
 .lean-side .none { font-size: 13px; color: var(--text-secondary); }
-@media (max-width: 1200px) {
-  .pair.quad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a b" "act act" "la lb"; }
-  .lean-side { min-height: 0; }
-  .lean-side pre.code { max-height: none; }
-}
 @media (max-width: 720px) {
   .pair.quad { grid-template-columns: 1fr; grid-template-areas: "a" "la" "b" "lb" "act"; }
 }
@@ -102,8 +98,8 @@ button { font: inherit; cursor: pointer; }
 }
 .home-label { font-family: 'Lora', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0 0 16px; color: var(--text); }
 .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-.crumb { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; }
-.crumb a { color: var(--text-secondary); }
+.crumb { font-size: 13.5px; color: #374151; margin-bottom: 18px; }
+.crumb a { color: #374151; }
 .crumb a:hover { color: var(--accent); }
 
 .def-item.clickable { position: relative; transition: box-shadow .2s, border-color .2s; }
@@ -158,6 +154,7 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
 .katex { font-size: 1.02em; }
 .katex-display { margin: .45em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .inline-math .katex { font-size: 1em; }
+.area-tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 
 /* Collection page */
 .col-head { margin-bottom: 30px; }
@@ -195,16 +192,32 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
 
 /* Rating */
 .rate-top { display: flex; align-items: center; gap: 14px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
-.progress { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; }
-.progress .bar { width: 140px; margin: 0; }
+.progress { font-size: 13px; color: #374151; display: flex; align-items: center; gap: 10px; }
+.progress .bar { width: 140px; height: 8px; margin: 0; background: #e5e7eb; }
 .q { text-align: center; margin: 6px auto 22px; max-width: 760px; }
-.concept-nav { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.concept-nav select { font: inherit; font-size: 13.5px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; color: var(--text); max-width: 420px; }
+.concept-nav { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 40px; }
+.concept-nav .btn.arrow { display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; }
+.concept-nav .btn.key { gap: 8px; padding: 6px 12px; color: #374151; }
+.concept-nav .btn.key:hover { color: var(--accent); border-color: var(--accent); }
+.burger-wrap { position: relative; }
+.concept-nav .burger { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.concept-nav .burger[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.level-menu {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 50;
+  width: min(460px, 92vw); max-height: 60vh; overflow-y: auto; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); padding: 6px;
+}
+.level-menu .lvl { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 13.5px; line-height: 1.4; }
+.level-menu .lvl:hover { background: #f3f4f6; color: var(--text); }
+.level-menu .lvl.current { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.level-menu .k { flex: none; min-width: 22px; text-align: right; color: #6b7280; font-variant-numeric: tabular-nums; }
+.level-menu .t { flex: 1; }
+.level-menu .ok { flex: none; color: #15803d; }
 .concept-nav .btn { font-size: 13.5px; padding: 6px 14px; }
 .concept-nav .btn.disabled { opacity: .4; pointer-events: none; }
 .proof-ctx .ctx-tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-.proof-ctx { max-width: 760px; margin: -8px auto 24px; }
-.proof-ctx.left { max-width: 760px; margin: 0 0 24px; }
+.proof-ctx { max-width: 760px; margin: 8px auto 40px; }
+.proof-ctx.left { max-width: 760px; margin: 16px 0 40px; }
 .proof-ctx > summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
 .proof-ctx > summary .inline-math { color: var(--text); font-weight: 500; }
 .proof-ctx .prose { font-size: 16px; }
@@ -233,7 +246,8 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
 .choice.pickable:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-sm); }
 .choice.pickable details.lean { cursor: auto; }
 .choice.win:hover, .choice.lose:hover { box-shadow: none; }
-.choice.lose:hover { border-color: var(--border); }
+.choice.lose { cursor: pointer; }
+.choice.lose:hover { opacity: .85; border-color: var(--accent); }
 .pick-hint { font-size: 14px; color: var(--text-secondary); }
 .chip {
   border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--text-secondary);
@@ -249,21 +263,17 @@ a.card:hover { box-shadow: var(--shadow-md), inset 3px 0 0 var(--accent); border
 }
 .vote:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
 .vote.tie { font-weight: 500; color: var(--text-secondary); padding: 13px 22px; }
-kbd { font: 600 11px 'Inter', sans-serif; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: var(--text-secondary); background: #fafafa; }
+kbd { font: 600 11px 'Inter', sans-serif; border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 5px; color: #6b7280; background: #fafafa; }
 .why { display: flex; gap: 10px; align-items: center; }
-.why input {
+.why textarea {
   flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font: inherit; font-size: 14px; background: var(--surface);
+  min-height: 44px; resize: vertical;
 }
-.why input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.why textarea:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
 .subactions { display: flex; justify-content: center; gap: 22px; margin-top: 16px; font-size: 13px; flex-wrap: wrap; }
 .subactions button { background: none; border: 0; color: var(--text-secondary); }
 .subactions button:hover { color: var(--accent); }
-.reveal {
-  margin: 20px 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px;
-}
-.reveal .msg { flex: 1; color: var(--text-secondary); line-height: 1.55; }
-.reveal .msg b { color: var(--text); }
+.reveal { margin: 20px 0 12px; display: flex; justify-content: center; }
 details.lean { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 details.lean > summary { cursor: pointer; padding: 12px 18px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); list-style: none; display: flex; gap: 8px; align-items: center; }
 details.lean > summary::before { content: "▸"; transition: transform .15s; }
@@ -352,7 +362,6 @@ pre.code {
 <div class="header">
   <a class="logo" href="../index.html">OpenAIReview</a>
   <div class="header-links">
-    <a href="../index.html" class="home-link">OpenVerification</a>
     <a href="#/" class="current">Explain</a>
     <a href="../reviewer.html" class="wide-link">Review your paper</a>
     <a href="../blogs.html" class="wide-link">Blogs</a>

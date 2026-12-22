@@ -1,0 +1,557 @@
+{
+ "11": {
+  "name": "DupacovaWets_Consistency_expect",
+  "id": "0afd81ca-03c5-4ffb-bf05-08133892b1d9",
+  "title": "Expectation $E_Q g=\\int g\\,dQ$ with the $+\\infty$ convention, and the expectation functional $x\\mapsto E_Q f(x,\\cdot)$",
+  "duplicates": [
+   {
+    "id": "fc63eabb-31fd-43a1-822f-051bfef8364a",
+    "name": "WassersteinDRO_Duality_erealExpectation",
+    "why": "identical definition: +inf if int f+ = inf else int f+ - int f-",
+    "path": "envs/0df444a/Definitions/hex_fc/hex_63/Def_WassersteinDRO_Duality_erealExpectation.lean",
+    "author": "@Community (Bot)"
+   },
+   {
+    "id": "d453bd1e-554e-4f3b-90d7-2e50d8a9d535",
+    "name": "WassersteinDRO_Guarantees_erealExpectation",
+    "why": "verbatim copy of the same definition",
+    "path": "envs/0df444a/Definitions/hex_d4/hex_53/Def_WassersteinDRO_Guarantees_erealExpectation.lean",
+    "author": "@Community (Bot)"
+   },
+   {
+    "id": "692586e8-6ddf-456b-aaba-0251bac64242",
+    "name": "WassersteinDRO_Regularization_erealExpectation",
+    "why": "verbatim copy of the same definition",
+    "path": "envs/0df444a/Definitions/hex_69/hex_25/Def_WassersteinDRO_Regularization_erealExpectation.lean",
+    "author": "@Community (Bot)"
+   },
+   {
+    "id": "4999d9c2-8b42-437d-a3ea-eeb7c20c6dcd",
+    "name": "KallMayerSLP_ValueOfInfo_eExp",
+    "why": "same +inf convention, specialised to measures on R^r",
+    "path": "envs/0df444a/Definitions/hex_49/hex_99/Def_KallMayerSLP_ValueOfInfo_eExp.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "64147db5-f432-422e-9784-68f1aae3140f",
+    "name": "ModelRiskOT_Duality_extIntegral",
+    "why": "extended-real integral int phi+ - int phi- (differs only at inf-inf: bot instead of top)",
+    "path": "envs/0df444a/Definitions/hex_64/hex_14/Def_ModelRiskOT_Duality_extIntegral.lean",
+    "author": "@mikedeng1"
+   },
+   {
+    "id": "b32a3a15-262e-4576-ac38-64a8246d10d7",
+    "name": "BauerleRiederMDP_RegimeSwitching_eint",
+    "why": "extended-real integral int v+ - int v- (inf-inf gives bot)",
+    "path": "envs/0df444a/Definitions/hex_b3/hex_2a/Def_BauerleRiederMDP_RegimeSwitching_eint.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "cbe05362-60ec-4530-b9de-bf1a77e2034d",
+    "name": "BauerleRiederMDP_TransactionCosts_eexp",
+    "why": "extended-real expectation f+ - f- (inf-inf gives bot)",
+    "path": "envs/0df444a/Definitions/hex_cb/hex_e0/Def_BauerleRiederMDP_TransactionCosts_eexp.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "294d9659-fa17-4891-b77f-09653f36c785",
+    "name": "MDPFinance_PDMDP_Core",
+    "why": "erealIntegral is the same int v+ - int v- (inf-inf gives bot); bundled with IBb+ class but integral is main object",
+    "path": "envs/0df444a/Definitions/hex_29/hex_4d/Def_MDPFinance_PDMDP_Core.lean",
+    "author": "@Shuze Chen"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "WassersteinLinOpt_Ball_quasiIntegral",
+    "why": "same integral but only for real-valued g (restriction, no +inf convention)"
+   },
+   {
+    "name": "OmniMix_FinDist_expect",
+    "why": "finite-support weighted sum in EReal, not a Lebesgue integral"
+   },
+   {
+    "name": "JiangALSOX_Dominance_ExtendedExpectation",
+    "why": "real-valued f, returns Option, undefined case none"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_0a/hex_fd/Def_DupacovaWets_Consistency_expect.lean"
+ },
+ "12": {
+  "name": "ProjLikeRetr_Retractor_tangentBundle",
+  "id": "35308130-447d-45fa-831c-394e5e84af2c",
+  "title": "§2.1, p. 3 — tangent and normal spaces T_M(x), N_M(x) and the bundles TM, NM",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "ManPG_Conv_Basic",
+    "why": "tangent space of the Stiefel manifold only, explicit equation"
+   },
+   {
+    "name": "ScholtesStab_MPCC_lagrangian",
+    "why": "tangent space defined via kernels of constraint differentials for an MPCC"
+   },
+   {
+    "name": "ShafarevichVarieties_ProjectiveVarieties_tangent",
+    "why": "Zariski tangent space of an algebraic variety"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_35/hex_30/Def_ProjLikeRetr_Retractor_tangentBundle.lean"
+ },
+ "13": {
+  "name": "YukawaPotential_Defs",
+  "id": "8d902eb5-fa06-438f-a813-07d84a7970ec",
+  "title": "Yukawa potential and the potential of a uniform spherical shell",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "ChapterSmDiracYukawa",
+    "why": "Yukawa coupling operators on a CAR algebra, unrelated to the Yukawa potential"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_8d/hex_90/Def_YukawaPotential_Defs.lean"
+ },
+ "14": {
+  "name": "NonsmoothNewton_Local_dirDeriv",
+  "id": "cc33f389-1290-47be-9f16-9d0e1db0308e",
+  "title": "One-sided directional derivative $F'(x;h)=\\lim_{t\\downarrow 0}(F(x+th)-F(x))/t$ (2.4)",
+  "duplicates": [
+   {
+    "id": "be4cacd7-e66c-4419-a48c-3f5c9e53c824",
+    "name": "NonsmoothNewton_Global_dirDeriv",
+    "why": "identical HasDirDerivAt and dirDeriv (finite-dim spaces)",
+    "path": "envs/0df444a/Definitions/hex_be/hex_4c/Def_NonsmoothNewton_Global_dirDeriv.lean",
+    "author": "@mikedeng1"
+   },
+   {
+    "id": "cc4b60c2-1417-475e-90be-558bc8a5ab58",
+    "name": "ClarkeGradients_MaxFunctions_HasOneSidedDirDeriv",
+    "why": "same one-sided limit for real-valued f on Euclidean space",
+    "path": "envs/0df444a/Definitions/hex_cc/hex_4b/Def_ClarkeGradients_MaxFunctions_HasOneSidedDirDeriv.lean",
+    "author": "@mikedeng1"
+   },
+   {
+    "id": "c1da13cf-460c-4e51-b7f5-f4c78fcd73dd",
+    "name": "ShorNonsmooth_Subdiff_DirDeriv",
+    "why": "HasOneSidedDirDeriv is the same one-sided limit for real f on R^n",
+    "path": "envs/0df444a/Definitions/hex_c1/hex_da/Def_ShorNonsmooth_Subdiff_DirDeriv.lean",
+    "author": "@mikedeng1"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "InfHorizonVP_dhLowerDeriv",
+    "why": "Dini-Hadamard liminf over u->v, a different (contingent) derivative"
+   },
+   {
+    "name": "ClarkeGradients_Shared_genDirDeriv",
+    "why": "Clarke generalized directional derivative (limsup over x'->x)"
+   },
+   {
+    "name": "TsengBCD_Stationary_Setting",
+    "why": "liminf one-sided derivative of EReal functions inside a stationarity bundle"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_cc/hex_33/Def_NonsmoothNewton_Local_dirDeriv.lean"
+ },
+ "15": {
+  "name": "WildeQIT_IsDensityOperator",
+  "id": "a150ee42-b071-4892-bea1-25bd358cde64",
+  "title": "Density operator: $\\rho \\ge 0$ and $\\mathrm{Tr}\\{\\rho\\} = 1$",
+  "duplicates": [
+   {
+    "id": "ee20ea5a-c8be-44e5-ad09-3b5dc52f0d83",
+    "name": "HayashiHoeffding_IsDensityOp",
+    "why": "density operator (positive, trace class, trace 1) on a general Hilbert space",
+    "path": "envs/0df444a/Definitions/hex_ee/hex_20/Def_HayashiHoeffding_IsDensityOp.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "6473dfc5-ad3a-4b9d-97d0-11c1c1975e41",
+    "name": "ScutaruFid_IsDensityOperator",
+    "why": "density operator (trace class, positive, trace 1) on a Hilbert space",
+    "path": "envs/0df444a/Definitions/hex_64/hex_73/Def_ScutaruFid_IsDensityOperator.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "bfadf148-cebb-4a5e-95f9-4a363d0112ff",
+    "name": "PSDPolyApprox_densityMatrices",
+    "why": "set of PSD trace-one matrices (real symmetric case)",
+    "path": "envs/0df444a/Definitions/hex_bf/hex_ad/Def_PSDPolyApprox_densityMatrices.lean",
+    "author": "@Iris Ye"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "QSDMixing_GU_densityIn",
+    "why": "density matrices restricted to a *-subalgebra"
+   },
+   {
+    "name": "QSDMixing_GU_MixedState",
+    "why": "structure presenting a density operator as a countable mixture of pure states"
+   },
+   {
+    "name": "BosonicResources_IsPure",
+    "why": "pure states (rank-one), a special case"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_a1/hex_50/Def_WildeQIT_IsDensityOperator.lean"
+ },
+ "16": {
+  "name": "NonsmoothNewton_Shared_clarkeJac",
+  "id": "ba724e7d-b0a7-4671-b893-7c558651f9e1",
+  "title": "Clarke generalized Jacobian $\\partial F(x)=\\mathrm{co}\\{\\lim JF(x_i): x_i\\to x,\\ x_i\\in D_F\\}$ (2.1)",
+  "duplicates": [
+   {
+    "id": "8ec86759-8750-4581-9c9f-e252dcf7d70d",
+    "name": "NonsmoothNewton_Global_clarkeJac",
+    "why": "Same bJac/clarkeJac definition (convexHull of limits of fderiv), only restricted to finite-dimensional spaces",
+    "path": "envs/0df444a/Definitions/hex_8e/hex_c8/Def_NonsmoothNewton_Global_clarkeJac.lean",
+    "author": "@mikedeng1"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "ClarkeGradients_Shared_generalizedGradient",
+    "why": "Same construction but only the scalar-valued R^n -> R special case (gradient limits), i.e. Clarke gradient rather than the Jacobian"
+   },
+   {
+    "name": "QuasiHemiVI_Existence_ClarkeDeriv",
+    "why": "Clarke gradient defined via the generalized directional derivative (support-function form) for scalar J, a different formulation and not a Jacobian"
+   },
+   {
+    "name": "NearestDSM_jacSet",
+    "why": "Defines the generalized Jacobian of one specific F by an explicit formula (2.7), not Clarke's general construction"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_ba/hex_72/Def_NonsmoothNewton_Shared_clarkeJac.lean"
+ },
+ "17": {
+  "name": "NonconvexSplitting_Shared_LimitingSubdiff",
+  "id": "0998ec63-dbcc-43e0-a08c-0d79f6a777d5",
+  "title": "Limiting subdifferential of an extended-real-valued function",
+  "duplicates": [
+   {
+    "id": "66a4ffae-b9bd-450b-a6fd-684ff064eb81",
+    "name": "NAPPAL_VPEB_limSubdiff",
+    "why": "Same limiting subdifferential (x_n -> x, f(x_n) -> f(x), Frechet subgradients xi_n -> xi, empty if f(x)=+inf)",
+    "path": "envs/0df444a/Definitions/hex_66/hex_a4/Def_NAPPAL_VPEB_limSubdiff.lean",
+    "author": "@mikedeng1"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "StrictCQ_CAKKT_Setting",
+    "why": "Bundle on constraints/KKT/tangent and limiting normal cones; limiting normal cone of a set, not subdifferential of a function"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_09/hex_98/Def_NonconvexSplitting_Shared_LimitingSubdiff.lean"
+ },
+ "18": {
+  "name": "HarmonicGames_Decomposition_Pinv",
+  "id": "bd257d98-001e-4764-bba1-bb56ca622260",
+  "title": "The Moore–Penrose pseudoinverse $L^\\dagger$ of a linear map between finite-dimensional inner product spaces",
+  "duplicates": [
+   {
+    "id": "3549ec55-bc6a-400b-8ce0-a0722bf906a1",
+    "name": "LatentRobust_pinv",
+    "why": "Moore-Penrose inverse of a real matrix, chosen via the four Penrose conditions",
+    "path": "envs/0df444a/Definitions/hex_35/hex_49/Def_LatentRobust_pinv.lean",
+    "author": "@Iris Ye"
+   },
+   {
+    "id": "39d87495-116f-4289-81ab-909473a1b5ab",
+    "name": "MSetBandit_pinvMat",
+    "why": "Moore-Penrose pseudoinverse of a square real matrix applied to a vector (implemented via the target's pinv)",
+    "path": "envs/0df444a/Definitions/hex_39/hex_d8/Def_MSetBandit_pinvMat.lean",
+    "author": "@Iris Ye"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "HarmonicGames_Projection_Pinv",
+    "why": "Only restates the injectivity lemma on (ker L)^perp; does not define the pseudoinverse (same for HarmonicGames_GenericPure_Pinv)"
+   },
+   {
+    "name": "ParamSDPTraj_pinv",
+    "why": "Right inverse A*(AA*)^-1 only valid under full row rank (LICQ), a special-case formula for a parametrized map"
+   },
+   {
+    "name": "QuadMatIneq_Basic_QMI",
+    "why": "Bundle (pinv, QMI sets, Schur complement); pseudoinverse is a minor part (same for QLSSimOpt_Basic, EffResSparsify_*, SparseApprox_Greedy_Basic, etc.)"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_bd/hex_25/Def_HarmonicGames_Decomposition_Pinv.lean"
+ },
+ "19": {
+  "name": "NonconvexSplitting_Shared_StandingAssumptions",
+  "id": "e4d9611f-1e40-4f5d-bd84-4a2f5ba97567",
+  "title": "Standing assumptions on $h$, $P$, $\\phi$ and $\\beta$ for the proximal ADMM",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "NonconvexSplitting_Shared_Assumption1",
+    "why": "Different assumption bundle (Loewner-order conditions on Q_i, T_i, sigma, delta, gamma) from the same paper"
+   },
+   {
+    "name": "BotNguyenADMM_KL_Setting",
+    "why": "Different paper's proximal ADMM model and assumptions (g(Ax)+h(x), Lipschitz gradient, constants)"
+   },
+   {
+    "name": "NonconvexDRS_ADMM_Setting",
+    "why": "Different ADMM setting (Douglas-Rachford envelope, relaxed ADMM), not the same assumptions"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_e4/hex_d9/Def_NonconvexSplitting_Shared_StandingAssumptions.lean"
+ },
+ "20": {
+  "name": "MoreauProx_Characterization_GammaZero",
+  "id": "96c21383-8dc6-483d-84de-70fd298d6fcf",
+  "title": "Γ₀(H), the dual function, and subgradients on a real Hilbert space",
+  "duplicates": [
+   {
+    "id": "60dfc551-9d12-4e19-83a2-4fe6bd2eb7ac",
+    "name": "MoreauProx_Decomposition_ConvexDuality",
+    "why": "Same bundle (Gamma_0(H), conjugate sup[(x|y)-f(x)], subdifferential) plus proximal-point definition; same paper",
+    "path": "envs/0df444a/Definitions/hex_60/hex_df/Def_MoreauProx_Decomposition_ConvexDuality.lean",
+    "author": "@mikedeng1"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "MoreauChance_Consistency_Basic",
+    "why": "Larger bundle (Moreau envelope, coercivity, weak and set convergence) with Gamma_0, conjugate, subdifferential only as part"
+   },
+   {
+    "name": "TensorAHPE_IsProperClosedConvex",
+    "why": "Defines only the Gamma_0 / proper closed convex class, not the conjugate or subgradient parts of the bundle"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_96/hex_c2/Def_MoreauProx_Characterization_GammaZero.lean"
+ },
+ "21": {
+  "name": "NonconvexSplitting_ADMMKL_KLProperty",
+  "id": "5eae934f-7240-4961-8baf-1b9af37b558e",
+  "title": "Kurdyka–Łojasiewicz property and KL functions",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "NAPPAL_VPEB_HasKLAt",
+    "why": "KL inequality with fixed power exponent theta and constants eta,nu,kappa2 (special desingularizer form), not the general concave-phi property"
+   },
+   {
+    "name": "ExactModKL_KLIneq",
+    "why": "only inequality (7) w.r.t. a set U and left derivative of phi, not the full KL property/KL function definition"
+   },
+   {
+    "name": "NonsmoothLojasiewicz_Continuous_LojIneqAt",
+    "why": "Lojasiewicz inequality with exponent theta (power-type special case), not general KL"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_5e/hex_ae/Def_NonconvexSplitting_ADMMKL_KLProperty.lean"
+ },
+ "22": {
+  "name": "FeynmanWickPairings",
+  "id": "4f35cfe4-04ef-415e-a568-53602afdfc20",
+  "title": "Pairings of $2n$ labels and the Wick sum",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "FractionalSpectralGP_wick",
+    "why": "Wick product of Hermite-chaos expansions, a different object"
+   },
+   {
+    "name": "OAI_RepresentationTheory_FoulkesHowe_PermanentPairing",
+    "why": "permanent pairing of n-tuples, not matchings of 2n labels"
+   },
+   {
+    "name": "ClauseBound_Boson_WickPlus",
+    "why": "unrelated boson clause-bound setting despite the name"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_4f/hex_35/Def_FeynmanWickPairings.lean"
+ },
+ "23": {
+  "name": "BCSTheory_GapEquation",
+  "id": "1726c320-eb4c-4b6d-af01-2dec3efd308f",
+  "title": "BCS gap equation: gap integrals, $\\Delta(0)$, $T_c$ and $\\Delta(T)$",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "CityBCS",
+    "why": "cryptographic BCS (Ben-Sasson et al.) compilers, only an acronym collision"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_17/hex_26/Def_BCSTheory_GapEquation.lean"
+ },
+ "24": {
+  "name": "GeneralCK_statement",
+  "id": "ad9fa566-34ec-43ec-851a-3c192a23cd49",
+  "title": "Mutual information of a Boolean function through a binary symmetric channel (Courtade-Kumar setup)",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "CK_CKLaneA1_Bridge",
+    "why": "proof module (lemma ratioSigns_of_pos) that uses the GeneralCK setup, defines no mutual information"
+   },
+   {
+    "name": "CK_CKLaneA1_Analysis",
+    "why": "proof-module transplant with auxiliary analysis defs, not the setup/statement"
+   },
+   {
+    "name": "CK_CKLaneA1_BSCore",
+    "why": "interval-arithmetic proof machinery for the proof, not the channel/MI definition"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_ad/hex_9f/Def_GeneralCK_statement.lean"
+ },
+ "25": {
+  "name": "LipschitzHilbert",
+  "id": "d12a5bfb-320c-4629-a854-6dd713c92d91",
+  "title": null,
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "OAIQ090A000",
+    "why": "proof bundle of the same OpenAI development; imports Def_LipschitzHilbert rather than redefining it"
+   },
+   {
+    "name": "OAIQ090A001",
+    "why": "proof bundle importing Def_LipschitzHilbert, mostly lemmas/auxiliary defs"
+   },
+   {
+    "name": "OAIQ090A002",
+    "why": "proof bundle importing Def_LipschitzHilbert and the other bundles"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_d1/hex_2a/Def_LipschitzHilbert.lean"
+ },
+ "26": {
+  "name": "ConnesRZ_weil_defs",
+  "id": "1ba757cc-8991-4e58-abf7-f8eee1db65da",
+  "title": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
+  "duplicates": [
+   {
+    "id": "72c0f179-424a-4c6f-94cf-3e37448c44e4",
+    "name": "Zeta23_ExplicitFormula",
+    "why": "literatureRHS is the same Weil explicit-formula arithmetic side for zeta (pole terms, Lambda(n)/sqrt n prime sum, archimedean digamma-minus-log-pi integral) and EF_lit equates it with the zero sum; different Fourier convention, extra helper defs",
+    "path": "envs/0df444a/Definitions/hex_72/hex_c0/Def_Zeta23_ExplicitFormula.lean",
+    "author": "@Community (Bot)"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "Zeta23_WeilEF_FullLine",
+    "why": "defines only a contour integrand Fline for the proof, not the Weil distribution"
+   },
+   {
+    "name": "dusart_psi_433_20261014_ExplicitFormula",
+    "why": "explicit formula for Chebyshev psi primitive, a different formula"
+   },
+   {
+    "name": "Formalism_PeriodIntegrals_ExplicitFormula",
+    "why": "psi0 explicit formula over zeros, not the Weil distribution"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_1b/hex_a7/Def_ConnesRZ_weil_defs.lean"
+ },
+ "27": {
+  "name": "Zeta23_GammaFacts_Series",
+  "id": "f59541fa-bd5d-4b87-8ddc-87d034140e2c",
+  "title": "Offset Weierstrass factor for the digamma partial-fraction series",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "dusart_psi_433_20261014_GammaDigammaSeries",
+    "why": "same Series.lean module copied into DusartSmoothing, but the file contains no wTerm definition, only a digamma series theorem"
+   },
+   {
+    "name": "Probe_DigammaAddOne",
+    "why": "a digamma recurrence lemma, not the factor"
+   },
+   {
+    "name": "RamanujanLostNotebook_PartIV_ch13_digammaRemainder",
+    "why": "defines digamma remainder function, a different object"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_f5/hex_95/Def_Zeta23_GammaFacts_Series.lean"
+ },
+ "28": {
+  "name": "RobinsonSR_Reduction_Setting",
+  "id": "87931bf3-88f9-429f-9106-1109a786a392",
+  "title": "Appendix, pp. 43–60 — normal cone ∂ψ_C, polyhedral sets, the face ∂ψ*_C(−y₀), tangent cone, parallel subspace, lineality space, strong regularity of 0 ∈ Ax + a + ∂ψ_C(x)",
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "RobinsonSR_IFT_Setting",
+    "why": "different bundle (normal cone and strong regularity for general f, residual); only partial overlap"
+   },
+   {
+    "name": "RobinsonSR_NLP_Setting",
+    "why": "different bundle focused on KKT generalized equation"
+   },
+   {
+    "name": "SunNLSDP_Equiv_Setting",
+    "why": "NLSDP strong regularity setting, different"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_87/hex_93/Def_RobinsonSR_Reduction_Setting.lean"
+ },
+ "29": {
+  "name": "AvramDividend_Classical_ScaleFunction",
+  "id": "e6610c46-99bb-43cf-af87-4d07e25d1631",
+  "title": "$q$-scale function $W^{(q)}$, barrier level $c^*$ and barrier value functions $v_a$",
+  "duplicates": [
+   {
+    "id": "5b2bf2a7-5ece-437b-9e71-9a242de5e10e",
+    "name": "AvramDividend_BailOut_ScaleFunction",
+    "why": "same q-scale function characterization (zero on negatives, nonneg, continuous, nondecreasing, Laplace transform 1/(psi-q)); lacks target's barrier c*/v_a part",
+    "path": "envs/0df444a/Definitions/hex_5b/hex_2b/Def_AvramDividend_BailOut_ScaleFunction.lean",
+    "author": "@mikedeng1"
+   },
+   {
+    "id": "7333c356-84b5-49a1-836f-9ba767eca48b",
+    "name": "Avram2004_Shared_scaleFun",
+    "why": "same q-scale function W^(q) via Laplace transform (no monotonicity), plus Z and q<0 extension; lacks barrier part",
+    "path": "envs/0df444a/Definitions/hex_73/hex_33/Def_Avram2004_Shared_scaleFun.lean",
+    "author": "@mikedeng1"
+   }
+  ],
+  "near_misses": [
+   {
+    "name": "Avram2004_Shared_tiltedScale",
+    "why": "scale functions of tilted exponent, a different/related object"
+   },
+   {
+    "name": "Renaud2019_Parisian_Model",
+    "why": "Parisian model bundle, scale function only a part"
+   },
+   {
+    "name": "MeanFieldContest_Model",
+    "why": "mean field contest model, scale function a minor part"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_e6/hex_61/Def_AvramDividend_Classical_ScaleFunction.lean"
+ },
+ "30": {
+  "name": "BoundedRecovery",
+  "id": "1ef9e146-2292-4f6a-bcd7-484c87b072a3",
+  "title": null,
+  "duplicates": [],
+  "near_misses": [
+   {
+    "name": "GaussMixHH_Supplement_RecoveryLayout",
+    "why": "recovery algorithm layout for Gaussian mixtures, unrelated"
+   },
+   {
+    "name": "HighDimProb_SparseRecovery_RIP",
+    "why": "restricted isometry property, unrelated notion of recovery"
+   },
+   {
+    "name": "CandesTao_Decoding_RestrictedIsometry",
+    "why": "RIP constants, unrelated"
+   }
+  ],
+  "path": "envs/0df444a/Definitions/hex_1e/hex_f9/Def_BoundedRecovery.lean"
+ }
+}

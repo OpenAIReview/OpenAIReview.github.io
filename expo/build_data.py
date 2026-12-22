@@ -17,14 +17,16 @@ meta = json.loads((SRC / "meta.json").read_text())
 
 COLLECTIONS = [
     {
-        # Shuze Chen's candidate list on prove2.me (Formalpedia, Review view): missions grouped by tag,
-        # definitions ranked by PageRank within each group. These are its first 10, in its order.
-        "id": "prove2me-review",
+        # One list of standalone definitions to rate. It starts with Shuze Chen's candidate list on prove2.me
+        # (Formalpedia, Review view: missions grouped by tag, definitions ranked by PageRank within each group;
+        # its first 10, in its order), and the concepts in OBJECTS below are added to it. We will rank the
+        # list ourselves later.
+        "id": "definitions",
         "kind": "review",
-        "title": "Prove2me's review list",
-        "area": "Prove2me review list",
+        "title": "Definitions",
+        "area": "Definitions",
         "featured": True,
-        "statement": r"""Ten definitions Prove2me wants reviewed. Prove2me grouped its missions by tag and ranked the definitions in each group by PageRank on the dependency graph, so these are definitions that much else builds on. Each comes with other papers' formalizations of the same concept, or, where there are none, explanations written for it and checked against its Lean.""",
+        "statement": r"""Definitions that much else builds on, and concepts that many papers formalize. Each comes with several explanations: other papers' formalizations of the same concept or, where there are none, explanations written for it and checked against its Lean. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.""",
         "defs": ["WassersteinDRO_Duality_empiricalDistribution", "AubinLipschitz_effDom", "EthierKurtz_itoStepSum",
                  "EthierKurtz_itoStepValue", "RandomGradFree_Nonsmooth_IsMetricProjection", "HighDimProb_SparseRecovery_L2Norm",
                  "MahlerConjecture", "Supermodularity_Cooperative_ShapleyValue", "WildeQIT_binaryEntropy",
@@ -332,19 +334,15 @@ OBJECTS = [
         "versions": ["BartlettBousquetMendelson_LocalRad_rademacherAvg", "EffRobustLearn_rademacherD"],
     },
 ]
-JUDGE = " Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean."
-for o in OBJECTS[1:]:
-    o["statement"] += JUDGE
+# Each concept joins the one list of definitions (its "statement" is not shown).
+definitions = next(c for c in collections if c["id"] == "definitions")
 for o in OBJECTS:
     versions = [version_of(n) for i, n in enumerate(o["versions"]) if i == 0 or matches(o["name"], n)]
     if len(versions) < 2:
         continue
     defs[o["name"]] = {"name": o["name"], "title": o["title"], "author": f"{len(versions)} formalizations",
                        "url": None, "source": "", "lean": None, "versions": versions}
-    collections.append({
-        "id": o["id"], "kind": "object", "area": o["area"], "featured": False, "theorem": None,
-        "title": o["title"], "statement": o["statement"], "author": None, "url": None, "defs": [o["name"]],
-    })
+    definitions["defs"].append(o["name"])
 
 playable = {n for n, x in defs.items() if len(x["versions"]) > 1}
 collections = [c for c in collections if c.get("featured") or set(c["defs"]) & playable]

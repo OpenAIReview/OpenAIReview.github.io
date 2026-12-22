@@ -1,3 +1,4 @@
 *.md
 .claude/
 !skill.md
+expo/.formalpedia_cache/

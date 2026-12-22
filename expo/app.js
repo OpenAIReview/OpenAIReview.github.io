@@ -23,7 +23,7 @@
       return this.state;
     },
     save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); } catch (e) { /* ignore */ } },
-    add(ev) { ev.voter = this.state.voter; ev.ts = new Date().toISOString(); this.state.events.push(ev); this.save(); },
+    add(ev) { ev.voter = this.state.voter; ev.ts = new Date().toISOString(); this.state.events.push(ev); this.save(); return ev; },
     events(type) { return this.state.events.filter((e) => e.type === type); },
     flag(versionId, kind) { return !!(this.state.flags[versionId] || {})[kind]; },
     setFlag(versionId, kind, on) {
@@ -43,7 +43,11 @@
       .map((e) => ({ id: e.id, author: e.author || "You", origin: "Your version", text: e.text, mine: true }));
     return def(name).versions.concat(own);
   }
-  const votesFor = (name) => Store.events("vote").filter((e) => e.def === name);
+  // A changed vote is a new vote event that `replaces` the old one's id; only the latest counts.
+  function votesFor(name) {
+    const all = Store.events("vote"), gone = new Set(all.map((e) => e.replaces).filter(Boolean));
+    return all.filter((e) => e.def === name && !gone.has(e.id));
+  }
   const pairKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
 
   /* Bradley–Terry strengths fitted by minorization–maximization. Each version
@@ -199,7 +203,7 @@
   }
 
   // ------------------------------------------------------------------ views
-  const LEDE = "Prove2me formalizes mathematics in Lean, and every definition comes with a plain-language explanation. " +
+  const LEDE = "Prove2me formalizes mathematics in Lean, and every definition comes with a natural-language explanation. " +
     "Many concepts are formalized again and again, each with its own explanation. Your votes decide which explanation " +
     "Prove2me shows first.";
 
@@ -224,7 +228,6 @@
     const lists = DATA.collections.filter((c) => c.kind === "review").map(card).join("");
     const proofs = DATA.collections.filter((c) => !c.kind)
       .sort((a, b) => (b.featured - a.featured) || (playable(a) - playable(b))).map(card).join("");
-    const concepts = DATA.collections.filter((c) => c.kind === "object").map(card).join("");
     app.innerHTML = `
       <section class="hero">
         <h1>Help Prove2me improve its definitions</h1>
@@ -235,12 +238,10 @@
         </div>
       </section>
       <div class="wrap">
-        ${lists ? `<h2 class="home-label">Prove2me review list</h2>
+        ${lists ? `<h2 class="home-label">Definitions</h2>
         <div class="list">${lists}</div>` : ""}
         <h2 class="home-label"${lists ? ' style="margin-top:44px"' : ""}>Proofs</h2>
         <div class="list">${proofs}</div>
-        <h2 class="home-label" style="margin-top:44px">Concepts</h2>
-        <div class="list">${concepts}</div>
       </div>`;
   }
 
@@ -267,7 +268,7 @@
       <div class="crumb"><a href="#/all">All collections</a> / ${esc(c.area)}</div>
       <header class="col-head">
         <h1 class="inline-math">${md(c.title, true)}</h1>
-        <div class="statement"><div class="tag">${c.kind === "object" ? "About this object" : c.kind === "review" ? "About this list" : "Theorem"}</div><div class="prose">${md(c.statement)}</div></div>
+        <div class="statement"><div class="tag">${c.kind === "review" ? "About this list" : "Theorem"}</div><div class="prose">${md(c.statement)}</div></div>
         ${c.url ? `<div class="byline">Formalized by ${esc(c.author)} · <a href="${esc(c.url)}" target="_blank">View on Prove2me ↗</a></div>` : ""}
         <div class="cta-row">
           ${left > 0 ? `<a class="btn" href="#/c/${c.id}/rate">Start rating →</a>` : `<button class="btn" disabled>Start rating</button>`}
@@ -300,23 +301,41 @@
   // Level navigation: previous / next level, and a dropdown of every level in order.
   function conceptNav(cur) {
     const ls = levels(), i = ls.findIndex((x) => x.n === cur);
-    const opts = ls.map((x, k) => `<option value="${esc(rateHref(x))}"${k === i ? " selected" : ""}>` +
-      `${k + 1}. ${esc(def(x.n).title.replace(/\$/g, ""))}${unfinished(x) ? "" : " ✓"}</option>`).join("");
-    const btn = (id, k, label) => ls[k] ? `<a class="btn ghost" id="${id}" href="${rateHref(ls[k])}">${label}</a>`
-      : `<span class="btn ghost disabled">${label}</span>`;
-    return `<div class="concept-nav">${btn("prev-level", i - 1, "← Previous")}
-      <select id="concept-pick" aria-label="Go to another level">${opts}</select>
-      ${btn("next-level", i + 1, "Skip to next →")}</div>`;
+    const items = ls.map((x, k) => `<a class="lvl${k === i ? " current" : ""}" href="${esc(rateHref(x))}">` +
+      `<span class="k">${k + 1}</span><span class="t inline-math">${md(def(x.n).title, true)}</span>` +
+      `${unfinished(x) ? "" : `<span class="ok" title="All pairs rated">✓</span>`}</a>`).join("");
+    // ← and → on the keyboard do the same; the key chips say so.
+    const arrow = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const btn = (id, k, label, d) => {
+      const inner = id === "prev-level" ? `${arrow(d)}Previous<kbd>←</kbd>` : `<kbd>→</kbd>Next${arrow(d)}`;
+      return ls[k] ? `<a class="btn ghost arrow key" id="${id}" href="${rateHref(ls[k])}" title="${label}" aria-label="${label}">${inner}</a>`
+        : `<span class="btn ghost arrow key disabled" aria-label="${label}">${inner}</span>`;
+    };
+    return `<div class="concept-nav">${btn("prev-level", i - 1, "Previous definition (←)", "M13 8H3M7 4 3 8l4 4")}
+      <div class="burger-wrap">
+        <button class="btn ghost burger" id="level-menu-btn" aria-haspopup="true" aria-expanded="false" title="All definitions">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>${i + 1} / ${ls.length}</span>
+        </button>
+        <div class="level-menu" id="level-menu" hidden>${items}</div>
+      </div>
+      ${btn("next-level", i + 1, "Next definition (→)", "M3 8h10M9 4l4 4-4 4")}</div>`;
   }
 
   // The order concepts are played in, like game levels. Each concept gets four scores in [0, 1]
   // and the levels are sorted by their mean, highest first:
   //   ease         short to read: percentile of median explanation length + ⅓ median Lean length
-  //   significance Prove2me's review list is ranked by PageRank (1st → 1, 10th → 0.55);
-  //                standalone concepts 0.5; definitions specific to one proof 0.3
+  //   significance rank r on Prove2me's review list (N ≈ 500 definitions): 1 − ½·log r / log N, so
+  //                #1 → 1, #30 → .73, #N → .5; Definitions not on the list (concepts many papers
+  //                formalize) .6; definitions specific to one proof .3. Until we compute our own PageRank.
   //   variance     versions differ: percentile of mean word-set (Jaccard) distance × (longest/shortest)^¼
   //   standalone   share of versions understandable without their paper (Sonnet's check)
   let LEVELS = null;
+  function sig(x) {
+    if (x.c.kind !== "review") return 0.3;
+    const r = def(x.n).p2mRank, N = DATA.p2mListSize || 500;
+    return r ? 1 - 0.5 * Math.log(r) / Math.log(N) : 0.6;
+  }
   function levels() {
     if (LEVELS) return LEVELS;
     const med = (xs) => { xs = xs.slice().sort((a, b) => a - b); return xs[Math.floor(xs.length / 2)] || 0; };
@@ -335,7 +354,7 @@
       return Object.assign(x, {
         len: med(vs.map((v) => v.text.length)) + med(vs.map((v) => (v.lean || "").length)) / 3,
         spread: spread(vs),
-        sig: x.c.kind === "review" ? 1 - x.c.defs.indexOf(x.n) / 20 : x.c.kind === "object" ? 0.5 : 0.3,
+        sig: sig(x),
         standalone: vs.filter((v) => v.selfContained !== false).length / vs.length,
       });
     });
@@ -357,13 +376,11 @@
     const col = name ? Object.assign({}, c, { defs: [name] }) : c;
     const key = name ? c.id + "/" + name : c.id;
     const back = name ? `#/c/${c.id}/d/${encodeURIComponent(name)}` : `#/c/${c.id}`;
-    const crumb = landing
-      ? `<a href="#/all">Browse all proofs and concepts →</a>`
-      : `<a href="#/all">All collections</a> / <a href="#/c/${c.id}">${esc(c.area)}</a> / ${name ? `<a href="${back}">${esc(name)}</a> / ` : ""}Rate`;
-    const intro = landing ? `<section class="intro">
+    const crumb = `<a href="#/all">All collections</a> / <a href="#/c/${c.id}">${esc(c.area)}</a> / ${name ? `<a href="${back}">${esc(name)}</a> / ` : ""}Rate`;
+    const intro = `<section class="intro">
         <h1>Help Prove2me improve its definitions</h1>
-        <p class="lede">${LEDE} Start with <b class="inline-math">${md(name ? def(name).title : c.title, true)}</b>: click the explanation you find clearer.</p>
-      </section>` : "";
+        <p class="lede">${LEDE}<span class="lede-next">${landing ? "Start with" : "Now rating"} <b class="inline-math">${md(name ? def(name).title : c.title, true)}</b>: click the explanation you find clearer.</span></p>
+      </section>`;
     document.title = landing ? "Help Prove2me improve its definitions"
       : "Rate · " + (name ? def(name).title : c.title).replace(/\$/g, "") + " — Explain";
     const st = colStats(col);
@@ -373,7 +390,7 @@
       current = null;
       const nx = name ? nextLevel(name) : null;
       app.innerHTML = `<div class="wrap"><div class="narrow">
-        ${landing ? intro : `<div class="crumb">${crumb}</div>`}
+        ${intro}<div class="crumb">${crumb}</div>
         ${st.pairs ? `<div class="done"><h2>You've rated every pair ${name ? "for this definition" : "here"}</h2>
           <p>Thanks! Your votes are in.${nx ? ` Next up: <b class="inline-math">${md(def(nx.n).title, true)}</b>.` : ""}</p>
           ${nx ? `<a class="btn" href="${rateHref(nx)}">Next concept →</a> &nbsp; ` : ""}<a class="btn${nx ? " ghost" : ""}" href="${back}">See the rankings</a>` : `<div class="done"><h2>Nothing to compare yet</h2>
@@ -384,7 +401,7 @@
     }
     current = Object.assign({ col: key, done: false }, pair);
     const d = def(pair.def);
-    const card = (v, L) => `<div class="pair-col"><div class="choice pickable" id="card-${L}" data-pick="${L}" title="Choose ${L.toUpperCase()} as clearer">
+    const card = (v, L) => `<div class="pair-col"><div class="choice pickable" id="card-${L}" data-pick="${L}" title="Choose ${L.toUpperCase()} as clearer (key ${L.toUpperCase()})">
         <div class="ch-head"><span class="letter">${L.toUpperCase()}</span><span class="who" id="who-${L}"></span></div>
         <div class="prose">${md(v.text)}</div>
       </div></div>`;
@@ -398,13 +415,14 @@
         <div class="progress"><span>${st.mine} of ${st.pairs} pairs rated</span><div class="bar"><i style="width:${pct(st.pairs ? st.mine / st.pairs : 0)}"></i></div></div>
       </div>
       <div class="q">
-        <h2 class="inline-math">${md(d.title, true)}</h2>
         ${conceptNav(pair.def)}
+        ${d.area ? `<div class="area-tag">${esc(d.area)}</div>` : ""}
+        <h2 class="inline-math">${md(d.title, true)}</h2>
       </div>
       ${proofContext(c)}
       <div class="pair quad">${leanSide(pair.a, "a")}${card(pair.a, "a")}${card(pair.b, "b")}${leanSide(pair.b, "b")}
       <div id="act">
-        <div class="why"><input id="why" maxlength="400" placeholder="Why? (optional) e.g. “B defines the gap before using it”"></div>
+        <div class="why"><textarea id="why" rows="1" maxlength="400" placeholder="Why? (optional) e.g. “B defines the gap before using it”"></textarea></div>
         <div class="subactions">
           <button id="skip">Skip this pair <kbd>S</kbd></button>
         </div>
@@ -412,7 +430,7 @@
       ${d.lean ? `<details class="lean"><summary>Lean source of <code>${esc(pair.def)}</code></summary><pre class="code">${lean(d.lean)}</pre></details>` : ""}
     </div>`;
 
-    app.querySelector("#concept-pick").onchange = (e) => { location.hash = e.target.value; };
+    app.querySelector("#level-menu-btn").onclick = (e) => { e.stopPropagation(); toggleLevelMenu(); };
     app.querySelectorAll("[data-flag]").forEach((b) => b.onclick = () => {
       const on = !b.classList.contains("on");
       b.classList.toggle("on", on);
@@ -429,25 +447,25 @@
   }
 
   function vote(w) {
-    if (!current || current.done) return;
+    if (!current) return;
+    // After voting, clicking the other card (or pressing its key) switches the vote.
+    const prev = current.vote;
+    if (current.done && (!prev || prev.w === w)) return;
     const why = (document.getElementById("why") || {}).value || "";
-    Store.add({ type: "vote", def: current.def, a: current.a.id, b: current.b.id, w, why: why.trim() });
-    current.done = true; lastDef = current.def;
+    current.vote = Store.add({ type: "vote", id: "vote-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      def: current.def, a: current.a.id, b: current.b.id, w, why: why.trim(), ...(prev ? { replaces: prev.id } : {}) });
     const A = document.getElementById("card-a"), B = document.getElementById("card-b");
-    A.classList.remove("pickable"); B.classList.remove("pickable");
+    A.classList.remove("pickable", "win", "lose"); B.classList.remove("pickable", "win", "lose");
     if (w === "a") { A.classList.add("win"); B.classList.add("lose"); }
     if (w === "b") { B.classList.add("win"); A.classList.add("lose"); }
-    const label = (v) => v.mine ? "your version"
-      : /^Written for/.test(v.origin || "") ? `an explanation ${esc(v.origin.toLowerCase())} (${esc(v.angle || "")}, ${esc(v.author)})`
-      : (v.origin === "Prove2me statement" ? "the Prove2me statement" : "a " + v.origin.toLowerCase()) + " by " + esc(v.author);
+    A.title = w === "a" ? "Your choice" : "Switch your vote to A";
+    B.title = w === "b" ? "Your choice" : "Switch your vote to B";
+    if (prev) return;
+    current.done = true; lastDef = current.def;
     const who = (v) => [v.origin, v.angle, v.author].filter(Boolean).join(" · ");
     document.getElementById("who-a").textContent = who(current.a);
     document.getElementById("who-b").textContent = who(current.b);
-    const r = rank(current.def), pos = (v) => r.findIndex((x) => x.v.id === v.id) + 1;
-    const choice = w === "tie" ? "a tie" : w.toUpperCase();
     document.getElementById("act").innerHTML = `<div class="reveal">
-      <div class="msg">You chose <b>${choice}</b>. A was ${label(current.a)} (now ranked #${pos(current.a)} of ${r.length});
-        B was ${label(current.b)} (#${pos(current.b)}).</div>
       <button class="btn" id="next">Next pair <span style="opacity:.75;font-weight:500;margin-left:4px">Enter</span></button>
     </div>`;
     document.getElementById("next").onclick = render;
@@ -461,14 +479,9 @@
   }
 
   // For a proof collection: the theorem the definitions are used to prove, to read them against.
-  // "Boyd & Vandenberghe, Convex Optimization (…), §2.6.1" → "Boyd & Vandenberghe, §2.6.1"
-  const shortRef = (p) => { const xs = p.split(", "); return xs.length > 1 && /^(§|Lemma|Theorem|Ch)/.test(xs[xs.length - 1])
-    ? xs[0] + ", " + xs[xs.length - 1] : xs[0].replace(/\s*\(.*$/, ""); };
-
   function proofContext(c, left) {
     if (c.kind || !c.statement) return "";
-    return `<div class="proof-ctx${left ? " left" : ""}"><div class="ctx-tag">Theorem this definition helps prove` +
-      `${c.paper ? ` · ${esc(shortRef(c.paper))}` : ""}</div><div class="prose">${md(c.statement)}</div></div>`;
+    return `<div class="proof-ctx${left ? " left" : ""}"><div class="prose">${md(c.statement)}</div></div>`;
   }
 
   function viewDef(c, name) {
@@ -492,6 +505,7 @@
     app.innerHTML = `<div class="wrap">
       <div class="crumb"><a href="#/all">All collections</a> / <a href="#/c/${c.id}">${esc(c.area)}</a> / ${esc(name)}</div>
       <div class="q" style="text-align:left;max-width:none;margin:0 0 22px">
+        ${d.area ? `<div class="area-tag">${esc(d.area)}</div>` : ""}
         <h2 class="inline-math">${md(d.title, true)}</h2>
         <div class="sub">${d.url ? `<code>${esc(name)}</code> · formalized by ${esc(d.author)} · <a href="${esc(d.url)}" target="_blank">Prove2me ↗</a>` : `${esc(d.author)}, each from a different paper; open “Lean” under a version to see that paper's definition`}</div>
       </div>
@@ -544,7 +558,19 @@
   }
   window.addEventListener("hashchange", () => { current = null; render(); window.scrollTo(0, 0); });
 
+  // The burger menu of every definition (level) on a rating page.
+  function toggleLevelMenu(open) {
+    const menu = document.getElementById("level-menu"), btn = document.getElementById("level-menu-btn");
+    if (!menu) return;
+    open = open === undefined ? menu.hidden : open;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    if (open) { const cur = menu.querySelector(".current"); if (cur) menu.scrollTop = cur.offsetTop - menu.clientHeight / 2; }
+  }
+  document.addEventListener("click", (e) => { if (!e.target.closest(".burger-wrap")) toggleLevelMenu(false); });
   document.addEventListener("keydown", (e) => {
+    const menu = document.getElementById("level-menu");
+    if (menu && !menu.hidden && e.key === "Escape") { toggleLevelMenu(false); return; }
     const onLanding = !location.hash.replace(/^#\/?/, "");
     if (!(location.hash.endsWith("/rate") || onLanding) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
@@ -552,7 +578,10 @@
       return;
     }
     if (current && current.done && e.key === "Enter") { e.preventDefault(); render(); return; }
-    const map = { ArrowLeft: "a", ArrowRight: "b", ArrowDown: "tie" };
+    // ← / → move between definitions; A / B pick a card, ↓ calls it a tie.
+    const nav = { ArrowLeft: "prev-level", ArrowRight: "next-level" }[e.key];
+    if (nav) { const el = document.getElementById(nav); if (el) { e.preventDefault(); location.hash = el.getAttribute("href"); } return; }
+    const map = { a: "a", A: "a", b: "b", B: "b", ArrowDown: "tie" };
     if (map[e.key]) { e.preventDefault(); vote(map[e.key]); }
     else if (e.key === "s" || e.key === "S") skip();
   });

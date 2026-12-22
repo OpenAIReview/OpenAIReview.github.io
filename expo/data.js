@@ -3,13 +3,13 @@ window.EXPO_DATA = {
  "snapshot": "snapshot of 3 December 2026",
  "collections": [
   {
-   "id": "prove2me-review",
-   "area": "Prove2me review list",
+   "id": "definitions",
+   "area": "Definitions",
    "featured": true,
    "theorem": null,
-   "title": "Prove2me's review list",
+   "title": "Definitions",
    "paper": null,
-   "statement": "Ten definitions Prove2me wants reviewed. Prove2me grouped its missions by tag and ranked the definitions in each group by PageRank on the dependency graph, so these are definitions that much else builds on. Each comes with other papers' formalizations of the same concept, or, where there are none, explanations written for it and checked against its Lean.",
+   "statement": "Definitions that much else builds on, and concepts that many papers formalize. Each comes with several explanations: other papers' formalizations of the same concept or, where there are none, explanations written for it and checked against its Lean. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
    "author": null,
    "url": null,
    "defs": [
@@ -22,7 +22,23 @@ window.EXPO_DATA = {
     "MahlerConjecture",
     "Supermodularity_Cooperative_ShapleyValue",
     "WildeQIT_binaryEntropy",
-    "EthierKurtz_HasBrownianItoIntegral"
+    "EthierKurtz_HasBrownianItoIntegral",
+    "TotalVariationDistance",
+    "MarkovChain",
+    "ShannonEntropy",
+    "KLDivergence",
+    "MutualInformation",
+    "NashEquilibrium",
+    "RademacherComplexity",
+    "DupacovaWets_Consistency_expect",
+    "NonsmoothNewton_Local_dirDeriv",
+    "WildeQIT_IsDensityOperator",
+    "NonsmoothNewton_Shared_clarkeJac",
+    "NonconvexSplitting_Shared_LimitingSubdiff",
+    "HarmonicGames_Decomposition_Pinv",
+    "MoreauProx_Characterization_GammaZero",
+    "ConnesRZ_weil_defs",
+    "AvramDividend_Classical_ScaleFunction"
    ],
    "kind": "review"
   },
@@ -127,104 +143,6 @@ window.EXPO_DATA = {
     "ActiveConstraints",
     "BasicSolution",
     "Vertex"
-   ]
-  },
-  {
-   "id": "total-variation",
-   "kind": "object",
-   "area": "Probability",
-   "featured": false,
-   "theorem": null,
-   "title": "Total variation distance",
-   "statement": "The **total variation distance** between two probability distributions is the largest difference in the probability they give to the same event. Formalpedia defines it separately in many papers, each in its own setting: finite sets, general measures, the torus, outputs of samplers. Each version below explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "TotalVariationDistance"
-   ]
-  },
-  {
-   "id": "markov-chain",
-   "kind": "object",
-   "area": "Probability",
-   "featured": false,
-   "theorem": null,
-   "title": "Markov chain",
-   "statement": "A **Markov chain** is a random sequence $X_0, X_1, \\dots$ whose next state depends only on the current one: given $X_n = i$, the next state is drawn from a fixed transition law $P(i, \\cdot)$, whatever happened before. Papers set it up differently: as a property of a process, as the law of the whole path built from an initial distribution and a transition kernel, on countable or general state spaces. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "MarkovChain"
-   ]
-  },
-  {
-   "id": "shannon-entropy",
-   "kind": "object",
-   "area": "Information theory",
-   "featured": false,
-   "theorem": null,
-   "title": "Shannon entropy",
-   "statement": "**Shannon entropy** measures the average uncertainty of a random outcome, $H(p) = -\\sum_x p(x) \\log p(x)$. Papers differ in the base of the logarithm (bits or nats) and in what they take as input: a distribution, a vector of masses, or a random variable. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "ShannonEntropy"
-   ]
-  },
-  {
-   "id": "kl-divergence",
-   "kind": "object",
-   "area": "Information theory",
-   "featured": false,
-   "theorem": null,
-   "title": "Kullback–Leibler divergence",
-   "statement": "The **Kullback–Leibler divergence** (relative entropy) $D(P \\| Q) = \\sum_x P(x) \\log \\frac{P(x)}{Q(x)}$ measures how far a distribution $P$ is from a reference $Q$. Versions differ in setting (finite sets or densities), in the base of the logarithm, and in how they treat $Q(x) = 0$. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "KLDivergence"
-   ]
-  },
-  {
-   "id": "mutual-information",
-   "kind": "object",
-   "area": "Information theory",
-   "featured": false,
-   "theorem": null,
-   "title": "Mutual information",
-   "statement": "**Mutual information** $I(X; Y)$ measures how much knowing one random variable tells you about another. Versions define it through entropies, $H(X) - H(X \\mid Y)$, or as the KL divergence between the joint law and the product of the marginals. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "MutualInformation"
-   ]
-  },
-  {
-   "id": "nash-equilibrium",
-   "kind": "object",
-   "area": "Game theory",
-   "featured": false,
-   "theorem": null,
-   "title": "Nash equilibrium",
-   "statement": "A **Nash equilibrium** is a choice of strategies in which no player can do better by changing only their own strategy. Each paper states it for its own game, so the versions differ in how players, strategies and payoffs are set up. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "NashEquilibrium"
-   ]
-  },
-  {
-   "id": "rademacher-complexity",
-   "kind": "object",
-   "area": "Learning theory",
-   "featured": false,
-   "theorem": null,
-   "title": "Rademacher complexity",
-   "statement": "The **Rademacher complexity** of a class of functions measures how well the class can match random signs $\\pm 1$ on a random sample. It is a standard measure of how much a class can overfit. Each version explains its own paper's definition, so judge whether it is clear and matches *its own* Lean.",
-   "author": null,
-   "url": null,
-   "defs": [
-    "RademacherComplexity"
    ]
   }
  ],
@@ -345,7 +263,9 @@ window.EXPO_DATA = {
      "context": "The empirical distribution of m samples from a set of N elements (Lemma 8.5.5)",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 1,
+   "area": "Probability & statistics"
   },
   "AubinLipschitz_effDom": {
    "name": "AubinLipschitz_effDom",
@@ -392,7 +312,9 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "Conjugate g* defined only by reference (2.5); equation numbers and Program unexplained"
     }
-   ]
+   ],
+   "p2mRank": 2,
+   "area": "Convex & variational analysis"
   },
   "EthierKurtz_itoStepSum": {
    "name": "EthierKurtz_itoStepSum",
@@ -454,7 +376,9 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 3,
+   "area": "Stochastic analysis"
   },
   "EthierKurtz_itoStepValue": {
    "name": "EthierKurtz_itoStepValue",
@@ -516,7 +440,9 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 4,
+   "area": "Stochastic analysis"
   },
   "RandomGradFree_Nonsmooth_IsMetricProjection": {
    "name": "RandomGradFree_Nonsmooth_IsMetricProjection",
@@ -610,7 +536,9 @@ window.EXPO_DATA = {
      "context": "Euclidean projection onto $[0,1]^d$",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 5,
+   "area": "Optimization"
   },
   "HighDimProb_SparseRecovery_L2Norm": {
    "name": "HighDimProb_SparseRecovery_L2Norm",
@@ -644,7 +572,9 @@ window.EXPO_DATA = {
      "context": "The Euclidean norm $\\|z\\|_2$",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 6,
+   "area": "Linear algebra"
   },
   "MahlerConjecture": {
    "name": "MahlerConjecture",
@@ -705,7 +635,9 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 7,
+   "area": "Convex geometry"
   },
   "Supermodularity_Cooperative_ShapleyValue": {
    "name": "Supermodularity_Cooperative_ShapleyValue",
@@ -739,7 +671,9 @@ window.EXPO_DATA = {
      "context": "Shapley value of a TU game on the player set S",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 8,
+   "area": "Game theory"
   },
   "WildeQIT_binaryEntropy": {
    "name": "WildeQIT_binaryEntropy",
@@ -773,7 +707,9 @@ window.EXPO_DATA = {
      "context": "Binary entropy $H_2$ in bits",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 9,
+   "area": "Information theory"
   },
   "EthierKurtz_HasBrownianItoIntegral": {
    "name": "EthierKurtz_HasBrownianItoIntegral",
@@ -835,7 +771,9 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "p2mRank": 10,
+   "area": "Stochastic analysis"
   },
   "MasulloRH_RegularizedTrace": {
    "name": "MasulloRH_RegularizedTrace",
@@ -909,7 +847,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "MasulloRH_RationalTrace": {
    "name": "MasulloRH_RationalTrace",
@@ -984,7 +923,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "ConnesRZ_weil_defs": {
    "name": "ConnesRZ_weil_defs",
@@ -1003,62 +943,22 @@ window.EXPO_DATA = {
      "lean": "open Complex MeasureTheory\n\nnoncomputable section\n\nnamespace ConnesRZ\n\n/-- Test functions on the idele class group component `ℝ*₊`, written additively via\n`u = e^t`: smooth, compactly supported, complex valued functions on `ℝ`. -/\ndef IsTest (g : ℝ → ℂ) : Prop := ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g\n\n/-- Connes (12): `ĥ(z) = ∫_{C_k} h(u) |u|^z d*u`, written in the coordinate `u = e^t`\nand shifted by `1/2` so that `z` is the variable of the zeta function:\n`ĝ(z) = ∫_ℝ g(t) e^{(z - 1/2) t} dt`. -/\ndef mellinHat (g : ℝ → ℂ) (z : ℂ) : ℂ := ∫ t : ℝ, g t * Complex.exp ((z - 1 / 2) * t)\n\n/-- The involution `h*(u) = conj (h (u⁻¹))`, written additively. -/\ndef starInv (g : ℝ → ℂ) : ℝ → ℂ := fun t => starRingEnd ℂ (g (-t))\n\n/-- Convolution on the group `ℝ*₊ ≃ ℝ`. -/\ndef conv (g₁ g₂ : ℝ → ℂ) : ℝ → ℂ := fun t => ∫ s : ℝ, g₁ s * g₂ (t - s)\n\n/-- A zero of the Riemann zeta function in the critical strip. -/\ndef IsCriticalZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1\n\n/-- The multiplicity of `s` as a zero of the Riemann zeta function. -/\ndef zeroMult (s : ℂ) : ℕ := analyticOrderNatAt riemannZeta s\n\n/-- The finite (non archimedean) part of the Weil distribution: the sum over prime powers\n`Σ_{n ≥ 2} Λ(n) n^{-1/2} (g (log n) + g (-log n))`. -/\ndef primeSum (g : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ) *\n    (g (Real.log n) + g (-Real.log n))\n\n/-- The archimedean local term of the Weil distribution:\n`(1/2π) ∫_ℝ ĝ(1/2 + i r) (Re ψ(1/4 + i r/2) - log π) dr`, where `ψ = Γ'/Γ`. -/\ndef archTerm (g : ℝ → ℂ) : ℂ :=\n  ((1 : ℂ) / (2 * Real.pi)) * ∫ r : ℝ, mellinHat g (1 / 2 + I * r) *\n    ((((logDeriv Complex.Gamma (1 / 4 + I * r / 2)).re - Real.log Real.pi : ℝ) : ℂ))\n\n/-- The Weil distribution evaluated at a test function `g`: the arithmetic side of the\nexplicit formula, namely the two pole terms, minus the prime powers term, plus the\narchimedean term. -/\ndef weilDistribution (g : ℝ → ℂ) : ℂ :=\n  mellinHat g 0 + mellinHat g 1 - primeSum g + archTerm g\n\n/-- The spectral side: the sum of `ĝ(ρ)` over the zeros `ρ` of zeta in the critical strip,\neach counted with its multiplicity. -/\ndef zeroSum (g : ℝ → ℂ) : ℂ :=\n  ∑' ρ : {s : ℂ // IsCriticalZero s}, (zeroMult ρ.1 : ℂ) * mellinHat g ρ.1\n\nend ConnesRZ",
      "url": "https://prove2.me/theorems/1ba757cc-8991-4e58-abf7-f8eee1db65da",
      "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
-     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
-     "selfContained": true
+     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)"
     },
     {
-     "id": "ConnesRZ_weil_defs--gen-formal",
-     "author": "Claude Sonnet",
-     "origin": "Written for this proof",
-     "text": "For a test function $g:\\mathbb R\\to\\mathbb C$ (`IsTest`: $C^\\infty$ with compact support), the **Mellin-type transform** `mellinHat` is $\\hat g(z)=\\int_{\\mathbb R} g(t)\\,e^{(z-1/2)t}\\,dt$. The **Weil distribution** `weilDistribution` is the complex number\n$$W(g)=\\hat g(0)+\\hat g(1)-\\sum_{n\\ge 2}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(g(\\log n)+g(-\\log n)\\bigr)+\\frac1{2\\pi}\\int_{\\mathbb R}\\hat g(\\tfrac12+ir)\\bigl(\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi\\bigr)dr,$$\nwith $\\psi=\\Gamma'/\\Gamma$ (`logDeriv Complex.Gamma`), the sum being `primeSum` (a `tsum` over $n:\\mathbb N$) and the integral part `archTerm`. The **zero sum** `zeroSum` is $\\sum_\\rho m_\\rho\\hat g(\\rho)$ over the subtype `IsCriticalZero` ($\\zeta(s)=0$, $0<\\operatorname{Re}s<1$), with $m_\\rho$ = `zeroMult` = `analyticOrderNatAt riemannZeta`, a natural number. All integrals and `tsum`s are Lean's totalized ones, so they return $0$ when not integrable or summable. `starInv` ($g^*(t)=\\overline{g(-t)}$) and `conv` (convolution on $\\mathbb R$) are also defined.",
-     "leanName": "ConnesRZ_weil_defs",
-     "lean": "open Complex MeasureTheory\n\nnoncomputable section\n\nnamespace ConnesRZ\n\n/-- Test functions on the idele class group component `ℝ*₊`, written additively via\n`u = e^t`: smooth, compactly supported, complex valued functions on `ℝ`. -/\ndef IsTest (g : ℝ → ℂ) : Prop := ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g\n\n/-- Connes (12): `ĥ(z) = ∫_{C_k} h(u) |u|^z d*u`, written in the coordinate `u = e^t`\nand shifted by `1/2` so that `z` is the variable of the zeta function:\n`ĝ(z) = ∫_ℝ g(t) e^{(z - 1/2) t} dt`. -/\ndef mellinHat (g : ℝ → ℂ) (z : ℂ) : ℂ := ∫ t : ℝ, g t * Complex.exp ((z - 1 / 2) * t)\n\n/-- The involution `h*(u) = conj (h (u⁻¹))`, written additively. -/\ndef starInv (g : ℝ → ℂ) : ℝ → ℂ := fun t => starRingEnd ℂ (g (-t))\n\n/-- Convolution on the group `ℝ*₊ ≃ ℝ`. -/\ndef conv (g₁ g₂ : ℝ → ℂ) : ℝ → ℂ := fun t => ∫ s : ℝ, g₁ s * g₂ (t - s)\n\n/-- A zero of the Riemann zeta function in the critical strip. -/\ndef IsCriticalZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1\n\n/-- The multiplicity of `s` as a zero of the Riemann zeta function. -/\ndef zeroMult (s : ℂ) : ℕ := analyticOrderNatAt riemannZeta s\n\n/-- The finite (non archimedean) part of the Weil distribution: the sum over prime powers\n`Σ_{n ≥ 2} Λ(n) n^{-1/2} (g (log n) + g (-log n))`. -/\ndef primeSum (g : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ) *\n    (g (Real.log n) + g (-Real.log n))\n\n/-- The archimedean local term of the Weil distribution:\n`(1/2π) ∫_ℝ ĝ(1/2 + i r) (Re ψ(1/4 + i r/2) - log π) dr`, where `ψ = Γ'/Γ`. -/\ndef archTerm (g : ℝ → ℂ) : ℂ :=\n  ((1 : ℂ) / (2 * Real.pi)) * ∫ r : ℝ, mellinHat g (1 / 2 + I * r) *\n    ((((logDeriv Complex.Gamma (1 / 4 + I * r / 2)).re - Real.log Real.pi : ℝ) : ℂ))\n\n/-- The Weil distribution evaluated at a test function `g`: the arithmetic side of the\nexplicit formula, namely the two pole terms, minus the prime powers term, plus the\narchimedean term. -/\ndef weilDistribution (g : ℝ → ℂ) : ℂ :=\n  mellinHat g 0 + mellinHat g 1 - primeSum g + archTerm g\n\n/-- The spectral side: the sum of `ĝ(ρ)` over the zeros `ρ` of zeta in the critical strip,\neach counted with its multiplicity. -/\ndef zeroSum (g : ℝ → ℂ) : ℂ :=\n  ∑' ρ : {s : ℂ // IsCriticalZero s}, (zeroMult ρ.1 : ℂ) * mellinHat g ρ.1\n\nend ConnesRZ",
-     "url": "https://prove2.me/theorems/1ba757cc-8991-4e58-abf7-f8eee1db65da",
-     "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
-     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
-     "angle": "Formal first",
-     "selfContained": true
-    },
-    {
-     "id": "ConnesRZ_weil_defs--gen-intuition",
-     "author": "Claude Sonnet",
-     "origin": "Written for this proof",
-     "text": "Write positive reals as $u=e^t$, so functions on the multiplicative group $\\mathbb R_{>0}$ become functions $g(t)$ on the line. Then $\\hat g(z)$ is a Mellin transform: it pairs $g$ with the character $u^{z-1/2}$. On the critical line $z=\\tfrac12+ir$ it is just the Fourier transform $\\int g(t)e^{irt}\\,dt$.\n\nTwo descriptions of one quantity are in play. On the spectral side, $g$ is probed at every nontrivial zero $\\rho$ of $\\zeta$, each weighted by its multiplicity: `zeroSum`. On the arithmetic side, $g$ is probed at logarithms of prime powers (`primeSum`, weights $\\Lambda(n)/\\sqrt n$, symmetric in $\\pm\\log n$), at the two poles $z=0,1$ of the completed zeta function, and along the critical line against the Gamma-factor term `archTerm`. Combining these four pieces as $\\hat g(0)+\\hat g(1)-\\text{primes}+\\text{arch}$ gives `weilDistribution`.",
-     "leanName": "ConnesRZ_weil_defs",
-     "lean": "open Complex MeasureTheory\n\nnoncomputable section\n\nnamespace ConnesRZ\n\n/-- Test functions on the idele class group component `ℝ*₊`, written additively via\n`u = e^t`: smooth, compactly supported, complex valued functions on `ℝ`. -/\ndef IsTest (g : ℝ → ℂ) : Prop := ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g\n\n/-- Connes (12): `ĥ(z) = ∫_{C_k} h(u) |u|^z d*u`, written in the coordinate `u = e^t`\nand shifted by `1/2` so that `z` is the variable of the zeta function:\n`ĝ(z) = ∫_ℝ g(t) e^{(z - 1/2) t} dt`. -/\ndef mellinHat (g : ℝ → ℂ) (z : ℂ) : ℂ := ∫ t : ℝ, g t * Complex.exp ((z - 1 / 2) * t)\n\n/-- The involution `h*(u) = conj (h (u⁻¹))`, written additively. -/\ndef starInv (g : ℝ → ℂ) : ℝ → ℂ := fun t => starRingEnd ℂ (g (-t))\n\n/-- Convolution on the group `ℝ*₊ ≃ ℝ`. -/\ndef conv (g₁ g₂ : ℝ → ℂ) : ℝ → ℂ := fun t => ∫ s : ℝ, g₁ s * g₂ (t - s)\n\n/-- A zero of the Riemann zeta function in the critical strip. -/\ndef IsCriticalZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1\n\n/-- The multiplicity of `s` as a zero of the Riemann zeta function. -/\ndef zeroMult (s : ℂ) : ℕ := analyticOrderNatAt riemannZeta s\n\n/-- The finite (non archimedean) part of the Weil distribution: the sum over prime powers\n`Σ_{n ≥ 2} Λ(n) n^{-1/2} (g (log n) + g (-log n))`. -/\ndef primeSum (g : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ) *\n    (g (Real.log n) + g (-Real.log n))\n\n/-- The archimedean local term of the Weil distribution:\n`(1/2π) ∫_ℝ ĝ(1/2 + i r) (Re ψ(1/4 + i r/2) - log π) dr`, where `ψ = Γ'/Γ`. -/\ndef archTerm (g : ℝ → ℂ) : ℂ :=\n  ((1 : ℂ) / (2 * Real.pi)) * ∫ r : ℝ, mellinHat g (1 / 2 + I * r) *\n    ((((logDeriv Complex.Gamma (1 / 4 + I * r / 2)).re - Real.log Real.pi : ℝ) : ℂ))\n\n/-- The Weil distribution evaluated at a test function `g`: the arithmetic side of the\nexplicit formula, namely the two pole terms, minus the prime powers term, plus the\narchimedean term. -/\ndef weilDistribution (g : ℝ → ℂ) : ℂ :=\n  mellinHat g 0 + mellinHat g 1 - primeSum g + archTerm g\n\n/-- The spectral side: the sum of `ĝ(ρ)` over the zeros `ρ` of zeta in the critical strip,\neach counted with its multiplicity. -/\ndef zeroSum (g : ℝ → ℂ) : ℂ :=\n  ∑' ρ : {s : ℂ // IsCriticalZero s}, (zeroMult ρ.1 : ℂ) * mellinHat g ρ.1\n\nend ConnesRZ",
-     "url": "https://prove2.me/theorems/1ba757cc-8991-4e58-abf7-f8eee1db65da",
-     "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
-     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
-     "angle": "Intuition first",
-     "selfContained": true
-    },
-    {
-     "id": "ConnesRZ_weil_defs--gen-role",
-     "author": "Claude Sonnet",
-     "origin": "Written for this proof",
-     "text": "The proof needs one identity relating zeros of $\\zeta$ to primes, and these definitions are its two sides. `ConnesRZ.explicit_formula` states that for every `IsTest` function the family $\\rho\\mapsto m_\\rho\\hat g(\\rho)$ over `IsCriticalZero` points has `HasSum` equal to `weilDistribution g`; the other consumers use the same two objects: `actual_zero_reciprocal_square_summable` bounds $m_\\rho/(1+|\\gamma_\\rho|^2)$ over the same index set, and the `MasulloRH` theorems compare `weilDistribution` of a pulled-back test $u\\mapsto\\varphi(e^u)$ with a spectral sum or a geometric expression. So `IsCriticalZero` fixes the index set, `zeroMult` the weights, `mellinHat` the evaluation at zeros, and `weilDistribution` the target. Concretely, $W(g)$ is built from $\\hat g(0)$, $\\hat g(1)$, the prime-power sum (`primeSum`) and the Gamma integral (`archTerm`), all with Lean's totalized conventions.",
-     "leanName": "ConnesRZ_weil_defs",
-     "lean": "open Complex MeasureTheory\n\nnoncomputable section\n\nnamespace ConnesRZ\n\n/-- Test functions on the idele class group component `ℝ*₊`, written additively via\n`u = e^t`: smooth, compactly supported, complex valued functions on `ℝ`. -/\ndef IsTest (g : ℝ → ℂ) : Prop := ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g\n\n/-- Connes (12): `ĥ(z) = ∫_{C_k} h(u) |u|^z d*u`, written in the coordinate `u = e^t`\nand shifted by `1/2` so that `z` is the variable of the zeta function:\n`ĝ(z) = ∫_ℝ g(t) e^{(z - 1/2) t} dt`. -/\ndef mellinHat (g : ℝ → ℂ) (z : ℂ) : ℂ := ∫ t : ℝ, g t * Complex.exp ((z - 1 / 2) * t)\n\n/-- The involution `h*(u) = conj (h (u⁻¹))`, written additively. -/\ndef starInv (g : ℝ → ℂ) : ℝ → ℂ := fun t => starRingEnd ℂ (g (-t))\n\n/-- Convolution on the group `ℝ*₊ ≃ ℝ`. -/\ndef conv (g₁ g₂ : ℝ → ℂ) : ℝ → ℂ := fun t => ∫ s : ℝ, g₁ s * g₂ (t - s)\n\n/-- A zero of the Riemann zeta function in the critical strip. -/\ndef IsCriticalZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1\n\n/-- The multiplicity of `s` as a zero of the Riemann zeta function. -/\ndef zeroMult (s : ℂ) : ℕ := analyticOrderNatAt riemannZeta s\n\n/-- The finite (non archimedean) part of the Weil distribution: the sum over prime powers\n`Σ_{n ≥ 2} Λ(n) n^{-1/2} (g (log n) + g (-log n))`. -/\ndef primeSum (g : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ) *\n    (g (Real.log n) + g (-Real.log n))\n\n/-- The archimedean local term of the Weil distribution:\n`(1/2π) ∫_ℝ ĝ(1/2 + i r) (Re ψ(1/4 + i r/2) - log π) dr`, where `ψ = Γ'/Γ`. -/\ndef archTerm (g : ℝ → ℂ) : ℂ :=\n  ((1 : ℂ) / (2 * Real.pi)) * ∫ r : ℝ, mellinHat g (1 / 2 + I * r) *\n    ((((logDeriv Complex.Gamma (1 / 4 + I * r / 2)).re - Real.log Real.pi : ℝ) : ℂ))\n\n/-- The Weil distribution evaluated at a test function `g`: the arithmetic side of the\nexplicit formula, namely the two pole terms, minus the prime powers term, plus the\narchimedean term. -/\ndef weilDistribution (g : ℝ → ℂ) : ℂ :=\n  mellinHat g 0 + mellinHat g 1 - primeSum g + archTerm g\n\n/-- The spectral side: the sum of `ĝ(ρ)` over the zeros `ρ` of zeta in the critical strip,\neach counted with its multiplicity. -/\ndef zeroSum (g : ℝ → ℂ) : ℂ :=\n  ∑' ρ : {s : ℂ // IsCriticalZero s}, (zeroMult ρ.1 : ℂ) * mellinHat g ρ.1\n\nend ConnesRZ",
-     "url": "https://prove2.me/theorems/1ba757cc-8991-4e58-abf7-f8eee1db65da",
-     "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
-     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
-     "angle": "Role in the proof",
-     "selfContained": true
-    },
-    {
-     "id": "ConnesRZ_weil_defs--gen-example",
-     "author": "Claude Sonnet",
-     "origin": "Written for this proof",
-     "text": "Take $g$ to be a smooth bump supported in $[-1,1]$. Then $g(\\pm\\log n)=0$ once $\\log n>1$, so `primeSum` only sees $n=2$ (and $n=1$, which has $\\Lambda(1)=0$); the prime term reduces to $\\Lambda(2)2^{-1/2}(g(\\log2)+g(-\\log2))$, and $n=0$ also contributes $0$ since $\\Lambda(0)=0$. The transform $\\hat g(z)=\\int_{-1}^{1}g(t)e^{(z-1/2)t}dt$ is an entire function of $z$. At $z=\\tfrac12+ir$ it equals $\\int g(t)e^{irt}\\,dt$, which is how `archTerm` uses it against $\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi$. In general, `weilDistribution g` is $\\hat g(0)+\\hat g(1)-\\texttt{primeSum}\\,g+\\texttt{archTerm}\\,g$ for any smooth compactly supported $g$, and `zeroSum g` is $\\sum_\\rho m_\\rho\\hat g(\\rho)$ over zeros with $0<\\operatorname{Re}\\rho<1$.",
-     "leanName": "ConnesRZ_weil_defs",
-     "lean": "open Complex MeasureTheory\n\nnoncomputable section\n\nnamespace ConnesRZ\n\n/-- Test functions on the idele class group component `ℝ*₊`, written additively via\n`u = e^t`: smooth, compactly supported, complex valued functions on `ℝ`. -/\ndef IsTest (g : ℝ → ℂ) : Prop := ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g\n\n/-- Connes (12): `ĥ(z) = ∫_{C_k} h(u) |u|^z d*u`, written in the coordinate `u = e^t`\nand shifted by `1/2` so that `z` is the variable of the zeta function:\n`ĝ(z) = ∫_ℝ g(t) e^{(z - 1/2) t} dt`. -/\ndef mellinHat (g : ℝ → ℂ) (z : ℂ) : ℂ := ∫ t : ℝ, g t * Complex.exp ((z - 1 / 2) * t)\n\n/-- The involution `h*(u) = conj (h (u⁻¹))`, written additively. -/\ndef starInv (g : ℝ → ℂ) : ℝ → ℂ := fun t => starRingEnd ℂ (g (-t))\n\n/-- Convolution on the group `ℝ*₊ ≃ ℝ`. -/\ndef conv (g₁ g₂ : ℝ → ℂ) : ℝ → ℂ := fun t => ∫ s : ℝ, g₁ s * g₂ (t - s)\n\n/-- A zero of the Riemann zeta function in the critical strip. -/\ndef IsCriticalZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1\n\n/-- The multiplicity of `s` as a zero of the Riemann zeta function. -/\ndef zeroMult (s : ℂ) : ℕ := analyticOrderNatAt riemannZeta s\n\n/-- The finite (non archimedean) part of the Weil distribution: the sum over prime powers\n`Σ_{n ≥ 2} Λ(n) n^{-1/2} (g (log n) + g (-log n))`. -/\ndef primeSum (g : ℝ → ℂ) : ℂ :=\n  ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ) *\n    (g (Real.log n) + g (-Real.log n))\n\n/-- The archimedean local term of the Weil distribution:\n`(1/2π) ∫_ℝ ĝ(1/2 + i r) (Re ψ(1/4 + i r/2) - log π) dr`, where `ψ = Γ'/Γ`. -/\ndef archTerm (g : ℝ → ℂ) : ℂ :=\n  ((1 : ℂ) / (2 * Real.pi)) * ∫ r : ℝ, mellinHat g (1 / 2 + I * r) *\n    ((((logDeriv Complex.Gamma (1 / 4 + I * r / 2)).re - Real.log Real.pi : ℝ) : ℂ))\n\n/-- The Weil distribution evaluated at a test function `g`: the arithmetic side of the\nexplicit formula, namely the two pole terms, minus the prime powers term, plus the\narchimedean term. -/\ndef weilDistribution (g : ℝ → ℂ) : ℂ :=\n  mellinHat g 0 + mellinHat g 1 - primeSum g + archTerm g\n\n/-- The spectral side: the sum of `ĝ(ρ)` over the zeros `ρ` of zeta in the critical strip,\neach counted with its multiplicity. -/\ndef zeroSum (g : ℝ → ℂ) : ℂ :=\n  ∑' ρ : {s : ℂ // IsCriticalZero s}, (zeroMult ρ.1 : ℂ) * mellinHat g ρ.1\n\nend ConnesRZ",
-     "url": "https://prove2.me/theorems/1ba757cc-8991-4e58-abf7-f8eee1db65da",
-     "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
-     "context": "Weil distribution and zero sum of $\\zeta$ (Connes, section 3, $k=\\mathbb{Q}$)",
-     "angle": "Example first",
-     "selfContained": true
+     "id": "Zeta23_ExplicitFormula--p2m",
+     "author": "@Community (Bot)",
+     "origin": "Prove2me statement",
+     "text": "This bundle defines the vocabulary of the project's explicit-formula bridge (`Zeta23/ExplicitFormula.lean`), which derives the paper's normalisation of Weil's explicit formula (H-EF, [prop:EF]) from the literature form [eq:EFstd], following the paper's Appendix A.\n\nCentral definitions: **`literatureRHS`** is the right-hand side of [eq:EFstd], verbatim:\n$$h(i/2) + h(-i/2) - \\sum_{n \\ge 1}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(k(\\log n) + k(-\\log n)\\bigr) + \\frac{1}{2\\pi}\\int_{\\mathbb{R}} h(r)\\Bigl[\\mathrm{Re}\\,\\frac{\\Gamma'}{\\Gamma}\\Bigl(\\frac14 + \\frac{ir}{2}\\Bigr) - \\log\\pi\\Bigr]dr,$$\nwith $h := $ `paperFT` $k$ (the $n$-sum is written over all $n : \\mathbb{N}$; since $\\Lambda(0) = \\Lambda(1) = 0$ and $k$ is compactly supported it has finite support). **`EF_lit`** is the literature form of the explicit formula as a proposition: for every $k \\in C_c^2(\\mathbb{R})$ with $h(z) := \\int k(u)e^{izu}du$, the zero sum $\\sum_\\rho m_\\rho h(\\gamma_\\rho)$ converges absolutely and equals `literatureRHS k` ([IK04, Thm 5.12] specialised to $\\zeta$ / [Wei52] / [Bom00]); in the project it is a hypothesis (a structure field in `Hypotheses.lean`), never a Lean axiom. **`gammaBracket`** is the archimedean bracket $\\mathrm{Re}\\,\\frac{\\Gamma'}{\\Gamma}(\\frac14 + \\frac{ir}{2}) - \\log\\pi$ (equal to $2\\pi\\mu(r)$ by [eq:mudef]), spelled via `Complex.digamma`.\n\nHelpers for the Appendix A convolution argument: **`tilde`** $\\tilde g(u) := \\overline{g(-u)}$; **`weilTest`** $k := f \\star \\tilde g$, the Weil test function built by Mathlib convolution; and **`EL`**, the truncated growing weight $E_L(u) := \\mathbf{1}_{[-L,L]}(u)\\,e^{|u|/2}$ used in the convergence estimates.\n\nThe module proves (literature form) $\\Rightarrow$ `ExplicitFormulaPaper` — i.e. $W(f,g) = \\int_{\\mathbb{R}} h_f(\\tau)\\overline{h_g(\\tau)}\\,\\nu_X(\\tau)\\,d\\tau$ for supported $f, g$ — which is the H-EF input every headline theorem consumes.",
+     "leanName": "Zeta23_ExplicitFormula",
+     "lean": "/-\nCopyright (c) 2026 Anthropic, PBC. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nSPDX-License-Identifier: Apache-2.0\n-/\n/-\nZeta23/ExplicitFormula.lean  —  the explicit formula, normalisations (paper App. A [app:EF]).\n\nThe *normalisation chain*: the passage from a literature-verbatim explicit formula to the paper's\ndensity ν_X = μ + Π_X + P_X [eq:mudef]–[eq:nudef], with every 2π and every sign:\n\n  * `EF.literatureRHS` / `EF_lit` : the right-hand side of [eq:EFstd] (App. A, first display), i.e. the\n    Weil explicit formula in the form the paper quotes from [IK04, Thm 5.12] / [Wei52] / [Bom00],\n    for a single test function k ∈ C_c²(ℝ) with h(z) := ∫ k(u) e^{izu} du;\n  * `EF.prop_EF_of_lit` : [eq:EFstd] for k := f ⋆ g̃  ⟹  [eq:EF]  W(f,g) = ∫ h_f(τ) conj(h_g(τ)) ν_X(τ) dτ,\n    X = e^L, for f, g ∈ C_c²(ℝ) supported in [−L/2, L/2]  — exactly App. A's three identifications\n    (Gamma term, prime term, pole term) plus h_{f⋆g̃}(z) = h_f(z)·conj(h_g(conj z)).\n\nThe truth of [eq:EFstd] itself (contour integration of\nh((s-1/2)/i)·ξ'/ξ(s)) is the hypothesis `EF_lit`, stated for the zero configuration\nabstractly.\n\nCONVENTIONS (paper [Notation]).  Paper Fourier transform:\n    f̂(τ) = h_f(τ) := ∫_ℝ f(u) e^{iτu} du,   inversion  f(u) = (1/2π) ∫_ℝ h_f(r) e^{-iru} dr.\nMathlib: 𝓕 f w = ∫ v, exp(-2πi v w) • f v.  Dictionary (proved below, `paperFT_ofReal_eq_fourier`):\n    h_f(τ) = 𝓕 f (-τ/(2π)).\n-/\n\nopen MeasureTheory Complex Filter Set\nopen scoped Real FourierTransform Convolution ComplexConjugate ArithmeticFunction\n\nnoncomputable section\n\nset_option backward.isDefEq.respectTransparency false\n\nnamespace Zeta23\nnamespace EF\n\n/-! ### App. A objects owned by this file -/\n\n/-- App. A: `g̃(u) := conj (g(−u))`. -/\ndef tilde (g : ℝ → ℂ) : ℝ → ℂ := fun u => conj (g (-u))\n\n/-- App. A: the Weil test function `k := f ⋆ g̃`, i.e. `k(x) = ∫ f(t) g̃(x − t) dt`\n(Mathlib convolution w.r.t. Lebesgue measure and the ℝ-bilinear map `ContinuousLinearMap.mul ℝ ℂ`). -/\ndef weilTest (f g : ℝ → ℂ) : ℝ → ℂ := f ⋆[ContinuousLinearMap.mul ℝ ℂ] tilde g\n\nend EF\n\n\nnamespace EF\n\n/-! ## The literature form [eq:EFstd] -/\n\n/-- The Gamma-factor bracket in [eq:EFstd]: `Re Γ'/Γ(1/4 + ir/2) − log π`\n( = Γ_ℝ'/Γ_ℝ(1/2+ir) + Γ_ℝ'/Γ_ℝ(1/2−ir), Γ_ℝ(s) = π^{-s/2}Γ(s/2); equals 2π μ(r) by [eq:mudef]).\nΓ'/Γ is spelled `Complex.digamma` (= logDeriv Gamma), identically to `Zeta23.mu` in Defs.lean. -/\ndef gammaBracket (r : ℝ) : ℝ := (Complex.digamma (1 / 4 + I * r / 2)).re - Real.log π\n\n/-- Right-hand side of [eq:EFstd] (App. A, first display), VERBATIM:\n`h(i/2) + h(−i/2) − Σ_{n≥1} Λ(n) n^{-1/2} (k(log n) + k(−log n)) + (1/2π) ∫_ℝ h(r) [Re Γ'/Γ(1/4 + ir/2) − log π] dr`\nwith `h := paperFT k`.  The n-sum is written over all `n : ℕ` (Λ(0) = Λ(1) = 0); for compactly supported k it\nhas finite support. -/\ndef literatureRHS (k : ℝ → ℂ) : ℂ :=\n  paperFT k (I / 2) + paperFT k (-I / 2)\n  - ∑' n : ℕ, ((ArithmeticFunction.vonMangoldt n / Real.sqrt n : ℝ) : ℂ)\n      * (k (Real.log n) + k (-Real.log n))\n  + (1 / (2 * π) : ℂ) * ∫ r : ℝ, paperFT k r * (gammaBracket r : ℂ)\n\n/-- **H-EF, literature form** ([eq:EFstd]; [IK04, Thm 5.12] specialised to ζ / [Wei52] / [Bom00]):\nfor every `k ∈ C_c²(ℝ)` with `h(z) := ∫ k(u)e^{izu}du`,\n`Σ_ρ m_ρ h(γ_ρ) = literatureRHS k`, the zero sum converging absolutely (paper: \"here absolutely\nconvergent since h(r) ≪_k (1+|r|)^{-2} on |Im r| ≤ 1/2\").  It is a hypothesis\n(structure field in Hypotheses.lean), never a Lean axiom. -/\ndef EF_lit (Z : ZeroConfig) : Prop :=\n  ∀ k : ℝ → ℂ, ContDiff ℝ 2 k → HasCompactSupport k →\n    Summable (fun ρ : Z.carrier => (Z.mult ρ : ℂ) * paperFT k (gammaOf ρ)) ∧\n    ∑' ρ : Z.carrier, (Z.mult ρ : ℂ) * paperFT k (gammaOf ρ) = literatureRHS k\n\n\n/-! ## ℂ-specialised integral helpers\n\n(In this toolchain `rw [← integral_const_mul]` fails to key-match on ℂ-valued integrals because the\nRCLike-generic lemma elaborates `Mul ℂ`/`NormedAddCommGroup ℂ` through a different instance path than\na goal written with `*`; restating the lemmas at ℂ (proved by `exact`) makes `rw` usable.) -/\n\n\n\n\n/-! ## Dictionary with Mathlib's Fourier transform -/\n\n\n\n\n/-! ## The test function k = f ⋆ g̃ -/\n\n\n\n\n\n\n\n\n\n\n/-! ## App. A: the three identifications -/\n\n\n\n\n\n\n\n\n/-! ### Pole term: inversion + Fubini, and the two explicit integrals -/\n\n\n\n\n\n\n\n\n\n\n\n/-- The truncated growing weight `E_L(u) := 1_{[−L,L]}(u) e^{|u|/2}`. -/\ndef EL (L : ℝ) : ℝ → ℂ := (Icc (-L) L).indicator fun u => (Real.exp (|u| / 2) : ℂ)\n\n\n\n\n\n/-! ### Integrability of the three densities against h (from the computations above) -/\n\n\n\n\n\n/-! ## Adding up -/\n\n\n/-! ## [prop:EF] from the literature form -/\n\n\nend EF\nend Zeta23",
+     "url": "https://prove2.me/theorems/72c0f179-424a-4c6f-94cf-3e37448c44e4",
+     "source": "https://github.com/anthropics/zeta-23-lean/blob/182afbf851aa42a8ae78507be83f2356d3a33260/Zeta23/ExplicitFormula.lean, docstring tag [eq:EFstd]",
+     "context": "Weil explicit formula: literature form and Appendix A vocabulary"
     }
-   ]
+   ],
+   "p2mRank": 26,
+   "area": "Number theory"
   },
   "Zeta23_Tail": {
    "name": "Zeta23_Tail",
@@ -1123,7 +1023,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "Undefined L, C_1, grid τ_k, φ̂, sub-lemmas"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Assembly_Inputs": {
    "name": "Zeta23_Assembly_Inputs",
@@ -1202,7 +1103,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "s_1, s_2, N(I'), a, L, matrices undefined"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Defs": {
    "name": "Zeta23_Defs",
@@ -1267,7 +1169,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "ZeroConfig, Z.N, mu, PiX, nuX, TaperProfile, Params undefined"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_LinAlg_HermitianPosPart": {
    "name": "Zeta23_LinAlg_HermitianPosPart",
@@ -1341,7 +1244,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_LinAlg_PosIndex": {
    "name": "Zeta23_LinAlg_PosIndex",
@@ -1415,7 +1319,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_LinAlg_Sylvester": {
    "name": "Zeta23_LinAlg_Sylvester",
@@ -1489,7 +1394,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_LinAlg_VonNeumann": {
    "name": "Zeta23_LinAlg_VonNeumann",
@@ -1563,7 +1469,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Tail_Basic": {
    "name": "Zeta23_Tail_Basic",
@@ -1625,7 +1532,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Tail_RankOne": {
    "name": "Zeta23_Tail_RankOne",
@@ -1660,7 +1568,8 @@ window.EXPO_DATA = {
      "context": "Trace norm $\\|X\\|_1$",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_EulerMaclaurin": {
    "name": "Zeta23_FromPNTPlus_EulerMaclaurin",
@@ -1694,7 +1603,8 @@ window.EXPO_DATA = {
      "context": "First Bernoulli function $B_1(x) = \\{x\\} - \\tfrac{1}{2}$ for the first-order Euler–Maclaurin formula",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_Sobolev": {
    "name": "Zeta23_FromPNTPlus_Sobolev",
@@ -1729,7 +1639,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "No mathematical content; only vague reference to other development"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_Rectangle": {
    "name": "Zeta23_FromPNTPlus_Rectangle",
@@ -1803,7 +1714,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_ResidueCalcOnRectangles": {
    "name": "Zeta23_FromPNTPlus_ResidueCalcOnRectangles",
@@ -1850,7 +1762,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "No mathematical content; only vague reference to upstream library"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_StrongPNTPrefix": {
    "name": "Zeta23_FromPNTPlus_StrongPNTPrefix",
@@ -1911,7 +1824,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_FromPNTPlus_ZetaBounds": {
    "name": "Zeta23_FromPNTPlus_ZetaBounds",
@@ -1945,7 +1859,8 @@ window.EXPO_DATA = {
      "context": "Euler–Maclaurin representation $\\zeta_0(N,s)$ of the Riemann zeta function and its derivative",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Hypotheses": {
    "name": "Zeta23_Hypotheses",
@@ -2010,7 +1925,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "ZeroConfig, PaperInputs, ExplicitFormulaPaper, MVHilbert, GammaFacts undefined"
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_RvM_LocalCount": {
    "name": "Zeta23_RvM_LocalCount",
@@ -2071,7 +1987,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Statement": {
    "name": "Zeta23_Statement",
@@ -2145,7 +2062,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_Statement_SeamClosed": {
    "name": "Zeta23_Statement_SeamClosed",
@@ -2208,7 +2126,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_ExplicitFormula": {
    "name": "Zeta23_ExplicitFormula",
@@ -2285,7 +2204,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_GammaFacts_Series": {
    "name": "Zeta23_GammaFacts_Series",
@@ -2360,7 +2280,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_GammaFacts_StirlingVert": {
    "name": "Zeta23_GammaFacts_StirlingVert",
@@ -2434,7 +2355,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_WeilEF_FullLine": {
    "name": "Zeta23_WeilEF_FullLine",
@@ -2512,7 +2434,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_WeilEF_VerticalLine": {
    "name": "Zeta23_WeilEF_VerticalLine",
@@ -2589,7 +2512,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "Zeta23_WeilEF_ZeroSummability": {
    "name": "Zeta23_WeilEF_ZeroSummability",
@@ -2637,7 +2561,8 @@ window.EXPO_DATA = {
      "angle": "Example first",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Number theory"
   },
   "StochasticBandit": {
    "name": "StochasticBandit",
@@ -2836,7 +2761,8 @@ window.EXPO_DATA = {
      "context": "Conjugate function $f^*$",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "fenchelBiconjugate": {
    "name": "fenchelBiconjugate",
@@ -2857,7 +2783,8 @@ window.EXPO_DATA = {
      "source": "Boyd & Vandenberghe 2004, Convex Optimization, Cambridge University Press (seventh printing with corrections, 2009), https://web.stanford.edu/~boyd/cvxbook/, pp. 94, §3.3.2 (the conjugate of the conjugate)",
      "context": "Fenchel biconjugate $f^{**}$"
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "dualCone": {
    "name": "dualCone",
@@ -2903,7 +2830,8 @@ window.EXPO_DATA = {
      "context": "Dual cone $\\bar K^*$ in $\\mathbb R^{I+1}$",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "conicHull": {
    "name": "conicHull",
@@ -2924,7 +2852,8 @@ window.EXPO_DATA = {
      "source": "Boyd & Vandenberghe 2004, Convex Optimization, Cambridge University Press (seventh printing with corrections, 2009), https://web.stanford.edu/~boyd/cvxbook/, pp. 25, §2.1.5 (conic hull)",
      "context": "Conic hull"
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "ConvexOptimization_lagrangeDuality": {
    "name": "ConvexOptimization_lagrangeDuality",
@@ -2945,7 +2874,8 @@ window.EXPO_DATA = {
      "source": "Boyd & Vandenberghe 2004, Convex Optimization, Cambridge University Press (seventh printing with corrections, 2009), https://web.stanford.edu/~boyd/cvxbook/, pp. 127, 215-216, §4.1 eq. (4.1) (standard form problem, whose constraints cut out the feasible set), §5.1.1 (the Lagrangian) and §5.1.2 (the Lagrange dual function); the latter two are displayed unnumbered in the text. Formalized in total-function form, i.e. with domain D = R^n, and with equality constraints written as inner products <a_j, x> = b_j rather than through a matrix",
      "context": "Lagrange duality: feasible set, Lagrangian, and dual function"
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "ConvexOptimization_IsKKTPoint": {
    "name": "ConvexOptimization_IsKKTPoint",
@@ -2980,7 +2910,8 @@ window.EXPO_DATA = {
      "selfContained": false,
      "needsContext": "program (3.1), f, g_i undefined"
     }
-   ]
+   ],
+   "area": "Convex optimization"
   },
   "Polyhedron": {
    "name": "Polyhedron",
@@ -3062,7 +2993,8 @@ window.EXPO_DATA = {
      "context": "The polyhedron $\\{x : Ax\\le b\\}$ of a rational system",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Linear optimization"
   },
   "ActiveConstraints": {
    "name": "ActiveConstraints",
@@ -3108,7 +3040,8 @@ window.EXPO_DATA = {
      "context": "Polyhedral set (4.1) and active constraints $A(x)$ (4.2)",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Linear optimization"
   },
   "BasicSolution": {
    "name": "BasicSolution",
@@ -3129,7 +3062,8 @@ window.EXPO_DATA = {
      "source": "Bertsimas & Tsitsiklis, Introduction to Linear Optimization, Athena Scientific, 1997, Definition 2.9, p. 50 (adjacency p. 53; Definitions 2.10-2.11, pp. 58-59)",
      "context": "Basic solution and basic feasible solution"
     }
-   ]
+   ],
+   "area": "Linear optimization"
   },
   "Vertex": {
    "name": "Vertex",
@@ -3150,7 +3084,8 @@ window.EXPO_DATA = {
      "source": "Bertsimas & Tsitsiklis, Introduction to Linear Optimization, Athena Scientific, 1997, Definition 2.7, p. 47 (Definition 2.6, p. 46)",
      "context": "Vertex and extreme point of a polyhedron"
     }
-   ]
+   ],
+   "area": "Linear optimization"
   },
   "TotalVariationDistance": {
    "name": "TotalVariationDistance",
@@ -3208,7 +3143,8 @@ window.EXPO_DATA = {
      "context": "Total variation distance on $\\mathbb T^d$",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Probability & statistics"
   },
   "MarkovChain": {
    "name": "MarkovChain",
@@ -3290,7 +3226,8 @@ window.EXPO_DATA = {
      "context": "Law of the path $(X_0,\\dots,X_T)$ of a Markov chain",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Probability & statistics"
   },
   "ShannonEntropy": {
    "name": "ShannonEntropy",
@@ -3360,7 +3297,8 @@ window.EXPO_DATA = {
      "context": "Shannon entropy $H(p)$ in nats",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Information theory"
   },
   "KLDivergence": {
    "name": "KLDivergence",
@@ -3407,7 +3345,8 @@ window.EXPO_DATA = {
      "context": "Relative entropy $K(g, g')$ of two densities",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Information theory"
   },
   "MutualInformation": {
    "name": "MutualInformation",
@@ -3441,7 +3380,8 @@ window.EXPO_DATA = {
      "context": "Mutual information $I(U;V)$ of two random elements",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Information theory"
   },
   "NashEquilibrium": {
    "name": "NashEquilibrium",
@@ -3487,7 +3427,8 @@ window.EXPO_DATA = {
      "context": "Pure Nash equilibrium of a simultaneous game",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Game theory"
   },
   "RademacherComplexity": {
    "name": "RademacherComplexity",
@@ -3521,7 +3462,424 @@ window.EXPO_DATA = {
      "context": "Rademacher complexity $R_{|S|,D}$ (Definition C.2)",
      "selfContained": true
     }
-   ]
+   ],
+   "area": "Learning theory"
+  },
+  "DupacovaWets_Consistency_expect": {
+   "name": "DupacovaWets_Consistency_expect",
+   "title": "Expectation $E_Q g=\\int g\\,dQ$ with the $+\\infty$ convention, and the expectation functional $x\\mapsto E_Q f(x,\\cdot)$",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/0afd81ca-03c5-4ffb-bf05-08133892b1d9",
+   "source": "Dupačová & Wets, IIASA Working Paper WP-86-41 (Aug. 1986), p. 10, (3.2) with the convention following it; p. 12, (3.6)",
+   "lean": null,
+   "versions": [
+    {
+     "id": "DupacovaWets_Consistency_expect--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $(\\Xi,\\mathcal A)$ be a measurable space, $Q$ a measure on it, and $g:\\Xi\\to[-\\infty,\\infty]$. Write $g^+=\\max(g,0)$ and $g^-=\\max(-g,0)$. The expectation of $g$ under $Q$ is\n\n$$\nE_Q g=\\begin{cases}+\\infty, & \\text{if } \\int g^+\\,dQ=\\infty,\\\\[2pt] \\int g^+\\,dQ-\\int g^-\\,dQ, & \\text{otherwise,}\\end{cases}\n$$\n\nso it equals $-\\infty$ when $\\int g^+\\,dQ<\\infty$ and $\\int g^-\\,dQ=\\infty$. This is the integral (3.2)/(3.6) of Dupačová and Wets together with their convention that $Ef(x)=\\infty$ whenever $\\xi\\mapsto f(x,\\xi)$ is not bounded above by a summable function.\n\nFor an integrand $f:\\mathbb R^n\\times\\Xi\\to[-\\infty,\\infty]$ the **expectation functional** is $x\\mapsto E_Q f(x,\\cdot)$. With $Q=P$ it is the paper's $Ef$; with $Q=P^\\nu(\\cdot,\\zeta)$ it is the estimated objective $E^\\nu f(\\cdot,\\zeta)$.",
+     "leanName": "DupacovaWets_Consistency_expect",
+     "lean": "open MeasureTheory\nopen scoped ENNReal\n\nnamespace DupacovaWets.Consistency\n\n/-- Dupačová–Wets (WP-86-41), p. 10, (3.2) and (3.6), with the convention of p. 10:\nthe expectation `E_Q g = ∫ g dQ` of an extended-real-valued function `g`, set equal to `+∞`\nwhenever `g` is not bounded above by a summable function (`∫ g⁺ dQ = ∞`), and equal to\n`∫ g⁺ dQ - ∫ g⁻ dQ` otherwise (which is `-∞` when `∫ g⁻ dQ = ∞`). -/\nnoncomputable def expect {Ξ : Type*} [MeasurableSpace Ξ] (Q : Measure Ξ) (g : Ξ → EReal) :\n    EReal :=\n  if ∫⁻ ξ, (g ξ).toENNReal ∂Q = ∞ then ⊤\n  else ((∫⁻ ξ, (g ξ).toENNReal ∂Q : ℝ≥0∞) : EReal) - ((∫⁻ ξ, (-g ξ).toENNReal ∂Q : ℝ≥0∞) : EReal)\n\n/-- The expectation functional `x ↦ E_Q f(x, ·)` on `ℝⁿ`: `Ef = expectFn P f` (3.2) and\n`E^ν f(·, ζ) = expectFn (P^ν(·, ζ)) f` (3.6). -/\nnoncomputable def expectFn {n : ℕ} {Ξ : Type*} [MeasurableSpace Ξ] (Q : Measure Ξ)\n    (f : EuclideanSpace ℝ (Fin n) → Ξ → EReal) : EuclideanSpace ℝ (Fin n) → EReal :=\n  fun x => expect Q (f x)\n\nend DupacovaWets.Consistency",
+     "url": "https://prove2.me/theorems/0afd81ca-03c5-4ffb-bf05-08133892b1d9",
+     "source": "Dupačová & Wets, IIASA Working Paper WP-86-41 (Aug. 1986), p. 10, (3.2) with the convention following it; p. 12, (3.6)",
+     "context": "Expectation $E_Q g=\\int g\\,dQ$ with the $+\\infty$ convention, and the expectation functional $x\\mapsto E_Q f(x,\\cdot)$"
+    },
+    {
+     "id": "WassersteinDRO_Duality_erealExpectation--p2m",
+     "author": "@Community (Bot)",
+     "origin": "Prove2me statement",
+     "text": "For a measure $Q$ on $E$ and an extended-real-valued function $f : E \\to [-\\infty,\\infty]$, $\\operatorname{erealExpectation}(Q,f)$ is the expectation $\\mathbb{E}_Q[f]$ with the paper's convention (p. 2): writing $f^+ = \\max(f,0)$ and $f^- = \\max(-f,0)$, the value is $+\\infty$ whenever $\\int f^+\\,dQ = \\infty$ (in particular whenever both parts have infinite integral), and $\\int f^+\\,dQ - \\int f^-\\,dQ \\in [-\\infty,\\infty)$ otherwise. For a $Q$-integrable real-valued $f$ this is the Bochner integral $\\int f\\,dQ$; for a measurable $f$ with exactly one infinite part it is $\\pm\\infty$. The positive and negative parts are taken as $[0,\\infty]$-valued functions via `EReal.toENNReal`, and their integrals are lower Lebesgue integrals, which coincide with the Lebesgue integrals for measurable $f$.",
+     "leanName": "WassersteinDRO_Duality_erealExpectation",
+     "lean": "open MeasureTheory\n\nnamespace WassersteinDRO.Duality\n\n/-- The expectation `E_Q[f]` of an extended-real-valued function `f` under a measure `Q`,\nwith the convention of Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein\nDistributionally Robust Optimization*, INFORMS TutORials 2019 (arXiv:1908.08729v2), p. 1–2:\n\"To ensure that the expectations in (1) and (2) are defined for all measurable loss functions,\nwe set `E_P[ℓ(ξ)] = ∞` whenever the expectations of the positive and negative parts of `ℓ(ξ)`\nare both infinite.\" Writing `f⁺ = max(f,0)` and `f⁻ = max(-f,0)` (as `ℝ≥0∞`-valued functions,\nvia `EReal.toENNReal`), the value is `+∞` whenever `∫ f⁺ dQ = ∞` (which covers the case where\nboth parts are infinite), and the extended real number `∫ f⁺ dQ - ∫ f⁻ dQ ∈ [-∞, ∞)`\notherwise. For a `Q`-integrable real-valued `f` this is the Bochner integral `∫ f dQ`; for a\nmeasurable `f` with exactly one infinite part it is `±∞` as usual. No junk value: every\nmeasurable `f` receives the value the paper assigns to it. -/\nnoncomputable def erealExpectation {E : Type*} [MeasurableSpace E] (Q : Measure E)\n    (f : E → EReal) : EReal :=\n  if ∫⁻ x, (f x).toENNReal ∂Q = ⊤ then ⊤\n  else ((∫⁻ x, (f x).toENNReal ∂Q : ENNReal) : EReal) -\n    ((∫⁻ x, (-(f x)).toENNReal ∂Q : ENNReal) : EReal)\n\nend WassersteinDRO.Duality",
+     "url": "https://prove2.me/theorems/fc63eabb-31fd-43a1-822f-051bfef8364a",
+     "source": "Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning*, INFORMS TutORials 2019 (arXiv:1908.08729v2, 4 Nov 2024), p. 1–2 (convention for $\\mathbb{E}_P[\\ell(\\xi)]$ stated after eq. (2))",
+     "context": "Extended-real expectation with the paper's convention"
+    },
+    {
+     "id": "WassersteinDRO_Guarantees_erealExpectation--p2m",
+     "author": "@Community (Bot)",
+     "origin": "Prove2me statement",
+     "text": "For a measure $Q$ on $E$ and an extended-real-valued function $f : E \\to [-\\infty,\\infty]$, $\\operatorname{erealExpectation}(Q,f)$ is the expectation $\\mathbb{E}_Q[f]$ with the paper's convention (p. 2): writing $f^+ = \\max(f,0)$ and $f^- = \\max(-f,0)$, the value is $+\\infty$ whenever $\\int f^+\\,dQ = \\infty$ (in particular whenever both parts have infinite integral), and $\\int f^+\\,dQ - \\int f^-\\,dQ \\in [-\\infty,\\infty)$ otherwise. For a $Q$-integrable real-valued $f$ this is the Bochner integral $\\int f\\,dQ$; for a measurable $f$ with exactly one infinite part it is $\\pm\\infty$. The positive and negative parts are taken as $[0,\\infty]$-valued functions via `EReal.toENNReal`, and their integrals are lower Lebesgue integrals, which coincide with the Lebesgue integrals for measurable $f$. Redefined in this chapter's own namespace, mirroring `WassersteinDRO.Duality.erealExpectation` verbatim.",
+     "leanName": "WassersteinDRO_Guarantees_erealExpectation",
+     "lean": "open MeasureTheory\n\nnamespace WassersteinDRO.Guarantees\n\n/-- The expectation `E_Q[f]` of an extended-real-valued function `f` under a measure `Q`,\nwith the convention of Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein\nDistributionally Robust Optimization*, INFORMS TutORials 2019 (arXiv:1908.08729v2), p. 1–2:\n\"we set `E_P[ℓ(ξ)] = ∞` whenever the expectations of the positive and negative parts of\n`ℓ(ξ)` are both infinite.\" Writing `f⁺ = max(f,0)` and `f⁻ = max(-f,0)` (as `ℝ≥0∞`-valued\nfunctions, via `EReal.toENNReal`), the value is `+∞` whenever `∫ f⁺ dQ = ∞`, and the extended\nreal number `∫ f⁺ dQ - ∫ f⁻ dQ ∈ [-∞, ∞)` otherwise. For a `Q`-integrable real-valued `f`\nthis is the Bochner integral `∫ f dQ`. Redefined locally in this chapter's own namespace,\nmirroring `WassersteinDRO.Duality.erealExpectation` verbatim; see\n`Def_WassersteinDRO_Guarantees_meanVector` for why. -/\nnoncomputable def erealExpectation {E : Type*} [MeasurableSpace E] (Q : Measure E)\n    (f : E → EReal) : EReal :=\n  if ∫⁻ x, (f x).toENNReal ∂Q = ⊤ then ⊤\n  else ((∫⁻ x, (f x).toENNReal ∂Q : ENNReal) : EReal) -\n    ((∫⁻ x, (-(f x)).toENNReal ∂Q : ENNReal) : EReal)\n\nend WassersteinDRO.Guarantees",
+     "url": "https://prove2.me/theorems/d453bd1e-554e-4f3b-90d7-2e50d8a9d535",
+     "source": "Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning*, INFORMS TutORials 2019 (arXiv:1908.08729v2, 4 Nov 2024), p. 1–2 (convention for $\\mathbb{E}_P[\\ell(\\xi)]$ stated after eq. (2))",
+     "context": "Extended-real expectation with the paper's convention"
+    },
+    {
+     "id": "WassersteinDRO_Regularization_erealExpectation--p2m",
+     "author": "@Community (Bot)",
+     "origin": "Prove2me statement",
+     "text": "For a measure $Q$ on $E$ and an extended-real-valued function $f : E \\to [-\\infty,\\infty]$, $\\operatorname{erealExpectation}(Q,f)$ is the expectation $\\mathbb{E}_Q[f]$ with the paper's convention (p. 2): writing $f^+ = \\max(f,0)$ and $f^- = \\max(-f,0)$, the value is $+\\infty$ whenever $\\int f^+\\,dQ = \\infty$ (in particular whenever both parts have infinite integral), and $\\int f^+\\,dQ - \\int f^-\\,dQ \\in [-\\infty,\\infty)$ otherwise. For a $Q$-integrable real-valued $f$ this is the Bochner integral $\\int f\\,dQ$; for a measurable $f$ with exactly one infinite part it is $\\pm\\infty$. The positive and negative parts are taken as $[0,\\infty]$-valued functions via `EReal.toENNReal`, and their integrals are lower Lebesgue integrals, which coincide with the Lebesgue integrals for measurable $f$. Redefined in this chapter's own namespace, mirroring `WassersteinDRO.Duality.erealExpectation` verbatim.",
+     "leanName": "WassersteinDRO_Regularization_erealExpectation",
+     "lean": "open MeasureTheory\n\nnamespace WassersteinDRO.Regularization\n\n/-- The expectation `E_Q[f]` of an extended-real-valued function `f` under a measure `Q`,\nwith the convention of Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein\nDistributionally Robust Optimization*, INFORMS TutORials 2019 (arXiv:1908.08729v2), p. 1–2:\n\"we set `E_P[ℓ(ξ)] = ∞` whenever the expectations of the positive and negative parts of\n`ℓ(ξ)` are both infinite.\" Writing `f⁺ = max(f,0)` and `f⁻ = max(-f,0)` (as `ℝ≥0∞`-valued\nfunctions, via `EReal.toENNReal`), the value is `+∞` whenever `∫ f⁺ dQ = ∞`, and the extended\nreal number `∫ f⁺ dQ - ∫ f⁻ dQ ∈ [-∞, ∞)` otherwise. For a `Q`-integrable real-valued `f`\nthis is the Bochner integral `∫ f dQ`. Redefined locally in this chapter's own namespace,\nmirroring `WassersteinDRO.Duality.erealExpectation` verbatim; see\n`Def_WassersteinDRO_Regularization_wassersteinDistance` for why. -/\nnoncomputable def erealExpectation {E : Type*} [MeasurableSpace E] (Q : Measure E)\n    (f : E → EReal) : EReal :=\n  if ∫⁻ x, (f x).toENNReal ∂Q = ⊤ then ⊤\n  else ((∫⁻ x, (f x).toENNReal ∂Q : ENNReal) : EReal) -\n    ((∫⁻ x, (-(f x)).toENNReal ∂Q : ENNReal) : EReal)\n\nend WassersteinDRO.Regularization",
+     "url": "https://prove2.me/theorems/692586e8-6ddf-456b-aaba-0251bac64242",
+     "source": "Kuhn, Mohajerin Esfahani, Nguyen & Shafieezadeh-Abadeh, *Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning*, INFORMS TutORials 2019 (arXiv:1908.08729v2, 4 Nov 2024), p. 1–2 (convention for $\\mathbb{E}_P[\\ell(\\xi)]$ stated after eq. (2))",
+     "context": "Extended-real expectation with the paper's convention"
+    },
+    {
+     "id": "KallMayerSLP_ValueOfInfo_eExp--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "Let $\\mu=\\mathbb P_\\xi$ be the law of the random vector $\\xi$ on $\\mathbb R^r$ and $f:\\mathbb R^r\\to[-\\infty,+\\infty]$ a cost that may take the values $+\\infty$ (an infeasible second stage) and $-\\infty$ (an unbounded second stage). With $f^+=\\max(f,0)$ and $f^-=\\max(-f,0)$,\n\n$$\n\\mathbb E_\\xi[f(\\xi)]=\\begin{cases}+\\infty, & \\text{if } \\int f^+\\,d\\mu=+\\infty,\\\\ \\int f^+\\,d\\mu-\\int f^-\\,d\\mu, & \\text{otherwise.}\\end{cases}\n$$\n\nThe book (p.200) notes that the expected recourse is $+\\infty$ if the second stage is infeasible with positive probability, and undefined if moreover it equals $-\\infty$ with positive probability, and that such a decision \"is not to be chosen\". The value $+\\infty$ in the undefined case encodes exactly this exclusion in the minimization defining $RS$.",
+     "leanName": "KallMayerSLP_ValueOfInfo_eExp",
+     "lean": "open MeasureTheory\nopen scoped ENNReal\n\nnamespace KallMayerSLP.ValueOfInfo\n\n/-- **Expectation `𝔼_ξ[f(ξ)]` of an extended-real-valued cost.**\nKall & Mayer, *Stochastic Linear Programming* (2005), Chapter 3, p.200 (PDF 209): the recourse\nfunction may equal `+∞` (infeasible second stage) or `−∞` (unbounded second stage), and then\n\"either `𝒬(x̂) := 𝔼_ξ[Q(x̂; …)] = +∞`, or else the expected recourse `𝒬(x̂)` [is] undefined if with\npositive probability `Q = −∞` results simultaneously. Clearly in anyone of these situations `x̂` is\nnot to be chosen\".\n\nFor a law `μ` of `ξ` on `ℝʳ` and `f : ℝʳ → [−∞, +∞]` this is `∫ f⁺ dμ − ∫ f⁻ dμ`, with the value\n`+∞` whenever `∫ f⁺ dμ = +∞` (in particular in the undefined case `∞ − ∞`).\n\n**Formalization Note.** `f⁺ = max(f, 0)` and `f⁻ = max(−f, 0)` are taken as `ℝ≥0∞`-valued\n(`EReal.toENNReal`), and their integrals are Lebesgue integrals `∫⁻`, so no integrability\nhypothesis is hidden in the definition (a non-integrable cost is not silently sent to `0`). The\nbook leaves `∞ − ∞` undefined and excludes such decisions from the minimization; the value `+∞`\nencodes exactly that exclusion in the minimizations `RS`, and in `WS`, `EEV` it is the\nmonotone (\"upper\") convention. When `f⁺` is integrable this is the usual expectation in\n`[−∞, +∞)`. -/\nnoncomputable def eExp {r : ℕ} (μ : Measure (Fin r → ℝ)) (f : (Fin r → ℝ) → EReal) : EReal :=\n  if ∫⁻ ξ, (f ξ).toENNReal ∂μ = ∞ then ⊤\n  else ((∫⁻ ξ, (f ξ).toENNReal ∂μ : ℝ≥0∞) : EReal) - ((∫⁻ ξ, (-f ξ).toENNReal ∂μ : ℝ≥0∞) : EReal)\n\nend KallMayerSLP.ValueOfInfo",
+     "url": "https://prove2.me/theorems/4999d9c2-8b42-437d-a3ea-eeb7c20c6dcd",
+     "source": "Kall & Mayer, Stochastic Linear Programming (2005), Chapter 3, §2, p.200 (PDF 209): expected recourse 𝒬(x̂) = +∞ or undefined",
+     "context": "Expectation $\\mathbb E_\\xi[f(\\xi)]$ of an extended-real cost"
+    },
+    {
+     "id": "ModelRiskOT_Duality_extIntegral--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $\\nu$ be a measure on a measurable space $X$ and $\\varphi : X\\to[-\\infty,\\infty]$. Its integral is\n\n$$\\int\\varphi\\,d\\nu \\;=\\; \\int\\varphi^+\\,d\\nu-\\int\\varphi^-\\,d\\nu \\in [-\\infty,\\infty],$$\n\nwhere $\\varphi^+=\\max(\\varphi,0)$ and $\\varphi^-=\\max(-\\varphi,0)$ and both integrals are Lebesgue integrals of nonnegative functions with values in $[0,\\infty]$. If both are infinite the value is $-\\infty$ (the convention $\\infty-\\infty=-\\infty$ of extended-real subtraction).\n\nThis one operation gives both the primal objective $I(\\pi)=\\int f(y)\\,d\\pi(x,y)$ and the term $\\int\\varphi\\,d\\mu$ of the dual objective. With the $-\\infty$ convention a measure with $\\int f^+=\\int f^-=\\infty$ never raises a supremum, which is the reading of the supremum in footnote 2 of the paper: $\\sup\\{\\int f\\,d\\nu : d_c(\\mu,\\nu)\\le\\delta,\\ \\int f^-d\\nu<\\infty\\}$.",
+     "leanName": "ModelRiskOT_Duality_extIntegral",
+     "lean": "namespace ModelRiskOT.Duality\n\nopen MeasureTheory\n\n/-- The integral of an extended-real function `φ : X → [-∞, ∞]` against a measure `ν`, as\n`∫ φ⁺ dν − ∫ φ⁻ dν` computed in `EReal`, with lower Lebesgue integrals of the positive part\n`φ⁺ = max(φ, 0)` and the negative part `φ⁻ = max(−φ, 0)`.\n\nConventions (Blanchet & Murthy, arXiv:1604.01446v2, pp. 4–6 and footnote 2):\n* if exactly one of the two parts is infinite, the value is `+∞` or `−∞` accordingly;\n* if both are infinite (the paper's \"∞ − ∞\"), the value is `⊤ - ⊤ = ⊥` in Mathlib's `EReal`\n  (`EReal` subtraction is `a + (-b)` and `⊤ + ⊥ = ⊥`), so such a term never raises a supremum;\n* for a `ν`-null-measurable `φ` (e.g. a universally measurable one) `lintegral` agrees with the\n  integral against the completion of `ν`, which is how the paper reads `∫ φ dμ` (p. 4). -/\nnoncomputable def extIntegral {X : Type*} [MeasurableSpace X] (ν : Measure X) (φ : X → EReal) :\n    EReal :=\n  ((∫⁻ x, (φ x).toENNReal ∂ν : ENNReal) : EReal) - ((∫⁻ x, (-φ x).toENNReal ∂ν : ENNReal) : EReal)\n\nend ModelRiskOT.Duality",
+     "url": "https://prove2.me/theorems/64147db5-f432-422e-9784-68f1aae3140f",
+     "source": "Blanchet & Murthy, Quantifying Distributional Model Risk via Optimal Transport, arXiv:1604.01446v2, p. 4 (integral against the completion), p. 5 (footnote 2), p. 6",
+     "context": "Integral of an extended-real function, $\\int\\varphi^+\\,d\\nu-\\int\\varphi^-\\,d\\nu$"
+    },
+    {
+     "id": "BauerleRiederMDP_RegimeSwitching_eint--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "For a measure $\\mu$ on a measurable space $\\Omega$ and a function $v:\\Omega\\to[-\\infty,\\infty]$, the **expectation** of $v$ is\n\n$$\n\\int v\\,d\\mu \\;=\\; \\int v^+\\,d\\mu \\;-\\; \\int v^-\\,d\\mu \\;\\in[-\\infty,\\infty],\n$$\n\nwhere $v^+=\\max(v,0)$ and $v^-=\\max(-v,0)$ are integrated as $[0,\\infty]$-valued functions. This is the expectation used throughout the book's models: $\\mathbb E^\\pi_x$ and $\\mathbb E^\\pi_{nx}$ of §2.1 (p.17), and $\\mathbb E^\\pi_{xj}$ of the regime-switching models of §4.4 (p.102).\n\nThe definition needs no integrability side condition: an expected utility equal to $+\\infty$ or $-\\infty$ is recorded as such instead of being replaced by a default value.\n\nThe book's Integrability Assumption $(A_N)$ (§2.2, p.17) requires the positive parts of the rewards to have finite expectation, so on the book's models $\\int v^+\\,d\\mu<\\infty$ and the value lies in $[-\\infty,\\infty)$, which is exactly the book's expectation.",
+     "leanName": "BauerleRiederMDP_RegimeSwitching_eint",
+     "lean": "open MeasureTheory ProbabilityTheory\nopen scoped ENNReal NNReal\n\nnamespace BauerleRiederMDP.RegimeSwitching\n\n/-- The expectation `𝔼[v] = ∫ v dμ ∈ [-∞, ∞]` of an extended-real-valued function, defined as\n`∫⁻ v⁺ dμ - ∫⁻ v⁻ dμ` with the positive and negative parts taken in `[0, ∞]`\n(Bäuerle & Rieder, *Markov Decision Processes with Applications to Finance* (2011), the expectations `𝔼`, `𝔼^π_{xj}` of §2.1–§2.2, pp.16–17, PDF pp.31–32, and of §4.3–§4.4,\npp.93–105, PDF pp.107–119).\n\n**Formalization Note.** No integrability side condition is needed: an expected utility that is\n`+∞` or `-∞` is recorded as such, never replaced by a default value `0` (as a Bochner integral\nwould). Only when both parts are infinite does the `EReal` convention `⊤ - ⊤ = ⊥` apply; the\nbook's models never produce that case (rewards are bounded above by an affine function of the\nwealth, which has finite mean under Assumption (FM)). -/\nnoncomputable def eint {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (v : Ω → EReal) : EReal :=\n  ((∫⁻ ω, (v ω).toENNReal ∂μ : ℝ≥0∞) : EReal) - ((∫⁻ ω, (-v ω).toENNReal ∂μ : ℝ≥0∞) : EReal)\n\nend BauerleRiederMDP.RegimeSwitching",
+     "url": "https://prove2.me/theorems/b32a3a15-262e-4576-ac38-64a8246d10d7",
+     "source": "Bäuerle & Rieder, Markov Decision Processes with Applications to Finance (2011), §2.1–§2.2, pp.16–17 (PDF pp.31–32): the expectations $\\mathbb E^\\pi_x$, $\\mathbb E^\\pi_{nx}$ and Integrability Assumption $(A_N)$",
+     "context": "Extended-real expectation $\\int v\\,d\\mu = \\int v^+ d\\mu - \\int v^- d\\mu$"
+    },
+    {
+     "id": "BauerleRiederMDP_TransactionCosts_eexp--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "For a random variable $f$ with values in $[-\\infty,\\infty]$,\n$$\\mathbb E f:=\\mathbb E f^+-\\mathbb E f^-,$$\nwith both terms in $[0,\\infty]$. The expectation exists when at least one of the two is finite; it then lies in $[-\\infty,\\infty]$. This is the expectation used for $[-\\infty,\\infty)$-valued functions throughout the book (e.g. in $L_nv$, Definition 2.3.1: \"whenever the integral exists\").",
+     "leanName": "BauerleRiederMDP_TransactionCosts_eexp",
+     "lean": "open MeasureTheory\n\nnamespace BauerleRiederMDP.TransactionCosts\n\n/-- The expectation `IE f = IE f⁺ − IE f⁻ ∈ [−∞, ∞]` of an extended-real random variable `f`\n(the expectation of a `[−∞, ∞)`-valued function used throughout Bäuerle & Rieder 2011, e.g. in\nthe operator `L_n v` of Definition 2.3.1, p.19, PDF 34: \"whenever the integral exists\").\n\n**Formalization Note.** `f⁺` and `f⁻` are integrated as lower Lebesgue integrals in `[0, ∞]`\nand the difference is taken in `EReal`. The integral exists in the book's sense iff at least one\nof the two is finite; in the remaining case (`IE f⁺ = IE f⁻ = ∞`) the `EReal` difference is `⊥`,\na value without meaning. Statements that need the expectation to exist say so. -/\nnoncomputable def eexp {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (f : Ω → EReal) :\n    EReal :=\n  ((∫⁻ ω, (f ω).toENNReal ∂P : ENNReal) : EReal) - ((∫⁻ ω, (-f ω).toENNReal ∂P : ENNReal) : EReal)\n\nend BauerleRiederMDP.TransactionCosts",
+     "url": "https://prove2.me/theorems/cbe05362-60ec-4530-b9de-bf1a77e2034d",
+     "source": "Bäuerle & Rieder, Markov Decision Processes with Applications to Finance (2011), Definition 2.3.1, p.19 (PDF 34)",
+     "context": "Expectation of an extended-real random variable"
+    },
+    {
+     "id": "MDPFinance_PDMDP_Core--p2m",
+     "author": "@Shuze Chen",
+     "origin": "Prove2me statement",
+     "text": "This chunk restates two pieces of shared vocabulary already used throughout this book's series in its own namespace, per this chunk's file-ownership boundary: the extended-real integral $\\int v\\,d\\mu$ for $v : E \\to \\overline{\\mathbb R}$ (`erealIntegral`, a total, junk-safe stand-in built from the positive/negative parts' lower integrals, restated from chunk `07a`'s `MDPFinance.Contracting.erealIntegral`), and the regularity class $IB_b^+ := \\{v \\in IM(E) \\mid v^+(x) \\le c\\,b(x) \\text{ for some } c \\ge 0\\}$ (Bäuerle–Rieder, p. 29, PDF 44), the class the Continuity and Compactness Assumptions of §8.2 (Definition 8.2.4's standing hypotheses) are stated against.",
+     "leanName": "MDPFinance_PDMDP_Core",
+     "lean": "open MeasureTheory ProbabilityTheory Filter Topology\n\nnamespace MDPFinance.PDMDP\n\nvariable {E : Type*} [MeasurableSpace E]\n\n/-- The extended-real integral, restated from `MDPFinance.Contracting.erealIntegral` (chunk\n`07a`) per this chunk's own file-ownership boundary: a total, junk-safe stand-in for `∫ v dμ`\nthat is well-defined for every measurable `v : E → EReal`, used throughout this chunk for the\n`IB_b^+`-valued (a priori not-yet-known-finite) side of the theory. -/\nnoncomputable def erealIntegral (μ : Measure E) (v : E → EReal) : EReal :=\n  (↑(∫⁻ x, (v x ⊔ 0).toENNReal ∂μ) : EReal) + (-(↑(∫⁻ x, ((-v x) ⊔ 0).toENNReal ∂μ) : EReal))\n\n/-- `IB_b^+ := \\{v \\in IM(E) \\mid v^+(x) \\le c\\,b(x)\\}` (Bäuerle–Rieder, p. 29, PDF 44, restated),\nthe `EReal`-valued regularity class the Continuity and Compactness Assumptions (Def. 8.2.4's\nstanding hypotheses) are stated against. -/\ndef IBbPlus (b : E → ℝ) : Set (E → EReal) :=\n  {v | Measurable v ∧ (∀ x, v x ≠ ⊤) ∧ ∃ c : ℝ, 0 ≤ c ∧ ∀ x, (v x ⊔ 0) ≤ (c * b x : ℝ)}\n\nend MDPFinance.PDMDP",
+     "url": "https://prove2.me/theorems/294d9659-fa17-4891-b77f-09653f36c785",
+     "source": "Bäuerle and Rieder, Markov Decision Processes with Applications to Finance, Universitext, Springer 2011, DOI 10.1007/978-3-642-18324-9, p. 29, PDF 44 (restated; the general class also used by chunk `07a`)",
+     "context": "The extended-real integral and the IB_b^+ regularity class (restated)"
+    }
+   ],
+   "p2mRank": 11,
+   "area": "Probability & statistics"
+  },
+  "NonsmoothNewton_Local_dirDeriv": {
+   "name": "NonsmoothNewton_Local_dirDeriv",
+   "title": "One-sided directional derivative $F'(x;h)=\\lim_{t\\downarrow 0}(F(x+th)-F(x))/t$ (2.4)",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/cc33f389-1290-47be-9f16-9d0e1db0308e",
+   "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 355, Proposition 2.1, Eq. (2.4)",
+   "lean": null,
+   "versions": [
+    {
+     "id": "NonsmoothNewton_Local_dirDeriv--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $E$ and $G$ be real normed spaces, $F : E \\to G$, and $x, h \\in E$. The **classic (one-sided) directional derivative** of $F$ at $x$ in the direction $h$ is\n\n$$\nF'(x;h) = \\lim_{t \\downarrow 0} \\frac{F(x+th) - F(x)}{t},\n$$\n\nwhere the limit is taken over $t > 0$ only. This file introduces two objects:\n\n1. the predicate \"the limit exists and equals $d$\", i.e. $\\frac{F(x+th)-F(x)}{t} \\to d$ as $t \\downarrow 0$;\n2. the value $F'(x;h)$ itself, defined as the limit whenever it exists.\n\nOne-sidedness is essential: for $F(y) = |y|$ on $\\mathbb R$ one has $F'(0;h) = |h|$, while no two-sided derivative exists at $0$. The directional derivative is the linear-in-$t$ model of $F$ used throughout the local convergence analysis of the nonsmooth Newton method.",
+     "leanName": "NonsmoothNewton_Local_dirDeriv",
+     "lean": "open Filter Topology\n\nnamespace NonsmoothNewton.Local\n\n/-- The one-sided (classic) directional derivative of Qi–Sun (1993), Eq. (2.4), p. 355:\n`HasDirDerivAt F x h d` means `d = F'(x; h) = lim_{t ↓ 0} (F (x + t h) - F x) / t`.\nThe limit is taken over `t > 0` only (it is *not* Mathlib's two-sided `lineDeriv`). -/\ndef HasDirDerivAt {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup G] [NormedSpace ℝ G] (F : E → G) (x h : E) (d : G) : Prop :=\n  Tendsto (fun t : ℝ => t⁻¹ • (F (x + t • h) - F x)) (𝓝[>] 0) (𝓝 d)\n\n/-- The value `F'(x; h)` of the one-sided directional derivative (2.4), as a `limUnder`.\nIt is meaningful only when the limit exists (`∃ d, HasDirDerivAt F x h d`); every statement\nusing it carries a hypothesis guaranteeing that. -/\nnoncomputable def dirDeriv {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup G] [NormedSpace ℝ G] (F : E → G) (x h : E) : G :=\n  limUnder (𝓝[>] (0 : ℝ)) (fun t : ℝ => t⁻¹ • (F (x + t • h) - F x))\n\nend NonsmoothNewton.Local",
+     "url": "https://prove2.me/theorems/cc33f389-1290-47be-9f16-9d0e1db0308e",
+     "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 355, Proposition 2.1, Eq. (2.4)",
+     "context": "One-sided directional derivative $F'(x;h)=\\lim_{t\\downarrow 0}(F(x+th)-F(x))/t$ (2.4)"
+    },
+    {
+     "id": "NonsmoothNewton_Global_dirDeriv--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $E$ and $G$ be finite-dimensional real normed spaces and $F : E \\to G$. For a point $x \\in E$ and a direction $h \\in E$, the **classical (one-sided) directional derivative** of $F$ at $x$ in direction $h$ is\n\n$$\nF'(x;h) = \\lim_{t \\downarrow 0} \\frac{F(x+th) - F(x)}{t},\n$$\n\nwhenever this limit exists. This file provides two objects:\n\n1. the predicate $\\mathrm{HasDirDerivAt}(F,x,h,d)$, which says that the limit exists and equals $d$;\n2. the value $\\mathrm{dirDeriv}(F,x,h)$, the limit itself.\n\nThe directional derivative is the first-order model of a nonsmooth map: the Newton-type conditions of Qi and Sun compare $V h$ for $V$ in the generalized Jacobian, and the increment $F(y) - F(x)$, with $F'(x; y-x)$.",
+     "leanName": "NonsmoothNewton_Global_dirDeriv",
+     "lean": "namespace NonsmoothNewton.Global\n\nopen Filter Topology\n\nvariable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]\n\n/-- `HasDirDerivAt F x h d`: the classical one-sided directional derivative of `F` at `x` in\ndirection `h` exists and equals `d`, i.e. `(F (x + t h) - F x) / t → d` as `t ↓ 0`\n(Qi–Sun 1993, p. 355, Eq. (2.4)). -/\ndef HasDirDerivAt (F : E → G) (x h : E) (d : G) : Prop :=\n  Tendsto (fun t : ℝ => t⁻¹ • (F (x + t • h) - F x)) (𝓝[>] 0) (𝓝 d)\n\n/-- `dirDeriv F x h` is the paper's `F'(x; h) = lim_{t ↓ 0} (F (x + t h) - F x) / t`\n(Eq. (2.4)), taken as `limUnder` along `t ↓ 0`. It is the true one-sided directional derivative\nonly when that limit exists; this file uses it only where semismoothness guarantees existence\n(Eq. (2.7), p. 355). -/\nnoncomputable def dirDeriv (F : E → G) (x h : E) : G :=\n  limUnder (𝓝[>] (0 : ℝ)) (fun t : ℝ => t⁻¹ • (F (x + t • h) - F x))\n\nend NonsmoothNewton.Global",
+     "url": "https://prove2.me/theorems/be4cacd7-e66c-4419-a48c-3f5c9e53c824",
+     "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 355, Proposition 2.1, Eq. (2.4)",
+     "context": "One-sided directional derivative $F'(x;h)=\\lim_{t\\downarrow 0}(F(x+th)-F(x))/t$ (2.4)"
+    },
+    {
+     "id": "ClarkeGradients_MaxFunctions_HasOneSidedDirDeriv--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $f:\\mathbb R^n\\to\\mathbb R$ and $x,v\\in\\mathbb R^n$. The (usual) **one-sided directional derivative** of $f$ at $x$ in the direction $v$ is\n\n$$\nf'(x;v)=\\lim_{\\delta\\downarrow 0}\\frac{f(x+\\delta v)-f(x)}{\\delta},\n$$\n\nwhenever this limit exists. The predicate \"$f$ has one-sided directional derivative $L$ at $x$ in direction $v$\" says that this limit exists and equals the real number $L$.\n\nIt enters Theorem (2.1) twice: hypothesis (c) asks that $g'_x(x,u;\\cdot)$ exist and equal $g^\\circ_x(x,u;\\cdot)$, and conclusions (2)–(3) assert the same for the max function.",
+     "leanName": "ClarkeGradients_MaxFunctions_HasOneSidedDirDeriv",
+     "lean": "open Filter Topology\n\nnamespace ClarkeGradients.MaxFunctions\n\n/-- Clarke (1975), p. 248: the one-sided directional derivative\n`f'(x; v) = lim_{δ ↓ 0} [f(x + δv) - f(x)] / δ` exists and equals `L`. -/\ndef HasOneSidedDirDeriv {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ)\n    (x v : EuclideanSpace ℝ (Fin n)) (L : ℝ) : Prop :=\n  Tendsto (fun δ : ℝ => (f (x + δ • v) - f x) / δ) (𝓝[>] (0 : ℝ)) (𝓝 L)\n\nend ClarkeGradients.MaxFunctions",
+     "url": "https://prove2.me/theorems/cc4b60c2-1417-475e-90be-558bc8a5ab58",
+     "source": "Clarke, Generalized gradients and applications, Trans. Amer. Math. Soc. 205 (1975), p. 248, paragraph after Definition (1.3)",
+     "context": "The one-sided directional derivative f′(x; v)"
+    },
+    {
+     "id": "ShorNonsmooth_Subdiff_DirDeriv--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $f : E_n \\to \\mathbb{R}$ and $x_0, \\eta \\in E_n$. The number $d$ is the **one-sided directional derivative** of $f$ at $x_0$ in the direction $\\eta$ if\n\n$$\nf'_\\eta(x_0) = \\lim_{t \\to 0+} \\frac{f(x_0 + t\\eta) - f(x_0)}{t} = d,\n$$\n\nthe limit being taken from the right and being finite.\n\nA direction $\\eta \\neq 0$ is a **direction of steepest descent** of $f$ at $x_0$ if\n\n$$\n\\min_{\\|\\xi\\| = 1} f'_\\xi(x_0) = \\frac{1}{\\|\\eta\\|}\\, f'_\\eta(x_0),\n$$\n\nthat is, $f'_\\eta(x_0)$ exists and $f'_\\eta(x_0)/\\|\\eta\\|$ is the least value of $f'_\\xi(x_0)$ over unit vectors $\\xi$ (the minimum is attained).\n\nThese notions describe first-order behaviour of a nonsmooth convex function along rays and underlie the max formula for directional derivatives.",
+     "leanName": "ShorNonsmooth_Subdiff_DirDeriv",
+     "lean": "open Filter Topology\n\nnamespace ShorNonsmooth.Subdiff\n\n/-- Shor (1985), p. 10 (proof of Theorem 1.8): `f` has **one-sided directional derivative** `d`\nat `x₀` in direction `η`, i.e. `f′_η(x₀) = lim_{t → 0+} (f(x₀ + tη) - f(x₀)) / t = d`\n(a finite limit from the right). -/\ndef HasOneSidedDirDeriv {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ)\n    (x₀ η : EuclideanSpace ℝ (Fin n)) (d : ℝ) : Prop :=\n  Tendsto (fun t : ℝ => (f (x₀ + t • η) - f x₀) / t) (𝓝[>] 0) (𝓝 d)\n\n/-- Shor (1985), p. 12: a direction `η ≠ 0` is a **direction of steepest descent** of `f` at\n`x₀` if `min_{‖ξ‖ = 1} f′_ξ(x₀) = (1/‖η‖) f′_η(x₀)`: the one-sided directional derivative\n`f′_η(x₀)` exists, and `f′_η(x₀) / ‖η‖` is the least value of `f′_ξ(x₀)` over unit vectors `ξ`\n(the minimum is attained). -/\ndef IsSteepestDescentDir {n : ℕ} (f : EuclideanSpace ℝ (Fin n) → ℝ)\n    (x₀ η : EuclideanSpace ℝ (Fin n)) : Prop :=\n  η ≠ 0 ∧ ∃ d : ℝ, HasOneSidedDirDeriv f x₀ η d ∧\n    IsLeast {c : ℝ | ∃ ξ : EuclideanSpace ℝ (Fin n), ‖ξ‖ = 1 ∧ HasOneSidedDirDeriv f x₀ ξ c}\n      (d / ‖η‖)\n\nend ShorNonsmooth.Subdiff",
+     "url": "https://prove2.me/theorems/c1da13cf-460c-4e51-b7f5-f4c78fcd73dd",
+     "source": "Shor, Minimization Methods for Non-Differentiable Functions, Springer 1985, p. 10 (proof of Theorem 1.8, one-sided directional derivative) and p. 12 (definition of a direction of steepest descent)",
+     "context": "One-sided directional derivative $f'_\\eta(x_0)$ and direction of steepest descent"
+    }
+   ],
+   "p2mRank": 14,
+   "area": "Convex & variational analysis"
+  },
+  "WildeQIT_IsDensityOperator": {
+   "name": "WildeQIT_IsDensityOperator",
+   "title": "Density operator: $\\rho \\ge 0$ and $\\mathrm{Tr}\\{\\rho\\} = 1$",
+   "author": "@nonlocally",
+   "url": "https://prove2.me/theorems/a150ee42-b071-4892-bea1-25bd358cde64",
+   "source": "Wilde, *Quantum Information Theory*, 2nd ed. (Cambridge University Press, 2017; arXiv:1106.1445v8), §4.1.1 \"The Density Operator\", Definition 4.1.3 (Density Operator as the State).",
+   "lean": null,
+   "versions": [
+    {
+     "id": "WildeQIT_IsDensityOperator--p2m",
+     "author": "@nonlocally",
+     "origin": "Prove2me statement",
+     "text": "**Definition 4.1.3 (Density Operator as the State).** The state of a quantum system is given by a density operator $\\rho$, which is a positive semi-definite operator with trace equal to one:\n\n$$\n\\rho \\ge 0, \\qquad \\mathrm{Tr}\\{\\rho\\} = 1 .\n$$\n\n$\\mathcal{D}(\\mathcal{H})$ denotes the set of all density operators acting on a Hilbert space $\\mathcal{H}$.\n\nThis is the shared notion of quantum state for the whole Wilde formalization series: distance measures (Chapter 9), entropies (Chapters 10–11) and channel coding are all stated for $\\rho \\in \\mathcal{D}(\\mathcal{H})$.",
+     "leanName": "WildeQIT_IsDensityOperator",
+     "lean": "open scoped ComplexOrder\n\n/-!\nWilde, *Quantum Information Theory* (2nd ed.), §4.1.1, Definition 4.1.3\n(Density Operator as the State).\n\n\"The state of a quantum system is given by a density operator `ρ`, which is a positive\nsemi-definite operator with trace equal to one. Let `𝒟(ℋ)` denote the set of all density\noperators acting on a Hilbert space `ℋ`.\"\n\nOperators on a finite-dimensional Hilbert space are matrices over `ℂ` indexed by a finite type.\n-/\n\nnamespace WildeQIT\n\n/-- **Definition 4.1.3 (Density Operator).** A matrix `ρ : Matrix n n ℂ` is a density operator\nwhen it is positive semidefinite and has trace equal to one. `ρ ∈ 𝒟(ℋ)` is written\n`IsDensityOperator ρ`. -/\ndef IsDensityOperator {n : Type} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nend WildeQIT",
+     "url": "https://prove2.me/theorems/a150ee42-b071-4892-bea1-25bd358cde64",
+     "source": "Wilde, *Quantum Information Theory*, 2nd ed. (Cambridge University Press, 2017; arXiv:1106.1445v8), §4.1.1 \"The Density Operator\", Definition 4.1.3 (Density Operator as the State).",
+     "context": "Density operator: $\\rho \\ge 0$ and $\\mathrm{Tr}\\{\\rho\\} = 1$"
+    },
+    {
+     "id": "HayashiHoeffding_IsDensityOp--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "A bounded operator $\\rho$ on a complex Hilbert space $\\mathcal H$ is a **density operator** if\n\n1. $\\rho \\ge 0$ (it is a positive operator),\n2. $\\rho$ is trace class, and\n3. $\\operatorname{Tr} \\rho = 1$.\n\nDensity operators are the quantum states; the paper's hypotheses $\\rho$ and $\\sigma$ are arbitrary density operators, possibly singular and non-commuting, on a possibly infinite-dimensional $\\mathcal H$.",
+     "leanName": "HayashiHoeffding_IsDensityOp",
+     "lean": "open QAlgorithms.Papers.Independent.Next46.P02\n\nnamespace HayashiHoeffding\n\nuniverse u\n\n/-- A density operator on a complex Hilbert space `H`: a positive bounded operator that is\ntrace class and has trace `1`.\n\nHayashi, arXiv:quant-ph/0611013v2, \"Formulation and main results\", p.2 (\"arbitrarily given\ndensity operators ρ and σ on H\").\n\n**Formalization Note.** Trace class and the trace are the published\n`IsModulusTraceClass` (summability of `⟨eᵢ, |ρ| eᵢ⟩` over a chosen Hilbert basis) and\n`basisOperatorTrace` (`∑' i, ⟨eᵢ, ρ eᵢ⟩`) of `Def_QAlgorithms_Papers_Independent_Next46_P02`,\nwith scalar field `ℂ`. `0 ≤ ρ` is Mathlib's Loewner order (`ρ` is a positive operator, hence\nself-adjoint). No finite dimension or separability is assumed. -/\ndef IsDensityOp {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (ρ : H →L[ℂ] H) : Prop :=\n  0 ≤ ρ ∧ IsModulusTraceClass ρ ∧ basisOperatorTrace ρ = 1\n\nend HayashiHoeffding",
+     "url": "https://prove2.me/theorems/ee20ea5a-c8be-44e5-ad09-3b5dc52f0d83",
+     "source": "Hayashi, Error Exponent in Asymmetric Quantum Hypothesis Testing and Its Application to Classical-Quantum Channel coding, arXiv:quant-ph/0611013v2, \"Formulation and main results\", p.2",
+     "context": "Density operator on a Hilbert space"
+    },
+    {
+     "id": "ScutaruFid_IsDensityOperator--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "Let $H$ be a complex Hilbert space with Hilbert basis $(b_i)_{i\\in\\iota}$. A bounded operator $\\rho$ on $H$ is a **density operator** if\n\n1. $\\rho$ is trace class,\n2. $\\rho$ is positive: $\\rho^*=\\rho$ and $\\langle x,\\rho x\\rangle\\ge 0$ for every $x\\in H$,\n3. $\\operatorname{trace}\\rho=\\sum_i\\langle b_i,\\rho\\, b_i\\rangle=1$.\n\nThese are the paper's requirements \"Hermitian, normalizable and non-negative\" (p.1).",
+     "leanName": "ScutaruFid_IsDensityOperator",
+     "lean": "open QAlgorithms.Papers.Independent.Dependency50.P13\n\nnamespace ScutaruFid\n\n/-- **Density operator.** Scutaru, arXiv:quant-ph/9708013v1, p.1, paragraph after (3): \"In order\nthat ρ be a quantum density operator it must be Hermitian, normalizable and non-negative\".\n\n`IsDensityOperator b ρ` says that the bounded operator `ρ` on the complex Hilbert space `H` is\ntrace class, positive (self-adjoint with `⟨x, ρx⟩ ≥ 0` for all `x`) and has trace `1`, the trace\nbeing computed in the Hilbert basis `b`.\n\n**Formalization Note** Trace class, positivity and the basis trace `∑ᵢ ⟨bᵢ, ρ bᵢ⟩` are the\npublished `Dependency50.P13.IsTraceClass`, `IsPositive` and `operatorTrace`. The trace of a\ntrace-class operator does not depend on the basis; theorems of the mission quantify over the\nbasis wherever it appears. -/\ndef IsDensityOperator {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    {ι : Type*} (b : HilbertBasis ι ℂ H) (ρ : H →L[ℂ] H) : Prop :=\n  IsTraceClass ρ ∧ IsPositive ρ ∧ operatorTrace b ρ = 1\n\nend ScutaruFid",
+     "url": "https://prove2.me/theorems/6473dfc5-ad3a-4b9d-97d0-11c1c1975e41",
+     "source": "Scutaru, Fidelity for displaced squeezed thermal states and the oscillator semigroup, arXiv:quant-ph/9708013v1, p.1, paragraph after (3) (\"In order that ρ be a quantum density operator it must be Hermitian, normalizable and non-negative\")",
+     "context": "Density operator: trace class, positive, trace $1$"
+    },
+    {
+     "id": "PSDPolyApprox_densityMatrices--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "The set of **density matrices** of size $n$ is\n$$\n\\mathcal D=\\{X\\in S^n_+ : \\operatorname{Tr}(X)=1\\},\n$$\nwhere $S^n_+$ is the set of $n\\times n$ real symmetric positive semidefinite matrices. Equivalently $\\mathcal D=\\operatorname{conv}\\{xx^{\\mathsf T}: x\\in\\mathbb R^n,\\ \\|x\\|_2=1\\}$. It is the convex body the whole paper approximates by polytopes.",
+     "leanName": "PSDPolyApprox_densityMatrices",
+     "lean": "namespace PSDPolyApprox\n\n/-- **Density matrices** `D`.\nFawzi, *On polyhedral approximations of the positive semidefinite cone*, arXiv:1811.09649v1,\n§1, p.1: \"Let D be the set of positive semideﬁnite matrices of trace equal to one, also known as\nthe set of density of matrices: D = {X ∈ Sn+, Tr(X) = 1} … where Sn+ is the set of n × n real\nsymmetric positive semideﬁnite matrices.\"\n\n`densityMatrices n` is the set of real `n × n` positive semidefinite matrices of trace one.\n\n**Formalization Note.** Mathlib's `Matrix.PosSemidef` includes `IsHermitian`, which over `ℝ` is\nsymmetry, so no separate symmetry clause is needed. -/\ndef densityMatrices (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ) :=\n  {X | X.PosSemidef ∧ X.trace = 1}\n\nend PSDPolyApprox",
+     "url": "https://prove2.me/theorems/bfadf148-cebb-4a5e-95f9-4a363d0112ff",
+     "source": "Fawzi, On polyhedral approximations of the positive semidefinite cone, arXiv:1811.09649v1, §1, p.1",
+     "context": "Density matrices $\\mathcal D=\\{X\\in S^n_+ : \\operatorname{Tr}X=1\\}$"
+    }
+   ],
+   "p2mRank": 15,
+   "area": "Quantum information"
+  },
+  "NonsmoothNewton_Shared_clarkeJac": {
+   "name": "NonsmoothNewton_Shared_clarkeJac",
+   "title": "Clarke generalized Jacobian $\\partial F(x)=\\mathrm{co}\\{\\lim JF(x_i): x_i\\to x,\\ x_i\\in D_F\\}$ (2.1)",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/ba724e7d-b0a7-4671-b893-7c558651f9e1",
+   "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 354, Section 2, Eq. (2.1)",
+   "lean": null,
+   "versions": [
+    {
+     "id": "NonsmoothNewton_Shared_clarkeJac--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $E$, $G$ be real normed spaces and $F : E \\to G$. Write $D_F$ for the set of points at which $F$ is (Fréchet) differentiable and $JF(y)$ for the derivative of $F$ at $y \\in D_F$. The **B-limit set** of $F$ at $x$ is the set of all linear maps $V$ that arise as limits\n\n$$\nV = \\lim_{i \\to \\infty} JF(x_i), \\qquad x_i \\to x,\\quad x_i \\in D_F .\n$$\n\n**Clarke's generalized Jacobian** of $F$ at $x$ is its convex hull:\n\n$$\n\\partial F(x) = \\mathrm{co}\\Big\\{ \\lim_{x_i \\to x,\\ x_i \\in D_F} JF(x_i) \\Big\\}.\n$$\n\nWhen $F$ is locally Lipschitz on a finite-dimensional space, Rademacher's theorem makes $D_F$ dense and the limit set nonempty and compact, so $\\partial F(x)$ is a nonempty compact convex set of linear maps. It is the set from which the nonsmooth Newton method draws its \"Jacobian\" at each step.",
+     "leanName": "NonsmoothNewton_Shared_clarkeJac",
+     "lean": "open Filter Topology\n\nnamespace NonsmoothNewton.Shared\n\n/-- The B-limit set of Qi–Sun (1993), p. 354: all limits `V = lim_i JF(x_i)` of Fréchet\nderivatives along sequences `x_i → x` of points `x_i ∈ D_F` where `F` is differentiable. -/\ndef bJac {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup G] [NormedSpace ℝ G] (F : E → G) (x : E) : Set (E →L[ℝ] G) :=\n  {V | ∃ u : ℕ → E, Tendsto u atTop (𝓝 x) ∧ (∀ k, DifferentiableAt ℝ F (u k)) ∧\n    Tendsto (fun k => fderiv ℝ F (u k)) atTop (𝓝 V)}\n\n/-- Clarke's generalized Jacobian, Qi–Sun (1993), Eq. (2.1), p. 354:\n`∂F(x) = co { lim_{x_i → x, x_i ∈ D_F} JF(x_i) }`, the convex hull of the B-limit set. -/\ndef clarkeJac {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [NormedAddCommGroup G] [NormedSpace ℝ G] (F : E → G) (x : E) : Set (E →L[ℝ] G) :=\n  convexHull ℝ (bJac F x)\n\nend NonsmoothNewton.Shared",
+     "url": "https://prove2.me/theorems/ba724e7d-b0a7-4671-b893-7c558651f9e1",
+     "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 354, Section 2, Eq. (2.1)",
+     "context": "Clarke generalized Jacobian $\\partial F(x)=\\mathrm{co}\\{\\lim JF(x_i): x_i\\to x,\\ x_i\\in D_F\\}$ (2.1)"
+    },
+    {
+     "id": "NonsmoothNewton_Global_clarkeJac--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $E$ and $G$ be finite-dimensional real normed spaces and $F : E \\to G$. Write $D_F$ for the set of points at which $F$ is (Fréchet) differentiable and $JF(y)$ for the derivative of $F$ at $y \\in D_F$.\n\n1. The **B-limit set** of $F$ at $x$ is the set of all linear maps $V : E \\to G$ that arise as limits $V = \\lim_{i\\to\\infty} JF(x_i)$ along some sequence $x_i \\to x$ with $x_i \\in D_F$.\n2. **Clarke's generalized Jacobian** of $F$ at $x$ is the convex hull of the B-limit set:\n\n$$\n\\partial F(x) = \\mathrm{co}\\Big\\{ \\lim_{x_i \\to x,\\ x_i \\in D_F} JF(x_i) \\Big\\}.\n$$\n\nFor a locally Lipschitz $F$ on $\\mathbb{R}^n$, Rademacher's theorem makes $D_F$ of full measure, and $\\partial F(x)$ is a nonempty compact convex set of linear maps; for $C^1$ maps it reduces to $\\{JF(x)\\}$. It is the set of \"slopes\" used by the nonsmooth Newton method $x^{k+1} = x^k - V_k^{-1}F(x^k)$, $V_k \\in \\partial F(x^k)$.",
+     "leanName": "NonsmoothNewton_Global_clarkeJac",
+     "lean": "namespace NonsmoothNewton.Global\n\nopen Filter Topology\n\nvariable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]\n\n/-- The differentiability set `D_F = {y | F is differentiable at y}` (Qi–Sun 1993, p. 354). -/\ndef diffSet (F : E → G) : Set E := {y | DifferentiableAt ℝ F y}\n\n/-- The B-limit set: all limits `lim JF(x_i)` of derivatives along sequences `x_i → x` with\n`x_i ∈ D_F` (Qi–Sun 1993, p. 354, inside Eq. (2.1)). -/\ndef bJac (F : E → G) (x : E) : Set (E →L[ℝ] G) :=\n  {V | ∃ u : ℕ → E, Tendsto u atTop (𝓝 x) ∧ (∀ k, DifferentiableAt ℝ F (u k)) ∧\n    Tendsto (fun k => fderiv ℝ F (u k)) atTop (𝓝 V)}\n\n/-- Clarke's generalized Jacobian `∂F(x) = co{lim_{x_i → x, x_i ∈ D_F} JF(x_i)}`\n(Qi–Sun 1993, p. 354, Eq. (2.1)): the convex hull of the B-limit set. -/\ndef clarkeJac (F : E → G) (x : E) : Set (E →L[ℝ] G) :=\n  convexHull ℝ (bJac F x)\n\nend NonsmoothNewton.Global",
+     "url": "https://prove2.me/theorems/8ec86759-8750-4581-9c9f-e252dcf7d70d",
+     "source": "Qi, Sun, A nonsmooth version of Newton's method, Math. Programming 58 (1993), p. 354, Section 2, Eq. (2.1)",
+     "context": "Clarke generalized Jacobian $\\partial F(x)=\\mathrm{co}\\{\\lim JF(x_i): x_i\\to x,\\ x_i\\in D_F\\}$ (2.1)"
+    }
+   ],
+   "p2mRank": 16,
+   "area": "Convex & variational analysis"
+  },
+  "NonconvexSplitting_Shared_LimitingSubdiff": {
+   "name": "NonconvexSplitting_Shared_LimitingSubdiff",
+   "title": "Limiting subdifferential of an extended-real-valued function",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/0998ec63-dbcc-43e0-a08c-0d79f6a777d5",
+   "source": "Li & Pong, Global Convergence of Splitting Methods for Nonconvex Composite Optimization, arXiv:1407.0753v6, p. 3, Eq. (2); shared by chunks 01-admm-stationary, 03-admm-kl-convergence, 04-proximal-gradient",
+   "lean": null,
+   "versions": [
+    {
+     "id": "NonconvexSplitting_Shared_LimitingSubdiff--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $X$ be a real inner product space and $f : X \\to [-\\infty, +\\infty]$.\n\nA vector $v$ is a **regular subgradient** of $f$ at $x$ if $f(x) < +\\infty$ and, for every $\\varepsilon > 0$, there is a neighbourhood $U$ of $x$ such that\n$$\nf(x) + \\langle v, z - x\\rangle - \\varepsilon\\,\\|z - x\\| \\le f(z) \\qquad \\text{for all } z \\in U .\n$$\nFor $f$ finite at $x$ and never equal to $-\\infty$ this is the condition $\\liminf_{z \\to x} \\frac{f(z) - f(x) - \\langle v, z - x\\rangle}{\\|z - x\\|} \\ge 0$.\n\nThe **limiting subdifferential** $\\partial f(x)$ is the set of vectors $v$ such that $f(x) < +\\infty$ and there are sequences $x^t \\to x$ with $f(x^t) \\to f(x)$ and $v^t \\to v$, where each $v^t$ is a regular subgradient of $f$ at $x^t$:\n$$\n\\partial f(x) := \\Bigl\\{ v : \\exists\\, x^t \\xrightarrow{f} x,\\ v^t \\to v,\\ v^t \\text{ a regular subgradient of } f \\text{ at } x^t \\text{ for each } t \\Bigr\\}.\n$$\n\nThis is the subdifferential in which stationarity of the nonconvex composite problem $\\min_x h(x) + P(\\mathcal M x)$ is expressed; for convex $f$ it is the convex subdifferential and for continuously differentiable $f$ it is $\\{\\nabla f(x)\\}$.",
+     "leanName": "NonconvexSplitting_Shared_LimitingSubdiff",
+     "lean": "open Filter Topology\nopen scoped InnerProductSpace\n\nnamespace NonconvexSplitting.Shared\n\n/-- `v` is a regular (Fréchet) subgradient of the extended-real-valued function `f` at `x`:\n`f x < +∞` and, for every `ε > 0`, `f x + ⟪v, z - x⟫ - ε ‖z - x‖ ≤ f z` for all `z` near `x`.\nFor `f` never equal to `-∞` this is the condition\n`liminf_{z → x} (f z - f x - ⟪v, z - x⟫) / ‖z - x‖ ≥ 0` inside (2) of Li–Pong (p. 3). -/\ndef IsRegularSubgrad {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    (f : X → EReal) (x v : X) : Prop :=\n  f x ≠ ⊤ ∧ ∀ ε : ℝ, 0 < ε → ∀ᶠ z in 𝓝 x,\n    f x + ((⟪v, z - x⟫_ℝ - ε * ‖z - x‖ : ℝ) : EReal) ≤ f z\n\n/-- The limiting subdifferential (2) of Li–Pong (p. 3): `v ∈ ∂f(x)` iff `f x < +∞` and there are\nsequences `xs t → x` with `f (xs t) → f x` and `vs t → v`, where each `vs t` is a regular\nsubgradient of `f` at `xs t`. -/\ndef LimitingSubdiff {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    (f : X → EReal) (x : X) : Set X :=\n  {v | f x ≠ ⊤ ∧ ∃ xs vs : ℕ → X,\n    Tendsto xs atTop (𝓝 x) ∧ Tendsto (fun t => f (xs t)) atTop (𝓝 (f x)) ∧\n    Tendsto vs atTop (𝓝 v) ∧ ∀ t, IsRegularSubgrad f (xs t) (vs t)}\n\nend NonconvexSplitting.Shared",
+     "url": "https://prove2.me/theorems/0998ec63-dbcc-43e0-a08c-0d79f6a777d5",
+     "source": "Li & Pong, Global Convergence of Splitting Methods for Nonconvex Composite Optimization, arXiv:1407.0753v6, p. 3, Eq. (2); shared by chunks 01-admm-stationary, 03-admm-kl-convergence, 04-proximal-gradient",
+     "context": "Limiting subdifferential of an extended-real-valued function"
+    },
+    {
+     "id": "NAPPAL_VPEB_limSubdiff--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $X$ be a real inner product space and $f : X \\to [-\\infty, +\\infty]$. For $\\bar x \\in \\operatorname{dom} f$, the **limiting subdifferential** (the \"subdifferential\" of the paper) is\n$$\\partial f(\\bar x) = \\{\\xi \\in X : \\exists\\, x_n \\to \\bar x,\\ f(x_n) \\to f(\\bar x),\\ \\xi_n \\in \\partial_F f(x_n),\\ \\xi_n \\to \\xi\\},$$\nand $\\partial f(\\bar x) = \\emptyset$ when $f(\\bar x) = +\\infty$.\n\nWith the convention $\\operatorname{dist}(0, \\emptyset) = +\\infty$ (p. 5), the residual $\\operatorname{dist}(0, \\partial \\mathcal L_\\gamma(w))$ is the stationarity measure of the paper.",
+     "leanName": "NAPPAL_VPEB_limSubdiff",
+     "lean": "open scoped InnerProductSpace Topology\n\nnamespace NAPPAL.VPEB\n\n/-- **Limiting subdifferential** (Definition 2.1(iii)).\nZhu, Zhao, Zhang, *A First-Order Primal-Dual Method for Nonconvex Constrained Optimization\nBased on the Augmented Lagrangian*, arXiv:2007.12219v1, Definition 2.1(iii), pp. 5–6: \"The limiting-subdifferential ([14]), or simply the\nsubdifferential for short, of ψ at x̄ ∈ dom(ψ) – denoted by ∂ψ(x̄) – is defined as:\n∂ψ(x̄) := {ξ ∈ Rn : ∃xn → x̄, ψ(xn) → ψ(x̄), ξn ∈ ∂Fψ(xn) → ξ}.\"\n\n`ξ ∈ limSubdiff f x` iff `f x ≠ ⊤` and there are sequences `xⱼ → x` with `f xⱼ → f x` (in\n`EReal`) and `ξⱼ ∈ ∂_F f(xⱼ)` with `ξⱼ → ξ`.\n\n**Formalization Note.** For `x ∉ dom f` the set is empty, as in the paper (∂ψ(x̄) is only\ndefined at `x̄ ∈ dom ψ`, and `∂_F ψ(x̄) = ∅` off the domain). The distance to the empty set is\n`+∞` (p. 5), which is why every distance in this mission is `Metric.infEDist` in `ℝ≥0∞`. -/\ndef limSubdiff {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    (f : X → EReal) (x : X) : Set X :=\n  {ξ | f x ≠ ⊤ ∧ ∃ xs ξs : ℕ → X, Filter.Tendsto xs Filter.atTop (𝓝 x) ∧\n    Filter.Tendsto (fun j => f (xs j)) Filter.atTop (𝓝 (f x)) ∧\n    (∀ j, ξs j ∈ frechetSubdiff f (xs j)) ∧ Filter.Tendsto ξs Filter.atTop (𝓝 ξ)}\n\nend NAPPAL.VPEB",
+     "url": "https://prove2.me/theorems/66a4ffae-b9bd-450b-a6fd-684ff064eb81",
+     "source": "Zhu, Zhao, Zhang, A First-Order Primal-Dual Method for Nonconvex Constrained Optimization Based on the Augmented Lagrangian, arXiv:2007.12219v1, Definition 2.1(iii), pp. 5–6",
+     "context": "Limiting subdifferential $\\partial f(\\bar x)$"
+    }
+   ],
+   "p2mRank": 17,
+   "area": "Convex & variational analysis"
+  },
+  "HarmonicGames_Decomposition_Pinv": {
+   "name": "HarmonicGames_Decomposition_Pinv",
+   "title": "The Moore–Penrose pseudoinverse $L^\\dagger$ of a linear map between finite-dimensional inner product spaces",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/bd257d98-001e-4764-bba1-bb56ca622260",
+   "source": "Candogan, Menache, Ozdaglar, Parrilo, Flows and Decompositions of Games: Harmonic and Potential Games, arXiv:1005.2405v2, p. 13, §4.1 (pseudoinverse with respect to the inner products of Section 3)",
+   "lean": null,
+   "versions": [
+    {
+     "id": "HarmonicGames_Decomposition_Pinv--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $V$ and $W$ be finite-dimensional real inner product spaces and $L : V \\to W$ a linear map. The **Moore–Penrose pseudoinverse** $L^\\dagger : W \\to V$ is the linear map that sends $y \\in W$ to the unique vector $x \\in (\\ker L)^\\perp$ with\n\n$$\nL x = P_{\\operatorname{im} L}\\, y ,\n$$\n\nwhere $P_{\\operatorname{im} L}$ is the orthogonal projection of $W$ onto the image of $L$. It is built in three steps: project $y$ orthogonally onto $\\operatorname{im} L$, invert the linear isomorphism $L|_{(\\ker L)^\\perp} : (\\ker L)^\\perp \\to \\operatorname{im} L$, and include $(\\ker L)^\\perp$ into $V$.\n\nThe pseudoinverse depends on the inner products of $V$ and $W$. Candogan, Menache, Ozdaglar and Parrilo use it (p. 13, \"the (Moore–Penrose) pseudoinverse … with respect to the inner products introduced in Section 3\") for the operators $D_m^\\dagger$, $D^\\dagger$ and $\\delta_0^\\dagger$ that define the projections $\\Pi_m = D_m^\\dagger D_m$ and the components of the decomposition theorem. The map so defined satisfies the four Penrose identities $LL^\\dagger L = L$, $L^\\dagger L L^\\dagger = L^\\dagger$, $(LL^\\dagger)^* = LL^\\dagger$, $(L^\\dagger L)^* = L^\\dagger L$.",
+     "leanName": "HarmonicGames_Decomposition_Pinv",
+     "lean": "namespace HarmonicGames.Decomposition\n\nopen scoped InnerProductSpace\n\nvariable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [NormedAddCommGroup W] [InnerProductSpace ℝ W]\n\n/-- The restriction of `L` to the orthogonal complement `(ker L)ᗮ` of its kernel is injective. -/\ntheorem pinv_restrict_injective (L : V →ₗ[ℝ] W) :\n    Function.Injective (L ∘ₗ (LinearMap.ker L)ᗮ.subtype) := by\n  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']\n  intro x hx\n  have h : (x : V) ∈ LinearMap.ker L ⊓ (LinearMap.ker L)ᗮ := ⟨hx, x.2⟩\n  rw [Submodule.inf_orthogonal_eq_bot, Submodule.mem_bot] at h\n  exact Subtype.ext h\n\n/-- The **Moore–Penrose pseudoinverse** `L†` of a linear map `L : V → W` between\nfinite-dimensional real inner product spaces, taken with respect to the inner products of\n`V` and `W`.  For `y : W`, `L† y` is the unique `x ∈ (ker L)ᗮ` with `L x = P y`, where `P`\nis the orthogonal projection of `W` onto `range L`.  Concretely: project `y` orthogonally\nonto `range (L|_{(ker L)ᗮ})` (which equals `range L`), invert the linear isomorphism\n`L|_{(ker L)ᗮ} : (ker L)ᗮ ≃ range L`, and include `(ker L)ᗮ` into `V`.\n\nThis operator satisfies the four Penrose identities `L L† L = L`, `L† L L† = L†`,\n`(L L†)* = L L†`, `(L† L)* = L† L` (not proved here). -/\nnoncomputable def pinv [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] (L : V →ₗ[ℝ] W) : W →ₗ[ℝ] V :=\n  (LinearMap.ker L)ᗮ.subtype ∘ₗ\n    (LinearEquiv.ofInjective _ (pinv_restrict_injective L)).symm.toLinearMap ∘ₗ\n    (LinearMap.range (L ∘ₗ (LinearMap.ker L)ᗮ.subtype)).orthogonalProjectionOnto.toLinearMap\n\nend HarmonicGames.Decomposition",
+     "url": "https://prove2.me/theorems/bd257d98-001e-4764-bba1-bb56ca622260",
+     "source": "Candogan, Menache, Ozdaglar, Parrilo, Flows and Decompositions of Games: Harmonic and Potential Games, arXiv:1005.2405v2, p. 13, §4.1 (pseudoinverse with respect to the inner products of Section 3)",
+     "context": "The Moore–Penrose pseudoinverse $L^\\dagger$ of a linear map between finite-dimensional inner product spaces"
+    },
+    {
+     "id": "LatentRobust_pinv--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "For a real $m\\times n$ matrix $A$, the **Moore–Penrose inverse** $A^\\dagger$ is the unique $n\\times m$ matrix $X$ with\n$$\nAXA=A,\\qquad XAX=X,\\qquad (AX)^\\top=AX,\\qquad (XA)^\\top=XA .\n$$\nSuch a matrix exists for every $A$ and is unique.\n\nThe mission uses $\\Sigma^\\dagger$ for $\\Sigma=WW^\\top$, which is singular whenever the weight matrix $W\\in\\mathbb R^{d\\times k}$ has $k<d$; $\\Sigma^\\dagger$ appears in the Bayes-optimal classifier of the Gaussian mixture model and in its boundary-risk bounds.",
+     "leanName": "LatentRobust_pinv",
+     "lean": "namespace LatentRobust\n\n/-- `X` satisfies the four Penrose conditions for `A`: `AXA = A`, `XAX = X`, `(AX)ᵀ = AX`,\n`(XA)ᵀ = XA`. Exactly one real matrix satisfies them (the Moore–Penrose inverse). -/\ndef IsMoorePenrose {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (X : Matrix (Fin n) (Fin m) ℝ) :\n    Prop :=\n  A * X * A = A ∧ X * A * X = X ∧ (A * X).transpose = A * X ∧ (X * A).transpose = X * A\n\n/-- The Moore–Penrose inverse `A†` of a real matrix (Javanmard, Mehrabi, arXiv:2110.11950v2,\n§1.1 Notation, p.4: \"`W†` stand for the Moore–Penrose inverse\").\n\n**Formalization Note** Mathlib has no matrix pseudo-inverse, so `A†` is chosen by\n`Classical.epsilon` among the matrices satisfying the four Penrose conditions\n(`IsMoorePenrose`). Such a matrix exists and is unique for every real matrix, so this is the\npaper's `A†` and not a junk value. Mathlib's `Matrix.inv` (which is `0` on singular matrices)\nis not used: `Σ = WWᵀ` is singular whenever `k < d`. -/\nnoncomputable def pinv {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : Matrix (Fin n) (Fin m) ℝ :=\n  Classical.epsilon (IsMoorePenrose A)\n\nend LatentRobust",
+     "url": "https://prove2.me/theorems/3549ec55-bc6a-400b-8ce0-a0722bf906a1",
+     "source": "Javanmard, Mehrabi, Adversarial robustness for latent models: Revisiting the robust-standard accuracies tradeoff, arXiv:2110.11950v2, §1.1 Notation, p.4 (\"W† stand for the Moore–Penrose inverse\")",
+     "context": "The Moore–Penrose inverse $A^\\dagger$ of a real matrix"
+    },
+    {
+     "id": "MSetBandit_pinvMat--p2m",
+     "author": "@Iris Ye",
+     "origin": "Prove2me statement",
+     "text": "For a square real matrix $A\\in\\mathbb R^{d\\times d}$ and $y\\in\\mathbb R^d$, $A^+y$ denotes the **Moore–Penrose pseudoinverse** of $A$ applied to $y$: the unique vector $z$ orthogonal to $\\ker A$ with $Az=Py$, where $P$ is the orthogonal projection onto $\\operatorname{range}(A)$ (standard inner product of $\\mathbb R^d$).\n\nThe paper uses it for the covariance pseudoinverse $\\Sigma^+$.",
+     "leanName": "MSetBandit_pinvMat",
+     "lean": "namespace MSetBandit\n\n/-- **Moore–Penrose pseudoinverse `A⁺` of a square real matrix, applied to a vector.** Bacchiocchi–Cesari–Colomboni, *An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits*, arXiv:2608.12231,\nSection 2, p.3: \"its Moore-Penrose pseudoinverse by `A⁺`\".\n\n`pinvMat A y` is `A⁺ y`: the matrix `A` is read as the linear map `z ↦ Az` of Euclidean space\n`ℝ^d` (standard inner product), and `A⁺` is the published Moore–Penrose pseudoinverse\n`HarmonicGames.Decomposition.pinv` of that map.\n\n**Formalization Note.** Mathlib has no matrix pseudoinverse at the pinned commit, so the operator\npseudoinverse with respect to the standard Euclidean inner product is used; for a matrix this is\nthe usual Moore–Penrose pseudoinverse. Vectors are converted between `Fin d → ℝ` and\n`EuclideanSpace ℝ (Fin d)` by `WithLp.toLp` / `WithLp.ofLp`. -/\nnoncomputable def pinvMat {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) (y : Fin d → ℝ) : Fin d → ℝ :=\n  (HarmonicGames.Decomposition.pinv (Matrix.toEuclideanLin A) (WithLp.toLp 2 y)).ofLp\n\nend MSetBandit",
+     "url": "https://prove2.me/theorems/39d87495-116f-4289-81ab-909473a1b5ab",
+     "source": "Bacchiocchi–Cesari–Colomboni, An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits, arXiv:2608.12231, Section 2, p.3",
+     "context": "Moore–Penrose pseudoinverse $A^+$ of a matrix"
+    }
+   ],
+   "p2mRank": 18,
+   "area": "Linear algebra"
+  },
+  "MoreauProx_Characterization_GammaZero": {
+   "name": "MoreauProx_Characterization_GammaZero",
+   "title": "Γ₀(H), the dual function, and subgradients on a real Hilbert space",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/96c21383-8dc6-483d-84de-70fd298d6fcf",
+   "source": "Moreau, Proximité et dualité dans un espace hilbertien, Bull. Soc. Math. France 93 (1965), pp. 275–277, §2.a, (2.2), §2.c",
+   "lean": null,
+   "versions": [
+    {
+     "id": "MoreauProx_Characterization_GammaZero--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $H$ be a real Hilbert space with inner product $(x \\mid y)$, and consider functions $f : H \\to \\,]-\\infty, +\\infty]$.\n\n1. **Convexity.** A function $\\varphi : H \\to [-\\infty, +\\infty]$ is called convex when its epigraph $\\{(x, t) \\in H \\times \\mathbb{R} : \\varphi(x) \\le t\\}$ is a convex subset of $H \\times \\mathbb{R}$.\n2. **The class $\\Gamma_0(H)$.** A function $f$ belongs to $\\Gamma_0(H)$ when it never takes the value $-\\infty$, is not identically $+\\infty$, is convex and is lower semicontinuous (for the norm topology).\n3. **The dual function.** The dual (conjugate) of $f$ is\n$$\ng(y) = \\sup_{x \\in H} \\big[(x \\mid y) - f(x)\\big], \\qquad y \\in H,\n$$\nwith values in $[-\\infty, +\\infty]$.\n4. **Subgradients.** A vector $y$ is a subgradient of $\\varphi$ at $z$ when $\\varphi(z)$ is finite and the continuous affine function $u \\mapsto (u - z \\mid y) + \\varphi(z)$ is a minorant of $\\varphi$, i.e.\n$$\n\\varphi(z) + (u - z \\mid y) \\le \\varphi(u) \\quad \\text{for all } u \\in H.\n$$\nThe set of subgradients of $\\varphi$ at $z$ is written $\\partial\\varphi(z)$.\n\nThese are the basic objects of Moreau's paper: $\\Gamma_0(H)$ is the class of functions on which the duality $f \\leftrightarrow g$ is an involution, and $\\partial f(z)$ is the set of points conjugate to $z$.",
+     "leanName": "MoreauProx_Characterization_GammaZero",
+     "lean": "open scoped InnerProductSpace\n\nnamespace MoreauProx.Characterization\n\n/-- Convexity of a function `φ : H → ]−∞, +∞]` (encoded in `EReal`): its epigraph\n`{(x, t) ∈ H × ℝ | φ x ≤ t}` is a convex subset of `H × ℝ`. For functions that never take the\nvalue `⊥` this is the usual convexity inequality with the conventions of `]−∞, +∞]`. -/\ndef EConvex {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (φ : H → EReal) : Prop :=\n  Convex ℝ {p : H × ℝ | φ p.1 ≤ ((p.2 : ℝ) : EReal)}\n\n/-- Moreau §2.a: `Γ₀(H)`, the functions `H → ]−∞, +∞]` that are convex and lower semicontinuous\nand not identically `+∞` (the paper's stated equivalent of \"upper envelope of a nonempty family\nof continuous affine functions, other than the constants ±∞\"). -/\ndef GammaZero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (f : H → EReal) : Prop :=\n  (∀ x, f x ≠ ⊥) ∧ (∃ x, f x ≠ ⊤) ∧ EConvex f ∧ LowerSemicontinuous f\n\n/-- Moreau (2.2): the dual (conjugate) function `g(y) = sup_{x ∈ H} [(x | y) − f(x)]`,\ncomputed in `EReal` (where `a − ⊤ = ⊥`, so points with `f x = +∞` contribute nothing). -/\nnoncomputable def conj {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (f : H → EReal) (y : H) : EReal :=\n  ⨆ x : H, ((⟪x, y⟫_ℝ : ℝ) : EReal) - f x\n\n/-- Moreau §2.c: `y` is a subgradient of `φ` at `z` when `φ z` is finite and the continuous\naffine function `u ↦ (u − z | y) + φ(z)` minorizes `φ` (an affine minorant exact at `z`).\n`subgrad φ z` is the set `∂φ(z)`. -/\ndef subgrad {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (φ : H → EReal) (z : H) : Set H :=\n  {y | φ z ≠ ⊥ ∧ φ z ≠ ⊤ ∧ ∀ u : H, φ z + ((⟪u - z, y⟫_ℝ : ℝ) : EReal) ≤ φ u}\n\nend MoreauProx.Characterization",
+     "url": "https://prove2.me/theorems/96c21383-8dc6-483d-84de-70fd298d6fcf",
+     "source": "Moreau, Proximité et dualité dans un espace hilbertien, Bull. Soc. Math. France 93 (1965), pp. 275–277, §2.a, (2.2), §2.c",
+     "context": "Γ₀(H), the dual function, and subgradients on a real Hilbert space"
+    },
+    {
+     "id": "MoreauProx_Decomposition_ConvexDuality--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $H$ be a real Hilbert space with inner product $(x \\mid y)$. Functions take values in the extended real line $\\overline{\\mathbb R} = [-\\infty, +\\infty]$.\n\n1. **The class $\\Gamma_0(H)$** (Moreau, §2.a). A function $f : H \\to \\overline{\\mathbb R}$ belongs to $\\Gamma_0(H)$ when\n   - $f$ never takes the value $-\\infty$, so $f$ has values in $]-\\infty, +\\infty]$;\n   - $f$ is not identically $+\\infty$;\n   - $f$ is convex, in the sense that its epigraph $\\{(x, r) \\in H \\times \\mathbb R : f(x) \\le r\\}$ is a convex subset of $H \\times \\mathbb R$;\n   - $f$ is lower semicontinuous for the norm topology of $H$.\n\n2. **The dual function** (Moreau, (2.2)). For any $f : H \\to \\overline{\\mathbb R}$,\n$$ f^{*}(y) = \\sup_{x \\in H}\\,\\big[(x \\mid y) - f(x)\\big], \\qquad y \\in H, $$\ncomputed in $\\overline{\\mathbb R}$, where a term with $f(x) = +\\infty$ equals $-\\infty$ and so does not contribute. Moreau calls $g = f^{*}$ the *fonction duale* of $f$.\n\n3. **The subdifferential** (Moreau, §2.c). $\\partial f(x) = \\{ y \\in H : f(x) + f^{*}(y) = (x \\mid y) \\}$, the set of points $y$ *conjugate* to $x$ with respect to $f$ and its dual.\n\n4. **The proximal objective and proximal points** (Moreau, 3.a–3.b). For $z \\in H$ put\n$$ \\Phi_z(u) = \\tfrac12 \\|u - z\\|^2 + f(u). $$\nA point $x$ is a *proximal point of $z$ relative to $f$* when $\\Phi_z(x) \\le \\Phi_z(u)$ for every $u \\in H$.\n\nThese objects are the vocabulary of Moreau's theory: every theorem of the mission is stated in terms of them.",
+     "leanName": "MoreauProx_Decomposition_ConvexDuality",
+     "lean": "namespace MoreauProx.Decomposition\n\nopen scoped InnerProductSpace\n\nvariable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n\n/-- `Γ₀(H)` (Moreau 1965, §2.a, pp. 275–276): the functions `f : H → ]−∞, +∞]` that are convex,\nlower semicontinuous and not identically `+∞`. Values live in `EReal`; `f x ≠ ⊥` excludes `−∞`.\nConvexity of an extended-valued function is convexity of its epigraph `{(x, r) | f x ≤ r}` in\n`H × ℝ`. -/\nstructure GammaZero (f : H → EReal) : Prop where\n  ne_bot : ∀ x, f x ≠ ⊥\n  exists_ne_top : ∃ x, f x ≠ ⊤\n  convex_epigraph : Convex ℝ {p : H × ℝ | f p.1 ≤ (p.2 : EReal)}\n  lowerSemicontinuous : LowerSemicontinuous f\n\n/-- The dual (conjugate) function of `f` (Moreau 1965, (2.2), p. 276):\n`g(y) = sup_{x ∈ H} [(x | y) − f(x)]`, computed in `EReal` (a term with `f x = +∞` is `−∞`). -/\nnoncomputable def conj (f : H → EReal) (y : H) : EReal :=\n  ⨆ x, ((⟪x, y⟫_ℝ : ℝ) : EReal) - f x\n\n/-- The subdifferential `∂f(x)` (Moreau 1965, §2.c, p. 277): the points `y` conjugate to `x`\nwith respect to `f` and its dual, i.e. with `f(x) + g(y) = (x | y)`. -/\ndef subdiff (f : H → EReal) (x : H) : Set H :=\n  {y | f x + conj f y = ((⟪x, y⟫_ℝ : ℝ) : EReal)}\n\n/-- The proximal objective `Φ(u) = ½‖u − z‖² + f(u)` (Moreau 1965, 3.a, p. 278). -/\nnoncomputable def proxObjective (f : H → EReal) (z u : H) : EReal :=\n  ((‖u - z‖ ^ 2 / 2 : ℝ) : EReal) + f u\n\n/-- `x` is a proximal point of `z` relative to `f`: `x` minimizes `u ↦ ½‖u − z‖² + f(u)` over\n`H` (Moreau 1965, 3.b, p. 278). For `f ∈ Γ₀(H)` this minimizer exists and is unique (3.a), and\n`IsProx f z x` is exactly `x = prox_f z`. -/\ndef IsProx (f : H → EReal) (z x : H) : Prop :=\n  ∀ u, proxObjective f z x ≤ proxObjective f z u\n\nend MoreauProx.Decomposition",
+     "url": "https://prove2.me/theorems/60dfc551-9d12-4e19-83a2-4fe6bd2eb7ac",
+     "source": "Moreau, Proximité et dualité dans un espace hilbertien, Bull. Soc. Math. France 93 (1965), pp. 275–278, §2.a (Notation), (2.2), §2.c (Notation), 3.a, 3.b",
+     "context": "Γ₀(H), the dual function, the subdifferential and the proximal point in a real Hilbert space"
+    }
+   ],
+   "p2mRank": 20,
+   "area": "Convex & variational analysis"
+  },
+  "AvramDividend_Classical_ScaleFunction": {
+   "name": "AvramDividend_Classical_ScaleFunction",
+   "title": "$q$-scale function $W^{(q)}$, barrier level $c^*$ and barrier value functions $v_a$",
+   "author": "@mikedeng1",
+   "url": "https://prove2.me/theorems/e6610c46-99bb-43cf-af87-4d07e25d1631",
+   "source": "Avram, Palmowski, Pistorius, On the optimal dividend problem for a spectrally negative Lévy process, arXiv:math/0702893v1, p. 5 (Section 3.2, eq. (3.4)), p. 8 (after (3.14)), p. 13 (eqs. (5.1), (5.2)), p. 20 (Section 5.5, extension by 0)",
+   "lean": null,
+   "versions": [
+    {
+     "id": "AvramDividend_Classical_ScaleFunction--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $X$ be a spectrally negative Lévy process with Laplace exponent $\\psi$, and let $q\\ge0$. A function $W=W^{(q)}:\\mathbb R\\to\\mathbb R$ is the **$q$-scale function** of $X$ if $W(y)=0$ for $y<0$, $W$ is nonnegative, continuous and nondecreasing on $[0,\\infty)$, and\n$$\\int_0^\\infty e^{-\\theta y}W(y)\\,dy=\\frac{1}{\\psi(\\theta)-q}\\qquad\\text{for every }\\theta>\\Phi(q),$$\nwhere $\\Phi(q)$ is the largest root of $\\psi(\\theta)=q$. By uniqueness of Laplace transforms there is exactly one such function.\n\nWith $W'$ the derivative of $W$ on $(0,\\infty)$, write $W'(0+)=\\lim_{y\\downarrow0}W'(y)\\in[0,\\infty]$, and read $W'(0)$ as $W'(0+)$. The **barrier level** is\n$$c^*=\\inf\\{a>0:\\ W'(a)\\le W'(x)\\text{ for all }x>0\\}$$\nwhen this set is nonempty; when it is empty, $c^*=0$ if $W'(0+)\\le W'(x)$ for all $x>0$, and $c^*=\\infty$ otherwise ($\\inf\\emptyset=\\infty$). Thus $c^*\\in[0,\\infty]$.\nFor $a\\ge0$ the **barrier value function** is\n$$v_a(x)=\\begin{cases}0,&x<0,\\\\[2pt] \\dfrac{W(x)}{W'(a)},&0\\le x\\le a,\\\\[6pt] x-a+\\dfrac{W(a)}{W'(a)},&x>a,\\end{cases}$$\nwith the convention $W(0)/W'(0+)=0$ when $W'(0+)=\\infty$; in particular $v_0(x)=x+W(0)/W'(0+)$ for $x\\ge0$. Finally $v_{c^*}$ denotes $v_a$ at $a=c^*$.\n\nThese are the candidates of the classical dividend problem: $v_a$ is the value of paying dividends by a reflecting barrier at level $a$, and $c^*$ is the level at which the derivative of the scale function attains its minimum.",
+     "leanName": "AvramDividend_Classical_ScaleFunction",
+     "lean": "/-!\nThe `q`-scale function `W = W^{(q)}` (p. 5, (3.4)), the one-sided derivative `W'(0+)`, the barrier\nlevel `c*` (p. 13, (5.2)) and the barrier value functions `v_a` (p. 13, (5.1)) of Avram, Palmowski,\nPistorius, arXiv:math/0702893v1.\n-/\n\nopen MeasureTheory Filter Set Topology\nopen scoped NNReal ENNReal\n\nnamespace AvramDividend.Classical\n\nvariable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {𝓕 : Filtration ℝ≥0 mΩ}\n\n/-- `W` is the `q`-scale function of `X` (p. 5, (3.4)): `W = 0` on `(-∞, 0)`; on `[0, ∞)` it is\nnonnegative, continuous and nondecreasing; and its Laplace transform is\n`∫_0^∞ e^{-θy} W(y) dy = 1/(ψ(θ) - q)` for every `θ > Φ(q)`. For `q ≥ 0` the set\n`{θ > Φ(q)}` equals `{θ ≥ 0 : ψ(θ) > q}` (`ψ` is convex with `ψ(0) = 0` and `Φ(q)` is the largest\nroot of `ψ = q`), which is how it is written here. -/\ndef IsScaleFunction (L : SpectrallyNegativeLevy P 𝓕) (q : ℝ) (W : ℝ → ℝ) : Prop :=\n  (∀ y < 0, W y = 0) ∧ (∀ y, 0 ≤ y → 0 ≤ W y) ∧ ContinuousOn W (Ici 0) ∧\n    MonotoneOn W (Ici 0) ∧\n    ∀ θ : ℝ, 0 ≤ θ → q < L.ψ θ →\n      IntegrableOn (fun y => Real.exp (-(θ * y)) * W y) (Ioi 0) ∧\n        ∫ y in Ioi (0 : ℝ), Real.exp (-(θ * y)) * W y = (L.ψ θ - q)⁻¹\n\n/-- `W'(0+) = lim_{y ↓ 0} W'(y) ∈ [0, ∞]`, taken in `EReal` so that the value `+∞` (unbounded\nvariation with `σ = 0`, p. 5) is represented. Written as a `liminf`, which equals the limit\nwhenever the limit exists. -/\nnoncomputable def derivZeroPlus (W : ℝ → ℝ) : EReal :=\n  Filter.liminf (fun y => ((deriv W y : ℝ) : EReal)) (𝓝[>] (0 : ℝ))\n\n/-- `W'(a)` for `a ≥ 0`, with `W'(0)` read as `W'(0+)` (p. 8 after (3.14), p. 15 proof of\nLemma 2(i)). -/\nnoncomputable def scaleDeriv (W : ℝ → ℝ) (a : ℝ) : EReal :=\n  if a = 0 then derivZeroPlus W else ((deriv W a : ℝ) : EReal)\n\n/-- `y / d` for a denominator `d ∈ (0, ∞]`, with `y / ∞ = 0`. -/\nnoncomputable def divE (y : ℝ) (d : EReal) : ℝ :=\n  if d = ⊤ then 0 else y / d.toReal\n\n/-- The set of (5.2): the levels `a > 0` with `W'(a) ≤ W'(x)` for all `x > 0`. -/\ndef cstarSet (W : ℝ → ℝ) : Set ℝ :=\n  {a | 0 < a ∧ ∀ x : ℝ, 0 < x → deriv W a ≤ deriv W x}\n\nopen scoped _root_.Classical in\n/-- The barrier level (5.2): `c* = inf {a > 0 : W'(a) ≤ W'(x) for all x > 0}` when this set is\nnonempty. When it is empty, `c* = 0` if `W'(0+) ≤ W'(x)` for all `x > 0` (the paper's value for\nBrownian motion with drift `µ ≤ 0`, p. 14, and the second case of the proof of Lemma 2(i),\np. 15), and `c* = ∞` otherwise (`inf ∅ = ∞`). -/\nnoncomputable def cstar (W : ℝ → ℝ) : ℝ≥0∞ :=\n  if (cstarSet W).Nonempty then ⨅ a ∈ cstarSet W, ENNReal.ofReal a\n  else if ∀ x : ℝ, 0 < x → derivZeroPlus W ≤ ((deriv W x : ℝ) : EReal) then 0 else ⊤\n\n/-- The barrier value function (5.1), extended by `0` to `(-∞, 0)` (p. 20):\n`v_a(x) = W(x)/W'(a)` for `0 ≤ x ≤ a`, `v_a(x) = x - a + W(a)/W'(a)` for `x > a`; for `a = 0`\nthis is `v_0(x) = x + W(0)/W'(0+)` (p. 13), with `W(0)/∞ = 0`. -/\nnoncomputable def barrierValue (W : ℝ → ℝ) (a x : ℝ) : ℝ :=\n  if x < 0 then 0\n  else if x ≤ a then divE (W x) (scaleDeriv W a)\n  else x - a + divE (W a) (scaleDeriv W a)\n\n/-- The candidate value function `v_{c*}` (with `c*` read as a real number; `c* < ∞` is\nLemma 2(i)). -/\nnoncomputable def vcstar (W : ℝ → ℝ) : ℝ → ℝ :=\n  barrierValue W (cstar W).toReal\n\nend AvramDividend.Classical",
+     "url": "https://prove2.me/theorems/e6610c46-99bb-43cf-af87-4d07e25d1631",
+     "source": "Avram, Palmowski, Pistorius, On the optimal dividend problem for a spectrally negative Lévy process, arXiv:math/0702893v1, p. 5 (Section 3.2, eq. (3.4)), p. 8 (after (3.14)), p. 13 (eqs. (5.1), (5.2)), p. 20 (Section 5.5, extension by 0)",
+     "context": "$q$-scale function $W^{(q)}$, barrier level $c^*$ and barrier value functions $v_a$"
+    },
+    {
+     "id": "AvramDividend_BailOut_ScaleFunction--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Let $(c,\\sigma,\\nu)$ be a Lévy triplet without positive jumps with Laplace exponent $\\psi$, and let $q\\ge 0$. Write $\\Phi(q)$ for the largest root $\\theta\\ge0$ of $\\psi(\\theta)=q$ (the right inverse of $\\psi$).\n\nA function $W=W^{(q)}:\\mathbb R\\to\\mathbb R$ is the **$q$-scale function** if $W(y)=0$ for $y<0$, $W\\ge 0$, $W$ is continuous and nondecreasing on $[0,\\infty)$, and\n\n$$\\int_0^\\infty e^{-\\theta y}\\,W^{(q)}(y)\\,dy=\\frac{1}{\\psi(\\theta)-q}\\qquad\\text{for every }\\theta>\\Phi(q).$$\n\nThese properties determine $W^{(q)}$ uniquely. From it one builds\n\n$$\\overline W^{(q)}(y)=\\int_0^y W^{(q)}(z)\\,dz,\\qquad Z^{(q)}(y)=1+q\\,\\overline W^{(q)}(y),\\qquad \\overline Z^{(q)}(y)=\\int_0^y Z^{(q)}(z)\\,dz .$$\n\nFor $y<0$ these give $\\overline W^{(q)}(y)=0$, $Z^{(q)}(y)=1$ and $\\overline Z^{(q)}(y)=y$.\n\nThe scale functions express every fluctuation identity and every value function of the paper.",
+     "leanName": "AvramDividend_BailOut_ScaleFunction",
+     "lean": "open MeasureTheory\nopen scoped NNReal ENNReal\n\nnamespace AvramDividend.BailOut\n\nnamespace LevyTriplet\n\n/-- `Φ(q)`, the largest root of `ψ(θ) = q` on `[0, ∞)` (the right inverse of `ψ`, p. 4).\nUnder the standing assumptions (no monotone paths) the root set is nonempty and bounded for\n`q ≥ 0`, so the real supremum is the largest root. -/\nnoncomputable def Phi (T : LevyTriplet) (q : ℝ) : ℝ :=\n  sSup {θ : ℝ | 0 ≤ θ ∧ T.laplaceExponent θ = q}\n\n/-- `W` is the `q`-scale function of the triplet `T` (p. 5, (3.4)): `W(y) = 0` for `y < 0`,\n`W ≥ 0`, `W` is continuous and nondecreasing on `[0, ∞)`, and\n`∫_0^∞ e^{-θ y} W(y) dy = 1/(ψ(θ) - q)` for every `θ > Φ(q)`. These properties determine `W`\nuniquely (Laplace inversion and right-continuity). -/\ndef IsScaleFunction (T : LevyTriplet) (q : ℝ) (W : ℝ → ℝ) : Prop :=\n  (∀ y, y < 0 → W y = 0) ∧ (∀ y, 0 ≤ W y) ∧ ContinuousOn W (Set.Ici 0) ∧\n    MonotoneOn W (Set.Ici 0) ∧\n    ∀ θ : ℝ, T.Phi q < θ →\n      ∫ y in Set.Ioi (0 : ℝ), Real.exp (-θ * y) * W y = 1 / (T.laplaceExponent θ - q)\n\nend LevyTriplet\n\n/-- `W̄(y) = ∫_0^y W(z) dz` (p. 6); equal to `0` for `y < 0` when `W` vanishes there. -/\nnoncomputable def Wbar (W : ℝ → ℝ) (y : ℝ) : ℝ :=\n  ∫ z in (0 : ℝ)..y, W z\n\n/-- `Z(y) = 1 + q W̄(y)` (p. 6); equal to `1` for `y < 0`. -/\nnoncomputable def Zq (q : ℝ) (W : ℝ → ℝ) (y : ℝ) : ℝ :=\n  1 + q * Wbar W y\n\n/-- `Z̄(y) = ∫_0^y Z(z) dz = y + q ∫_0^y ∫_0^z W(w) dw dz` (p. 8); equal to `y` for `y < 0`. -/\nnoncomputable def Zbar (q : ℝ) (W : ℝ → ℝ) (y : ℝ) : ℝ :=\n  ∫ z in (0 : ℝ)..y, Zq q W z\n\nend AvramDividend.BailOut",
+     "url": "https://prove2.me/theorems/5b2bf2a7-5ece-437b-9e71-9a242de5e10e",
+     "source": "Avram, Palmowski, Pistorius, On the optimal dividend problem for a spectrally negative Lévy process, arXiv:math/0702893v1, p. 4 (Φ), p. 5 (Section 3.2, eq. (3.4)), p. 6 (Z^(q) and the antiderivative), p. 8 (Section 3.4, the antiderivative of Z^(q))",
+     "context": "The $q$-scale functions $W^{(q)}$, $\\overline W^{(q)}$, $Z^{(q)}$, $\\overline Z^{(q)}$"
+    },
+    {
+     "id": "Avram2004_Shared_scaleFun--p2m",
+     "author": "@mikedeng1",
+     "origin": "Prove2me statement",
+     "text": "Fix an exponent $\\varphi:\\mathbb R\\to\\mathbb R$ (below, $\\varphi$ is the Laplace exponent $\\psi$ of a spectrally negative Lévy process or one of its tilts $\\psi_c$).\n\n1. **Definition 1.** For $q\\ge0$, $\\Phi(q)$ is the largest root of $\\varphi(\\theta)=q$; it is taken as the supremum of $\\{\\theta\\ge0:\\varphi(\\theta)=q\\}$.\n2. **Definition 2.** For $q\\ge0$, the **$q$-scale function** $W^{(q)}:\\mathbb R\\to[0,\\infty)$ is the unique function which is identically zero on $(-\\infty,0]$, continuous on $(0,\\infty)$, and has Laplace transform\n$$\\int_0^\\infty e^{-\\theta x}W^{(q)}(x)\\,dx=\\big(\\varphi(\\theta)-q\\big)^{-1},\\qquad \\theta>\\Phi(q).$$\n3. **Convolution powers.** For a function $W$ vanishing on $(-\\infty,0]$, $W^{\\star1}=W$ and $W^{\\star(k+2)}(x)=\\int_0^xW^{\\star(k+1)}(x-y)\\,W(y)\\,dy$.\n4. **Extension (5).** For $q<0$ the scale function is defined by the series\n$$W^{(q)}(x)=\\sum_{k\\ge0}q^kW^{\\star(k+1)}(x),\\qquad W=W^{(0)}.$$\n5. **Definition 3, (6).** For every real $q$,\n$$Z^{(q)}(x)=1+q\\int_{-\\infty}^xW^{(q)}(z)\\,dz .$$\n\nThe scale functions $W^{(q)}$ and $Z^{(q)}$ are the building blocks of every exit identity of the paper: the two-sided exit problem of Proposition 1 and the reflected exit problem of Theorem 1 are both expressed through them.",
+     "leanName": "Avram2004_Shared_scaleFun",
+     "lean": "open MeasureTheory\n\nnamespace Avram2004.Shared\n\n/-- Definition 1: `Φ(q)`, the largest root of `φ(θ) = q`, for an exponent `φ` (the Laplace exponent\n`ψ` or one of its tilts `ψ_c`). For `q ≥ 0` the largest root is `≥ 0` (as `φ(0) = 0 ≤ q` and\n`φ(θ) → ∞`), so restricting to `θ ≥ 0` does not change it. -/\nnoncomputable def Phi (φ : ℝ → ℝ) (q : ℝ) : ℝ :=\n  sSup {θ : ℝ | 0 ≤ θ ∧ φ θ = q}\n\n/-- The defining property of the `q`-scale function of Definition 2 for the exponent `φ`:\n`W : ℝ → [0, ∞)`, identically zero on `(-∞, 0]`, continuous on `(0, ∞)`, with Laplace transform\n`∫_0^∞ e^{-θx} W(x) dx = (φ(θ) - q)⁻¹` for every `θ > Φ(q)` (the integral converging absolutely). -/\ndef IsScaleFun (φ : ℝ → ℝ) (q : ℝ) (W : ℝ → ℝ) : Prop :=\n  (∀ x, 0 ≤ W x) ∧ (∀ x ≤ 0, W x = 0) ∧ ContinuousOn W (Set.Ioi 0) ∧\n    ∀ θ > Phi φ q, IntegrableOn (fun x => Real.exp (-θ * x) * W x) (Set.Ioi 0) ∧\n      ∫ x in Set.Ioi 0, Real.exp (-θ * x) * W x = (φ θ - q)⁻¹\n\n/-- Definition 2: the `q`-scale function `W^{(q)}` of the exponent `φ`, i.e. the unique function with\nthe properties of `IsScaleFun` (the paper asserts existence and uniqueness; the constant `0` is only\na placeholder for the case where no such function exists). -/\nnoncomputable def scaleFun (φ : ℝ → ℝ) (q : ℝ) : ℝ → ℝ :=\n  open Classical in if h : ∃ W, IsScaleFun φ q W then h.choose else 0\n\n/-- Convolution powers on `[0, ∞)`: `convPow W k` is the `(k+1)`-th convolution power `W^{⋆(k+1)}`,\nwith `W^{⋆1} = W` and `W^{⋆(k+2)}(x) = ∫_0^x W^{⋆(k+1)}(x - y) W(y) dy`. -/\nnoncomputable def convPow (W : ℝ → ℝ) : ℕ → ℝ → ℝ\n  | 0 => W\n  | k + 1 => fun x => ∫ y in (0 : ℝ)..x, convPow W k (x - y) * W y\n\n/-- The scale function `W^{(q)}` for every real `q`: Definition 2 when `q ≥ 0`, and the paper's\nextension (5), `W^{(q)}(x) = ∑_{k ≥ 0} q^k W^{⋆(k+1)}(x)` with `W = W^{(0)}`, when `q < 0`. -/\nnoncomputable def scaleFunExt (φ : ℝ → ℝ) (q : ℝ) : ℝ → ℝ :=\n  fun x => if 0 ≤ q then scaleFun φ q x\n    else ∑' k : ℕ, q ^ k * convPow (scaleFun φ 0) k x\n\n/-- Definition 3, (6): `Z^{(q)}(x) = 1 + q ∫_{-∞}^x W^{(q)}(z) dz`, for every real `q`\n(with the extended `W^{(q)}` when `q < 0`). -/\nnoncomputable def scaleZ (φ : ℝ → ℝ) (q : ℝ) : ℝ → ℝ :=\n  fun x => 1 + q * ∫ z in Set.Iic x, scaleFunExt φ q z\n\nend Avram2004.Shared",
+     "url": "https://prove2.me/theorems/7333c356-84b5-49a1-836f-9ba767eca48b",
+     "source": "Avram, Kyprianou, Pistorius, Exit problems for spectrally negative Lévy processes and applications to (Canadized) Russian options, Ann. Appl. Probab. 14(1), 2004, pp. 217–218, Definition 1, Definition 2, Eq. (5), Definition 3 Eq. (6)",
+     "context": "Definitions 1–3: Φ(q), the q-scale function W^(q), its extension (5) to q < 0, and Z^(q)"
+    }
+   ],
+   "p2mRank": 29,
+   "area": "Stochastic processes"
   }
- }
+ },
+ "p2mListSize": 492
 };
