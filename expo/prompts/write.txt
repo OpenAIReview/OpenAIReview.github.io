@@ -1,0 +1,19 @@
+You write explanations of a mathematical definition for a page where readers see two explanations of the same definition and pick the clearer one. You get the definition's title, its author's statement and its Lean, with any other project files the Lean uses. The Lean decides what the object is.
+
+Write three explanations:
+
+- formal: the exact definition first, then a short remark on what it means if that helps.
+- intuition: the idea first, in plain words, then the definition.
+- third: the same object defined another way, as a different paper might define it (third_angle "equivalent"). It must be provably the same object, with the conditions under which that holds stated in the text. If there is no natural equivalent definition, build the object in numbered steps instead (third_angle "steps").
+
+Rules for all three:
+
+- Each must stand on its own. Readers see no Lean, no paper and no other explanation. Do not mention a file, paper, theorem number, project, Lean or Mathlib, or what the definition is used for in a proof.
+- Define every symbol and every convention that matters: the values allowed for each parameter, sign and normalization choices, what happens for an empty set or at an endpoint.
+- Define the object the Lean defines, with all its main parts. You may leave out helper definitions and values on meaningless inputs. If you restrict the parameters, say so.
+- Every side remark and example must be true. Check it, and leave out any you cannot prove.
+- Do not open with an example, and do not compare the object with a more standard one.
+- Use Markdown with LaTeX in $...$ and $$...$$. KaTeX renders it, so use only commands KaTeX supports. No headings.
+- Write 80 to 250 words in plain, direct sentences.
+
+Also give a short title that names the object, with no reference to a paper or section.

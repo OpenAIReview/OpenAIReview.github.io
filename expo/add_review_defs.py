@@ -1,8 +1,10 @@
-"""Add Prove2me review-list definitions that have duplicates in Formalpedia to data.js.
+"""Add Prove2me review-list definitions (ranks 11-30) to data.js.
 
 Reads p2m_duplicates_11_30.json (targets and the other formalizations Sonnet judged to define the
 same object), fetches each Lean file from the public prove2me/formalpedia repo, and adds one
-definition per target to the Definitions collection, its own statement first. It also records
+definition per target to the Definitions collection, its own statement first. A target without
+duplicates gets the explanations written for it (generated.json) instead, and is skipped if there
+are none. It also records
 every definition's rank on Prove2me's review list (p2m_review_list.json) as `p2mRank`, which
 app.js uses for significance, and each definition's math area (AREAS). Rerunning replaces what an earlier run added.
 
@@ -46,7 +48,27 @@ AREAS = {
     "MoreauProx_Characterization_GammaZero": "Convex & variational analysis",
     "ConnesRZ_weil_defs": "Number theory",
     "AvramDividend_Classical_ScaleFunction": "Stochastic processes",
+    "ProjLikeRetr_Retractor_tangentBundle": "Differential geometry",
+    "YukawaPotential_Defs": "Mathematical physics",
+    "NonconvexSplitting_ADMMKL_KLProperty": "Convex & variational analysis",
+    "FeynmanWickPairings": "Combinatorics",
+    "BCSTheory_GapEquation": "Mathematical physics",
+    "GeneralCK_statement": "Information theory",
+    "LipschitzHilbert": "Harmonic analysis",
+    "RobinsonSR_Reduction_Setting": "Convex & variational analysis",
 }
+
+# Titles for definitions whose own title is a page reference or a file name.
+TITLES = {
+    "ProjLikeRetr_Retractor_tangentBundle": "Tangent and normal spaces of a set, and their bundles",
+    "LipschitzHilbert": "Truncated Hilbert transform along a vector field",
+    "RobinsonSR_Reduction_Setting": "Normal cones and strong regularity of a generalized equation",
+}
+
+ANGLES = {"formal": "Formal first", "intuition": "Intuition first", "equivalent": "Equivalent form", "steps": "Step by step"}
+
+# On the review list too, but already on the page as part of a proof.
+PROOF_DEFS = {"Zeta23_GammaFacts_Series"}
 
 
 def fetch(path):
@@ -101,6 +123,12 @@ def version(path):
     }
 
 
+def written(own, texts):
+    """The explanations written for a definition that has no duplicates, as versions of its Lean."""
+    return [dict(own, id=f"{own['leanName']}--gen-{g['angle']}", author=g["author"], origin=g["origin"],
+                 angle=ANGLES[g["angle"]], text=g["text"]) for g in texts if g["check"] == "ok"]
+
+
 def main():
     js = (HERE / "data.js").read_text()
     head, tail = js[: js.index("{")], js[js.rindex("}") + 1:]
@@ -109,13 +137,14 @@ def main():
     review = json.loads((HERE / "p2m_review_list.json").read_text())["definitions"]
     rank_of = {d["id"]: d["rank"] for d in review}
 
+    generated = json.loads((HERE / "generated.json").read_text())
     for k, t in json.loads((HERE / "p2m_duplicates_11_30.json").read_text()).items():
-        if not t["duplicates"]:
+        if not t["duplicates"] and (t["name"] not in generated or t["name"] in PROOF_DEFS):
             continue
-        vs = [version(t["path"])] + [version(x["path"]) for x in t["duplicates"]]
-        own = vs[0]
+        own = version(t["path"])
+        vs = [own] + ([version(x["path"]) for x in t["duplicates"]] or written(own, generated[t["name"]]))
         data["defs"][t["name"]] = {
-            "name": t["name"], "title": own["context"], "author": own["author"], "url": own["url"],
+            "name": t["name"], "title": TITLES.get(t["name"], own["context"]), "author": own["author"], "url": own["url"],
             "source": own["source"], "lean": None, "versions": vs,
         }
         if t["name"] not in col["defs"]:

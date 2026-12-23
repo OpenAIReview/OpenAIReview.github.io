@@ -53,6 +53,15 @@ PHRASES = [
      "per this chunk's file-ownership boundary: the", "Two definitions: the"),
     (", restated from chunk `07a`'s `MDPFinance.Contracting.erealIntegral`", ""),
     (", the class the Continuity and Compactness Assumptions of §8.2 are stated against", ""),
+    ("Two definitions used throughout the mission.", ""),
+    ("This file fixes the combinatorial model used throughout the mission.", ""),
+    ("Uniqueness of the solutions is stated as separate milestones.", ""),
+    ("using Mathlib's `Real.binEntropy` (which already takes", "(which takes"),
+    ("written with Mathlib's `Real.negMulLog`. It is applied", "applied"),
+    ("This is the statement a human reviewer has to check; the accompanying theorem asserts it.", ""),
+    ("The objects of Robinson's appendix *Conversion of a linear generalized equation to reduced form*. Throughout,", "Throughout,"),
+    (" (in the theorems $E=\\mathbb R^n$ with", " (for example $E=\\mathbb R^n$ with"),
+    (", as on p. 58 of the paper", ""), ("(DEFINITION, p. 45, specialised to", "(specialised to"),
 ]
 
 def phrases(text):
