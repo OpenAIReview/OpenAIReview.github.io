@@ -88,7 +88,8 @@ button { font: inherit; cursor: pointer; }
 .lean-side { position: relative; }
 .lean-side .lean-label { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); margin: 2px 0 6px; }
 .lean-side pre.code { max-height: 420px; overflow-y: auto; margin: 0; border-radius: 4px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
-.lean-side .none { font-size: 13px; color: var(--text-secondary); }
+.lean-side .none, .lean-note { font-size: 13px; color: var(--text-secondary); }
+.pair:not(.quad) > .lean-note, .pair:not(.quad) > #act { grid-column: 1 / -1; }
 @media (max-width: 720px) {
   .pair.quad { grid-template-columns: 1fr; grid-template-areas: "a" "la" "b" "lb" "act"; }
 }
@@ -376,7 +377,7 @@ pre.code {
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="data.js?v=1797983650"></script>
-<script src="app.js?v=1797983650"></script>
+<script src="data.js?v=1798057283"></script>
+<script src="app.js?v=1798057283"></script>
 </body>
 </html>

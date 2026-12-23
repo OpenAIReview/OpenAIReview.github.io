@@ -37,6 +37,10 @@
   // ------------------------------------------------------------- model utils
   const collection = (id) => DATA.collections.find((c) => c.id === id);
   const def = (name) => DATA.defs[name];
+  // With one formalization, all versions explain the same Lean and may define the object
+  // differently from it, so the Lean isn't shown for any of them.
+  const oneLean = (name) => def(name).versions.some((v) => v.angle);
+  const NO_LEAN = "The Lean isn't shown here: there is only one formalization, and these explanations may define the same object in a different way.";
 
   function versionsOf(name) {
     const own = Store.events("version").filter((e) => e.def === name)
@@ -234,7 +238,7 @@
         <p class="lede">${LEDE}</p>
         <div class="steps">
           <div class="step"><span class="n">1</span>Pick a proof (the definitions it uses) or a concept that many papers define.</div>
-          <div class="step"><span class="n">2</span>Read two explanations of one definition, check them against their Lean, and click the clearer one.</div>
+          <div class="step"><span class="n">2</span>Read two explanations of one definition, check them against their Lean when it is shown, and click the clearer one.</div>
         </div>
       </section>
       <div class="wrap">
@@ -423,7 +427,9 @@
         <h2 class="inline-math">${md(d.title, true)}</h2>
       </div>
       ${proofContext(c)}
-      <div class="pair quad">${leanSide(pair.a, "a")}${card(pair.a, "a")}${card(pair.b, "b")}${leanSide(pair.b, "b")}
+      <div class="pair ${oneLean(pair.def) ? "" : "quad"}">${oneLean(pair.def)
+        ? `${card(pair.a, "a")}${card(pair.b, "b")}<div class="lean-note">${NO_LEAN}</div>`
+        : `${leanSide(pair.a, "a")}${card(pair.a, "a")}${card(pair.b, "b")}${leanSide(pair.b, "b")}`}
       <div id="act">
         <div class="why"><textarea id="why" rows="1" maxlength="400" placeholder="Why? (optional) e.g. “B defines the gap before using it”"></textarea></div>
         <div class="subactions">
@@ -504,7 +510,7 @@
           ${x.incorrect ? '<span class="warnflag">⚑ You flagged: doesn\'t match the Lean</span>' : ""}
           ${x.hard ? '<span class="needs">You flagged: too hard to follow</span>' : ""}
         </div>
-        ${x.v.lean ? `<details class="lean inner bottom"><summary>Lean · <a href="${esc(x.v.url)}" target="_blank">Prove2me ↗</a></summary><pre class="code">${lean(x.v.lean)}</pre></details>` : ""}
+        ${x.v.lean && !oneLean(name) ? `<details class="lean inner bottom"><summary>Lean · <a href="${esc(x.v.url)}" target="_blank">Prove2me ↗</a></summary><pre class="code">${lean(x.v.lean)}</pre></details>` : ""}
       </div>`).join("");
     app.innerHTML = `<div class="wrap">
       <div class="crumb"><a href="#/all">All collections</a> / <a href="#/c/${c.id}">${esc(c.area)}</a> / ${esc(name)}</div>
@@ -517,7 +523,7 @@
       <div class="${d.lean ? "sbs" : "narrow"}">
         <div>
           ${list}
-          ${d.lean ? "" : `<p class="proto-note" style="margin-top:18px">New versions of this object come from new formalizations on Prove2me.</p>`}
+          ${oneLean(name) ? `<p class="lean-note" style="margin-top:18px">${NO_LEAN}</p>` : d.lean ? "" : `<p class="proto-note" style="margin-top:18px">New versions of this object come from new formalizations on Prove2me.</p>`}
           <div class="compose" ${d.lean ? "" : 'hidden'}>
             <h3>Write a clearer version</h3>
             <p class="hint">Explain <code>${esc(name)}</code> so that someone outside the area can follow it, without changing its meaning. Markdown and LaTeX math (<code>$…$</code>, <code>$$…$$</code>) are supported.</p>

@@ -170,12 +170,12 @@ NO_EXPLANATION = {"dusart_psi_433_20261014_ZetaEMDefs"}
 # if an independent check against the Lean passed. {def: [{"angle", "text", "check"}]}
 GENERATED = json.loads(Path(__file__).with_name("generated.json").read_text()) \
     if Path(__file__).with_name("generated.json").exists() else {}
-ANGLES = {"formal": "Formal first", "intuition": "Intuition first", "role": "Role in the proof", "example": "Example first"}
+ANGLES = {"formal": "Formal first", "intuition": "Intuition first", "equivalent": "Equivalent form", "steps": "Step by step"}
 
 
 def generated_versions(name):
     base = version_of(name)
-    return [dict(base, id=f"{name}--gen-{g['angle']}", author="Claude Sonnet", origin=g.get("origin", "Written for this proof"),
+    return [dict(base, id=f"{name}--gen-{g['angle']}", author=g.get("author", "Claude Sonnet"), origin=g.get("origin", "Written for this proof"),
                  angle=ANGLES.get(g["angle"], g["angle"]), text=g["text"])
             for g in GENERATED.get(name, []) if g.get("check", "ok") == "ok"]
 

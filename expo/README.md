@@ -1,17 +1,17 @@
 # OpenExposition
 
-A page for rating natural-language explanations of [Prove2me](https://prove2.me) definitions. Readers see two explanations of the same definition, each with its Lean, and pick the clearer one.
+A page for rating natural-language explanations of [Prove2me](https://prove2.me) definitions. Readers see two explanations of the same definition and pick the clearer one. If several papers formalize it, each explanation appears with its own Lean.
 
-This file describes how the explanations on the cards were chosen, cleaned and ordered. Counts are as of 22 December 2026.
+This file describes how the explanations on the cards were chosen, cleaned and ordered. Counts are as of 23 December 2026.
 
 ## At a glance
 
 | | |
 |---|---|
 | Definitions on the page | 58 |
-| Explanations on their cards | 230 |
+| Explanations on their cards | 217 |
 | Written by Prove2me authors | 139 |
-| Written by Claude Sonnet | 91 |
+| Written by Claude | 78 |
 
 `data.js` holds 10 more definitions with one explanation each. They have nothing to compare, so the page leaves them out.
 
@@ -27,7 +27,15 @@ All Lean and all author explanations come from [prove2me/formalpedia](https://gi
 
 **Other papers' versions.** We searched Formalpedia for other formalizations of the same object. Claude Sonnet compared each candidate with the first formalization and labeled it `same`, `special_case`, `variant` or `different`. Only `same` and `special_case` are kept (`judge.json`). For ranks 11–30, the accepted duplicates and the reasons are in `p2m_duplicates_11_30.json`.
 
-**Written versions.** If no other paper's version was kept, Claude Sonnet wrote up to four explanations from the Lean: formal first, intuition first, example first, and role in the proof. Each was checked against the Lean separately, and the 9 of 104 that did not match were dropped (`generated.json`).
+**Written versions.** If no other paper's version was kept (26 definitions), Claude wrote three more explanations (`generated.json`):
+
+- **Formal first**: the exact definition, then what it means.
+- **Intuition first**: the idea, then the definition.
+- **Equivalent form** (20 definitions): the same object defined another way, as a different paper might. Where no natural equivalent exists (6 definitions), this is **Step by step**: the definition built up in numbered steps.
+
+Each must stand on its own, without pointing to a proof, file or paper. Claude Sonnet wrote most of the formal and intuition versions and Claude Opus wrote the rest. Separate Claude checks compared all of them with the Lean, and the errors they found were fixed.
+
+**When the Lean is shown.** Explanations from different papers each show their own Lean. The 26 definitions with written versions have only one Lean, and an equivalent form may not match it line by line, so the page shows no Lean for any of their cards and says so.
 
 A definition needs at least two explanations to appear.
 
@@ -36,7 +44,7 @@ A definition needs at least two explanations to appear.
 - **Formalization notes.** The author's closing "Formalization Note" is removed, along with file headers and imports in the Lean.
 - **Outside references.** `strip_refs.py` uses string matching to remove sentences that point outside the explanation: theorem, section, equation and page numbers, "the paper", Lean file names. If the sentence carries the definition itself, only the reference is cut. Titles are cleaned the same way.
 
-The second step changed 116 explanations and cut 101 sentences. Otherwise the authors' wording is unchanged, and short explanations are kept for voters to judge.
+The second step changed 104 author explanations and cut 90 sentences. Otherwise the authors' wording is unchanged, and short explanations are kept for voters to judge.
 
 Known limits:
 
@@ -50,12 +58,12 @@ Each definition gets four scores from 0 to 1, and the list is sorted by their av
 
 | Score | Higher when |
 |---|---|
-| Ease | the explanations and Lean are short |
+| Ease | the explanations and Lean are short (the Lean counts even when it isn't shown) |
 | Significance | it ranks high on Prove2me's review list. Unranked concepts get 0.6 and definitions from a proof get 0.3 |
 | Variance | the explanations differ more in wording and length |
 | Standalone | more of its explanations make sense without the source paper |
 
-The standalone score comes from an earlier Claude Sonnet check (`selfcontained.json`), made before the references were removed. Explanations it never covered count as passing. It affects only the order and hides nothing.
+The standalone score comes from an earlier Claude Sonnet check (`selfcontained.json`), made before the references were removed. Explanations it never covered count as passing, including all the written versions. It affects only the order and hides nothing.
 
 Ease and variance are computed from the text, so editing explanations can change the order.
 

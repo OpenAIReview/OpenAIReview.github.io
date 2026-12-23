@@ -2,691 +2,533 @@
  "MasulloRH_RegularizedTrace": [
   {
    "angle": "formal",
-   "text": "The namespace `MasulloRH` defines a regularized trace, all totalized. First $\\theta$ is Mathlib's `smoothTransition`; for $N=n+1$ and $t>1$, `traceLogCutoff` is $\\kappa_n(t)=\\theta(N\\log t-1)\\,(1-\\theta(\\log t/N-1))$, and $0$ for $t\\le 1$. The test function `regularizedTraceTest` $n\\,s\\,t$ is $\\kappa_n(t)\\,(t^{1/2-s}-t^{-2})$ for $t>1$, else $0$. Then\n\n$$A(s)=\\int_{(1,\\infty)}\\bigl(t^{1/2-s}-t^{-2}\\bigr)\\frac{\\sqrt t}{t^2-1}\\,dt,\\qquad P(s)=\\Bigl(\\tfrac1{s-1}-\\tfrac1{3/2}\\Bigr)+\\Bigl(\\tfrac1s-\\tfrac1{5/2}\\Bigr).$$\n\nFor $\\rho$ in `ZetaZerosInTraceStrip` $\\alpha$, `zeroResolventTerm` is $m(\\rho)\\bigl(\\tfrac1{s-\\rho}-\\tfrac1{5/2-\\rho}\\bigr)$ with $m$ the analytic order, and `regularizedSpectral` is its `tsum`. Finally `regularizedTraceRHS` $\\alpha\\,s=\\frac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$, where `zetaLogDeriv` is $\\zeta'/\\zeta$ with Lean's totalized derivative and division. `InTraceContinuationDomain` means $1/2+\\alpha<\\operatorname{Re}s$ and $s\\ne1$. The `cutoff*` sums are the matching trace-side pieces of the test function.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "First let $\\theta$ be a fixed smooth step function, equal to $0$ on $(-\\infty,0]$ and $1$ on $[1,\\infty)$; for $N=n+1$ and $t>1$, `traceLogCutoff` is $\\kappa_n(t)=\\theta(N\\log t-1)\\,(1-\\theta(\\log t/N-1))$, and $0$ for $t\\le 1$. The test function `regularizedTraceTest` $n\\,s\\,t$ is $\\kappa_n(t)\\,(t^{1/2-s}-t^{-2})$ for $t>1$, else $0$. Then\n\n$$A(s)=\\int_{(1,\\infty)}\\bigl(t^{1/2-s}-t^{-2}\\bigr)\\frac{\\sqrt t}{t^2-1}\\,dt,\\qquad P(s)=\\Bigl(\\tfrac1{s-1}-\\tfrac1{3/2}\\Bigr)+\\Bigl(\\tfrac1s-\\tfrac1{5/2}\\Bigr).$$\n\nLet $\\rho$ range over the zeros of $\\zeta$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$. `zeroResolventTerm` is $m(\\rho)\\bigl(\\tfrac1{s-\\rho}-\\tfrac1{5/2-\\rho}\\bigr)$, where $m(\\rho)$ is the multiplicity of $\\rho$, and `regularizedSpectral`, written $S_\\alpha(s)$, is the sum of these terms over all such $\\rho$. Finally `regularizedTraceRHS` $\\alpha\\,s=\\frac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$. `InTraceContinuationDomain` means $1/2+\\alpha<\\operatorname{Re}s$ and $s\\ne1$. \n\nThere are also four cutoff terms. Write $f$ for `regularizedTraceTest` $n\\,s$ and $\\tilde f(w)=\\int_0^\\infty t^{w-1}f(t)\\,dt$. They are\n\n- `cutoffArch` $=\\int_1^\\infty (f(t)+f(1/t))\\frac{\\sqrt t}{t^2-1}\\,dt$;\n- `cutoffPrime` $=\\sum_p\\sum_{k\\ge1}\\frac{\\log p}{p^{k/2}}(f(p^k)+f(p^{-k}))$;\n- `cutoffPolar` $=\\tilde f(\\tfrac12)+\\tilde f(-\\tfrac12)$;\n- `cutoffSpectral` $=\\sum_\\rho m(\\rho)\\tilde f(\\rho-\\tfrac12)$, over the same zeros.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "The idea is to express $\\zeta'/\\zeta$ through an explicit expression built from zeros, a gamma-type integral and poles, whose analyticity to the right of the critical strip can be examined term by term. The explicit expression here is the **regularized trace** $\\frac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$.\n\nEach piece is a subtracted version of a naive term. Subtracting $t^{-2}$ (the value of $t^{1/2-s}$ at $s=5/2$) removes the log divergence at $t=1$ in the archimedean integral $A$. Subtracting $\\frac1{5/2-\\rho}$ pins each zero term to $0$ at $s=5/2$, and the polar part $P$ applies the same trick to the poles at $s=1$ and $s=0$. The base point $5/2$ is fixed.\n\nTo compare with primes, a smooth bump $\\kappa_n$ in $\\log t$, supported in $e^{1/N}<t<e^{2N}$ with $N=n+1$, truncates the test function $\\kappa_n(t)(t^{1/2-s}-t^{-2})$, giving the `cutoff*` families. The zero sum runs over zeros with $|\\operatorname{Re}\\rho-\\frac12|<\\alpha$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "The idea is to express $\\zeta'/\\zeta$ through an explicit expression built from zeros, a gamma-type integral and poles, whose analyticity on the half-plane $\\operatorname{Re}s>\\frac12+\\alpha$, away from $s=1$, can be examined term by term. The explicit expression here is the **regularized trace** $\\frac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$.\n\nEach piece is a subtracted version of a naive term. Subtracting $t^{-2}$ (the value of $t^{1/2-s}$ at $s=5/2$) removes the log divergence at $t=1$ in the archimedean integral $A$. Subtracting $\\frac1{5/2-\\rho}$ pins each zero term to $0$ at $s=5/2$, and the polar part $P$ applies the same trick to the poles at $s=1$ and $s=0$. The base point $5/2$ is fixed.\n\nTo compare with primes, a smooth bump $\\kappa_n$ in $\\log t$, supported in $e^{1/N}<t<e^{2N}$ with $N=n+1$, truncates $t^{1/2-s}-t^{-2}$ to the test function $\\kappa_n(t)(t^{1/2-s}-t^{-2})$. Feeding this test function into the integral, prime, pole and zero terms of a trace formula gives four cutoff quantities, `cutoffArch`, `cutoffPrime`, `cutoffPolar` and `cutoffSpectral`. The zero sum is $S_\\alpha(s)=\\sum_\\rho m(\\rho)\\bigl(\\frac1{s-\\rho}-\\frac1{5/2-\\rho}\\bigr)$, over zeros $\\rho$ of $\\zeta$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\frac12|<\\alpha$, where $m(\\rho)$ is the multiplicity.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs $\\zeta'/\\zeta$ to be analytic at every $s$ with $\\operatorname{Re}s>1/2+\\alpha$ and $s\\ne1$, for each $0<\\alpha<1/2$. The theorems here use the definitions as follows. `logDeriv_on_strip_complement` asserts exactly this analyticity for `zetaLogDeriv`, for $s$ satisfying `InTraceContinuationDomain`. `regularized_rhs_analytic` says `regularizedTraceRHS` is analytic on the same domain, and `regularized_arch_analytic` and `regularized_spectral_analytic` handle two of its summands: $A$ for $\\operatorname{Re}s>1/2$, and $S_\\alpha$ (summable, then analytic) for $\\operatorname{Re}s>1/2+\\alpha$.\n\nSo the object is `regularizedTraceRHS` $\\alpha\\,s=\\zeta'/\\zeta(5/2)+A(s)-P(s)+S_\\alpha(s)$: a constant, the integral `regularizedArch`, the rational `regularizedPolar`, and the zero sum `regularizedSpectral` over `zeroResolventTerm`. The `cutoff*` definitions and `zeroDecayWeight` $=m(\\rho)/(1+(\\operatorname{Im}\\rho)^2)$ are companions on the trace side. The definitions assert no identity or analyticity themselves.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $n=0$, so $N=1$: $\\kappa_0(t)$ vanishes for $\\log t\\le1$ and $\\log t\\ge2$ and is smooth in between. Now evaluate at the base point $s=5/2$. The exponent $1/2-s$ equals $-2$, so the test function is $\\kappa_0(t)(t^{-2}-t^{-2})=0$, and the arch integrand vanishes, giving $A(5/2)=0$. The polar term is $P(5/2)=(\\frac1{3/2}-\\frac1{3/2})+(\\frac25-\\frac25)=0$, and every zero term $m(\\rho)\\bigl(\\frac1{s-\\rho}-\\frac1{5/2-\\rho}\\bigr)$ vanishes at $s=5/2$ too. So `regularizedTraceRHS` $\\alpha\\,(5/2)=\\frac{\\zeta'}{\\zeta}(5/2)$, the constant `zetaLogDeriv (5/2)`.\n\nMoving $s$ away from $5/2$, the subtracted pieces switch on: $A(s)$ is an integral with kernel $\\sqrt t/(t^2-1)$, $P(s)$ gets poles at $s=1$ and $s=0$, and each zero $\\rho$ contributes a pole at $s=\\rho$. This is the definition of `regularizedTraceRHS` $\\alpha\\,s=\\frac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$, where $S_\\alpha$ sums over zeros with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\frac12|<\\alpha$, for $s$ in `InTraceContinuationDomain` ($1/2+\\alpha<\\operatorname{Re}s$, $s\\ne1$).",
-   "check": "ok",
-   "issue": ""
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "Fix a real number $\\alpha$ and the base point $5/2$. Each of the first three pieces has its value at $s=5/2$ subtracted, so it vanishes there.\n\n1. **Integral term.** $A(s)=\\displaystyle\\int_1^\\infty\\bigl(t^{1/2-s}-t^{-2}\\bigr)\\frac{\\sqrt t}{t^2-1}\\,dt.$\n2. **Pole term.** $P(s)=\\Bigl(\\dfrac1{s-1}-\\dfrac23\\Bigr)+\\Bigl(\\dfrac1s-\\dfrac25\\Bigr).$\n3. **Zero term.** $S_\\alpha(s)=\\displaystyle\\sum_\\rho m(\\rho)\\Bigl(\\frac1{s-\\rho}-\\frac1{5/2-\\rho}\\Bigr)$, over the zeros $\\rho$ of $\\zeta$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\frac12|<\\alpha$, where $m(\\rho)$ is the multiplicity.\n4. **The regularized trace** is $T_\\alpha(s)=\\dfrac{\\zeta'}{\\zeta}(5/2)+A(s)-P(s)+S_\\alpha(s)$. It is considered where $\\operatorname{Re}s>\\frac12+\\alpha$ and $s\\ne1$.\n\nThere is also a version with a smooth cutoff. Let $\\theta$ be a fixed smooth step, equal to $0$ on $(-\\infty,0]$ and $1$ on $[1,\\infty)$. For an integer $N\\ge1$ and $t>1$ put\n$$f(t)=\\theta(N\\log t-1)\\,\\bigl(1-\\theta(\\tfrac{\\log t}{N}-1)\\bigr)\\,\\bigl(t^{1/2-s}-t^{-2}\\bigr),$$\nand $f(t)=0$ for $t\\le1$. With $\\tilde f(w)=\\int_0^\\infty t^{w-1}f(t)\\,dt$, the cutoff terms are:\n\n- integral: $\\int_1^\\infty(f(t)+f(1/t))\\frac{\\sqrt t}{t^2-1}\\,dt$;\n- primes: $\\sum_{p}\\sum_{k\\ge1}\\frac{\\log p}{p^{k/2}}\\bigl(f(p^k)+f(p^{-k})\\bigr)$;\n- poles: $\\tilde f(\\frac12)+\\tilde f(-\\frac12)$;\n- zeros: $\\sum_\\rho m(\\rho)\\,\\tilde f(\\rho-\\frac12)$, over the same zeros as in step 3.",
+   "check": "ok"
   }
  ],
  "Zeta23_Assembly_Inputs": [
   {
    "angle": "formal",
-   "text": "Fix a zero configuration `Z : ZeroConfig`, parameters `P : Params` and a height $T$. The natural number `NII` is $Z.N(T-D_0,T)+Z.N(2T,2T+D_0)$, with $D_0$ = `D0 T`.\n\n`BlockInputs` is a `Prop` with two fields. `hat` says there exist complex matrices $P_m,Q_m$ of size `P.d T`, and $p\\in\\mathbb N$, with $P_m$ positive semidefinite, $Q_m$ Hermitian, and\n$$\\hat A=P_m+Q_m,\\quad \\operatorname{rank}P_m\\le s_1+s_2,\\quad \\operatorname{tr}P_m\\le N_{\\mathrm{on}}(I'),\\quad n_+(Q_m)\\le p,\\quad N_{\\mathrm{on}}(I')+2p\\le N(I'),$$\nwhere $\\hat A$ is `P.hat T (Z.Az P T)`. `tilde` says there is $p$ with $\\tilde A$ = `P.tilde T (Z.Az P T)` Hermitian, $n_+(\\tilde A)\\le s_1+s_2+p$, $\\operatorname{rank}\\tilde A\\le\\#\\mathcal Z(I')$ and $s_1+2s_2+2p\\le N(I')$.\n\n`TailInputs` $\\theta_0$ requires $0\\le\\theta_0$; $\\tilde E$ = `P.tilde T (Z.Ez P T)` Hermitian with every eigenvalue of absolute value $\\le\\theta_0$; and some $B\\ge0$ with $|\\operatorname{tr}\\hat E|\\le B$, $\\|\\hat E\\|_F^2\\le B^2$ and $B\\le\\theta_0/(aL)$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Fix a set of points $\\rho$ (called zeros) in the strip $0\\le\\operatorname{Re}\\rho\\le1$, with multiplicities $m_\\rho\\ge1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and finitely many in each bounded range of heights $\\operatorname{Im}\\rho$, and a height $T$. $N(T_1,T_2)$ counts the zeros with $T_1<\\operatorname{Im}\\rho\\le T_2$, with multiplicity. Put $D_0=\\sqrt T$ and $I'=(T-D_0,2T+D_0]$. For the zeros with height in $I'$, let $N(I')$ be the count with multiplicity, $\\#\\mathcal Z(I')$ the count without, and $N_{\\mathrm{on}}(I')$ the count with multiplicity on the line $\\operatorname{Re}\\rho=\\frac12$. On that line, $s_1$ is the number of zeros of multiplicity one and $s_2$ the number of multiplicity at least two. The number `NII` is $N(T-D_0,T)+N(2T,2T+D_0)$.\n\nGiven a scale $L$ and a real even cutoff function $\\varphi$ with $\\hat\\varphi(z)=\\int\\varphi(u)e^{izu}\\,du$, let $\\gamma_\\rho=(\\rho-\\frac12)/i$, $d=\\lfloor LT/2\\pi\\rfloor$, $\\tau_k=T+2\\pi k/L$ and $a=\\frac1L\\int\\varphi^2$. The $d\\times d$ matrix $A$ has entries $\\sum_\\rho m_\\rho\\hat\\varphi(\\gamma_\\rho-\\tau_k)\\hat\\varphi(\\gamma_\\rho-\\tau_l)$ over the zeros with height in $I'$, and $E$ is the same sum over all zeros, minus $A$. Write $\\tilde M=M/L$ and $\\hat M=M/(aL^2)$, and let $n_+$ be the number of positive eigenvalues.\n\n`BlockInputs` is a `Prop` with two fields. `hat` says there exist complex $d\\times d$ matrices $P_m,Q_m$ and $p\\in\\mathbb N$, with $P_m$ positive semidefinite, $Q_m$ Hermitian, and\n$$\\hat A=P_m+Q_m,\\quad \\operatorname{rank}P_m\\le s_1+s_2,\\quad \\operatorname{tr}P_m\\le N_{\\mathrm{on}}(I'),\\quad n_+(Q_m)\\le p,\\quad N_{\\mathrm{on}}(I')+2p\\le N(I').$$\n`tilde` says there is $p$ with $\\tilde A$ Hermitian, $n_+(\\tilde A)\\le s_1+s_2+p$, $\\operatorname{rank}\\tilde A\\le\\#\\mathcal Z(I')$ and $s_1+2s_2+2p\\le N(I')$.\n\n`TailInputs` $\\theta_0$ requires $0\\le\\theta_0$; $\\tilde E$ Hermitian with every eigenvalue of absolute value $\\le\\theta_0$; and some $B\\ge0$ with $|\\operatorname{tr}\\hat E|\\le B$, $\\|\\hat E\\|_F^2\\le B^2$ and $B\\le\\theta_0/(aL)$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "The proof compares two traces of a Gram-type matrix built from zeros, and needs two pieces of information about that matrix. One piece is structural: the zero-side matrix is a positive semidefinite part of small rank plus a part with few positive eigenvalues, with $p$ counting off-line zero pairs. The other piece is analytic: the prime-side error matrix is small in operator and trace norm.\n\n`BlockInputs` records the first piece in two normalizations (\"hat\" and \"tilde\" units): a splitting $\\hat A=P_m+Q_m$ with rank, trace and positive-index bounds, a positive-index and rank bound for $\\tilde A$, and zero-count inequalities against $N(I')$. The number $p$ is existentially quantified. `TailInputs` $\\theta_0$ records the second: $\\tilde E$ has all eigenvalues in $[-\\theta_0,\\theta_0]$, and a single number $B\\ge0$ bounds $|\\operatorname{tr}\\hat E|$, $\\|\\hat E\\|_F$ and is at most $\\theta_0/(aL)$. The count `NII` is the number of zeros in the two fringe windows $(T-D_0,T]$ and $(2T,2T+D_0]$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Two pieces of information are recorded about a Gram-type matrix built from zeros: points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities, symmetric under $\\rho\\mapsto1-\\bar\\rho$. One piece is structural: the zero-side matrix is a positive semidefinite part of small rank plus a part with few positive eigenvalues, controlled by an integer $p$ that plays the role of the number of pairs of zeros off the line $\\operatorname{Re}\\rho=\\frac12$. The other piece is analytic: the error matrix, which collects the contribution of the zeros far from the window, is small: its eigenvalues, trace and Frobenius norm are all bounded.\n\nFix a height $T$, put $D_0=\\sqrt T$ and $I'=(T-D_0,2T+D_0]$, and let $N(I')$ be the number of zeros with height in $I'$, with multiplicity. Each zero $\\rho$ contributes $m_\\rho u_\\rho u_\\rho^{\\mathsf T}$, where $m_\\rho$ is its multiplicity and $u_\\rho$ is a vector of samples of the Fourier transform of a cutoff function $\\varphi$ of length scale $L$. $A$ is the sum over the zeros with height in $I'$, and $E$ is the sum over all the others. With $a=\\frac1L\\int\\varphi^2$, the two normalizations are $\\tilde M=M/L$ and $\\hat M=M/(aL^2)$.\n\n`BlockInputs` records the first piece in two normalizations (\"hat\" and \"tilde\" units): a splitting $\\hat A=P_m+Q_m$ with rank, trace and positive-index bounds, a positive-index and rank bound for $\\tilde A$, and zero-count inequalities against $N(I')$. The number $p$ is existentially quantified. `TailInputs` $\\theta_0$, for a constant $\\theta_0\\ge0$, records the second: $\\tilde E$ has all eigenvalues in $[-\\theta_0,\\theta_0]$, and a single number $B\\ge0$ bounds $|\\operatorname{tr}\\hat E|$, $\\|\\hat E\\|_F$ and is at most $\\theta_0/(aL)$. The count `NII` is the number of zeros in the two fringe windows $(T-D_0,T]$ and $(2T,2T+D_0]$.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The assembly step needs the outputs of two separate files in one clean hypothesis form, so that neither producer has to import the assembly. `ZeroSide.lean` proves $\\forall^\\infty T$, `BlockInputs Z P T` (the paper's prop:block with the zero-count inequalities), and `Tail.lean` proves `TailInputs Z P T (θ₀ T)` (prop:tail); `Main.lean` feeds both into `Assembly.thmA_abstract`.\n\nSo these are structures of facts, not constructions. `BlockInputs` says the zero-side matrix $\\hat A$ splits as $P_m+Q_m$ with $P_m\\succeq0$ of rank $\\le s_1+s_2$ and trace $\\le N_{\\mathrm{on}}(I')$, $n_+(Q_m)\\le p$, with $N_{\\mathrm{on}}(I')+2p\\le N(I')$; the tilde field bounds $n_+(\\tilde A)$, $\\operatorname{rank}\\tilde A$ and $s_1+2s_2+2p$. `TailInputs` $\\theta_0$ bounds $\\tilde E$'s eigenvalues by $\\theta_0$ and gives $B$ dominating $|\\operatorname{tr}\\hat E|$ and $\\|\\hat E\\|_F$ with $B\\le\\theta_0/(aL)$. `NII` $=N(T-D_0,T)+N(2T,2T+D_0)$ counts fringe zeros of $I'$ outside $I$.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Consider the simplest bookkeeping case in `BlockInputs`, the tilde field, with no off-line zero pairs: $p=0$. Then $\\tilde A$ must satisfy $n_+(\\tilde A)\\le s_1+s_2$ and $s_1+2s_2\\le N(I')$. If $s_1=3$, $s_2=1$, the inequality reads $5\\le N(I')$, and $n_+(\\tilde A)\\le4$. Each off-line pair added ($p\\mapsto p+1$) relaxes the positive-index budget by one and tightens the count by two.\n\nFor the tail, take $\\theta_0=0.1$. `TailInputs` $0.1$ asks that the Hermitian $\\tilde E$ have every eigenvalue in $[-0.1,0.1]$, and that some $B\\ge0$ with $B\\le 0.1/(aL)$ satisfy $|\\operatorname{tr}\\hat E|\\le B$ and $\\|\\hat E\\|_F^2\\le B^2$.\n\nFinally `NII` at height $T$: it adds the multiplicity-weighted zero counts in two windows of length $D_0$, one ending at $T$ and one starting at $2T$, as a natural number. These three definitions generalize the examples: arbitrary $s_1,s_2,p,\\theta_0$ and height $T$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "We are given points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities $m_\\rho\\ge1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, finitely many in each bounded range of heights $\\operatorname{Im}\\rho$, and a height $T$. Write $\\gamma_\\rho=(\\rho-\\frac12)/i$.\n\n1. **Counts.** Let $I'=(T-\\sqrt T,\\,2T+\\sqrt T]$. Among the points with height in $I'$, let $N$ be the number counted with multiplicity and $N_{\\rm on}$ the same count on the line $\\operatorname{Re}\\rho=\\frac12$. On that line, let $s_1$ be the number of points of multiplicity one and $s_2$ the number of points of higher multiplicity. The **fringe count** is the number, with multiplicity, of points with height in $(T-\\sqrt T,T]$ or $(2T,2T+\\sqrt T]$.\n2. **Matrices.** Given a scale $L>0$ and a real, even cutoff function $\\varphi$, let $\\widehat\\varphi(z)=\\int\\varphi(u)e^{izu}\\,du$, $d=\\lfloor LT/2\\pi\\rfloor$ and $\\tau_k=T+2\\pi k/L$. Let $A$ be the $d\\times d$ matrix with entries $\\sum_\\rho m_\\rho\\,\\widehat\\varphi(\\gamma_\\rho-\\tau_k)\\,\\widehat\\varphi(\\gamma_\\rho-\\tau_l)$, $0\\le k,l<d$, summed over the points with height in $I'$. Let $E$ be the same sum over all points, minus $A$. Put $a=\\frac1L\\int\\varphi^2$ and rescale: $\\tilde A=A/L$, $\\hat A=A/(aL^2)$, and likewise for $E$.\n3. **Block condition.** For some integer $p\\ge0$, $\\hat A=P+Q$ with $P$ positive semidefinite, $\\operatorname{rank}P\\le s_1+s_2$ and $\\operatorname{tr}P\\le N_{\\rm on}$, and with $Q$ Hermitian, having at most $p$ positive eigenvalues, and $N_{\\rm on}+2p\\le N$. Also, for some integer $p\\ge0$, $\\tilde A$ is Hermitian with at most $s_1+s_2+p$ positive eigenvalues, its rank is at most the number of distinct points with height in $I'$, and $s_1+2s_2+2p\\le N$.\n4. **Tail condition** with constant $\\theta_0\\ge0$. $\\tilde E$ is Hermitian with all eigenvalues in $[-\\theta_0,\\theta_0]$, and some $B$ with $0\\le B\\le\\theta_0/(aL)$ satisfies $|\\operatorname{Re}\\operatorname{tr}\\hat E|\\le B$ and $\\|\\hat E\\|_F\\le B$.",
+   "check": "ok"
   }
  ],
  "Zeta23_LinAlg_Sylvester": [
   {
    "angle": "formal",
-   "text": "Let $\\mathbb K$ be an `RCLike` field (so $\\mathbb R$ or $\\mathbb C$), $n$ a finite type with decidable equality, and $A$ an $n\\times n$ matrix over $\\mathbb K$. For $x:n\\to\\mathbb K$,\n\n$$\\texttt{hermForm}\\;A\\;x=\\operatorname{Re}\\bigl(x^{H}\\,(A x)\\bigr),$$\n\nwhere $x^H$ is `star x` and the pairing is `dotProduct`. This is real-valued. No Hermitian hypothesis on $A$ is part of the definition.\n\nFor a $\\mathbb K$-submodule $W\\subseteq\\mathbb K^{n}$, the predicate `PosDefOn A W` is\n\n$$\\forall x\\in W,\\; x\\ne0\\;\\Rightarrow\\;0<\\texttt{hermForm}\\;A\\;x.$$\n\nSo **positive definiteness on $W$** only constrains vectors of $W$; the form may be indefinite elsewhere. If $W=\\{0\\}$ the condition is vacuous. The accompanying module uses these to bound $\\dim W$ by the positive index of a Hermitian $A$, namely $\\dim W\\le n_+(A)$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Let $\\mathbb K$ be an `RCLike` field (so $\\mathbb R$ or $\\mathbb C$), $n$ a finite type with decidable equality, and $A$ an $n\\times n$ matrix over $\\mathbb K$. For $x:n\\to\\mathbb K$,\n\n$$\\texttt{hermForm}\\;A\\;x=\\operatorname{Re}\\bigl(x^{H}\\,(A x)\\bigr),$$\n\nwhere $x^H$ is `star x` and the pairing is `dotProduct`. This is real-valued. No Hermitian hypothesis on $A$ is part of the definition.\n\nFor a $\\mathbb K$-submodule $W\\subseteq\\mathbb K^{n}$, the predicate `PosDefOn A W` is\n\n$$\\forall x\\in W,\\; x\\ne0\\;\\Rightarrow\\;0<\\texttt{hermForm}\\;A\\;x.$$\n\nSo **positive definiteness on $W$** only constrains vectors of $W$; the form may be indefinite elsewhere. If $W=\\{0\\}$ the condition is vacuous.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "A Hermitian matrix $A$ defines a quadratic form $x\\mapsto x^HAx$, which is real. It is positive in some directions, negative in others. Sylvester's law of inertia says the number of positive directions is an invariant. The geometric content is: a subspace on which the form is strictly positive cannot be larger than the number of positive directions of the form.\n\nThe definition captures the two ingredients. `hermForm` $A\\,x=\\operatorname{Re}(x^HAx)$ is the form (taking the real part, so it makes sense for any matrix over $\\mathbb R$ or $\\mathbb C$). `PosDefOn` $A\\,W$ says that every nonzero vector in the subspace $W$ gets a strictly positive value. In the module's argument, $A=A_+-A_-$ with both parts positive semidefinite; a nonzero $x\\in W$ in the kernel of $A_+$ would give $x^HAx=-x^HA_-x\\le0$, which is impossible, so $A_+$ is injective on $W$ and $\\dim W\\le\\operatorname{rank}A_+=n_+(A)$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A Hermitian matrix $A$ defines a quadratic form $x\\mapsto x^HAx$, which is real. It is positive in some directions, negative in others. Sylvester's law of inertia says the number of positive directions is an invariant. The geometric content is: a subspace on which the form is strictly positive cannot be larger than the number of positive directions of the form.\n\nThe definition captures the two ingredients. `hermForm` $A\\,x=\\operatorname{Re}(x^HAx)$ is the form (taking the real part, so it makes sense for any matrix over $\\mathbb R$ or $\\mathbb C$). `PosDefOn` $A\\,W$ says that every nonzero vector in the subspace $W$ gets a strictly positive value. To see why this limits $\\dim W$ for Hermitian $A$, write $A=A_+-A_-$ with both parts positive semidefinite and $A_+A_-=0$; a nonzero $x\\in W$ in the kernel of $A_+$ would give $x^HAx=-x^HA_-x\\le0$, which is impossible, so $A_+$ is injective on $W$ and $\\dim W\\le\\operatorname{rank}A_+$, which is the number of positive eigenvalues of $A$ counted with multiplicity.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The paper's matrix argument needs to show that pulling back a Hermitian form cannot increase its positive index (`lem:inertia`), and it is stated as a bound on the dimension of a subspace. The proof consumes the inertia fact in the form: if $W$ is a subspace with `PosDefOn A W`, then $\\dim W\\le\\texttt{posIndex}\\,hA$ for Hermitian $A$.\n\nSo the two definitions supply the hypothesis. `hermForm` $A\\,x=\\operatorname{Re}(x^H A x)$, defined over any `RCLike` field with a finite index type, is the quantity whose sign is tested. `PosDefOn` $A\\,W$ is the property \"$0<\\texttt{hermForm}\\,A\\,x$ for all nonzero $x\\in W$\". A subspace $W$ meeting this hypothesis gives a lower bound on how many positive eigen-directions $A$ must have, which feeds the zero-counting comparison in §3 of the paper (a two-trace comparison of a mollified Gram matrix). The definitions themselves assert nothing; they only formulate the hypothesis.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $\\mathbb K=\\mathbb R$, $n=\\{1,2\\}$ and $A=\\operatorname{diag}(1,-1)$. Then $\\texttt{hermForm}\\,A\\,(x_1,x_2)=x_1^2-x_2^2$.\n\nLet $W_1=\\operatorname{span}\\{e_1\\}$: for $x=(a,0)$ with $a\\ne0$ the form is $a^2>0$, so `PosDefOn A W_1` holds. Let $W_2=\\operatorname{span}\\{e_1+e_2\\}$: here $x=(a,a)$ gives $0$, so `PosDefOn` fails, and likewise for $\\operatorname{span}\\{e_2\\}$ (value $-a^2$). The whole space $\\mathbb R^2$ fails too, since $e_2\\in\\mathbb R^2$ is nonzero with negative value. The largest subspace that works has dimension $1$, which is the number of positive eigenvalues of $A$.\n\nIn general, `hermForm` $A$ is $x\\mapsto\\operatorname{Re}(x^HAx)$ on $\\mathbb K^n$, and `PosDefOn A W` is the condition that this is $>0$ at every nonzero point of $W$; $W=\\{0\\}$ satisfies it vacuously.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $A$ be a square matrix, real or complex, and let $q(x)=\\operatorname{Re}(x^{H}Ax)$ be its **Hermitian form**. It depends only on the Hermitian part of $A$: $q(x)=x^{H}\\bigl(\\tfrac12(A+A^{H})\\bigr)x$.\n\nThe form is **positive definite on a subspace** $W$ if there is a constant $c>0$ with\n$$q(x)\\ge c\\,\\|x\\|^2\\qquad\\text{for all }x\\in W .$$\nIn finite dimensions this is the same as requiring $q(x)>0$ for every nonzero $x\\in W$, because $q$ attains a minimum on the unit sphere of $W$.",
+   "check": "ok"
   }
  ],
  "Zeta23_FromPNTPlus_StrongPNTPrefix": [
   {
    "angle": "formal",
-   "text": "Four definitions, for $f:\\mathbb C\\to\\mathbb C$, with real radii $r,R$ and a point $z\\in\\mathbb C$ (writing $m_\\rho$ for `analyticOrderNatAt f ρ`). `SetOfZeros` $R\\,f=\\{\\rho\\in\\mathbb C:\\|\\rho\\|\\le R,\\ f(\\rho)=0\\}$.\n\n`ZeroFactor` $f\\,z$: if $f$ is analytic at $z$ with analytic order $\\ne\\top$, it is $g(z)$ for the chosen analytic $g$ with $f=(w-z)^{\\operatorname{ord}}g$ near $z$ and $g(z)\\ne0$; otherwise $0$.\n\n`Cf` $r\\,f\\,z$: if `SetOfZeros r f` is finite, with $m_\\rho=$ `analyticOrderNatAt f ρ`, it equals\n$$\\frac{f(z)}{\\prod_{\\rho}(z-\\rho)^{m_\\rho}}\\ \\ (z\\notin\\text{zeros}),\\qquad \\frac{\\texttt{ZeroFactor}\\,f\\,z}{\\prod_{\\rho\\ne z}(z-\\rho)^{m_\\rho}}\\ \\ (z\\in\\text{zeros}),$$\nproducts over zeros in the disk of radius $r$; if infinite, $1$.\n\n`BlaschkeB` $r\\,R\\,f\\,z$: if `SetOfZeros r f` is finite, it is $C_f(z)\\prod_\\rho\\bigl(R-z\\bar\\rho/R\\bigr)^{m_\\rho}$; otherwise $1$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Four definitions, for $f:\\mathbb C\\to\\mathbb C$, with real radii $r,R$ and a point $z\\in\\mathbb C$ (writing $m_\\rho$ for the order of vanishing of $f$ at $\\rho$, taken to be $0$ if $f$ is not analytic at $\\rho$ or vanishes identically near $\\rho$). `SetOfZeros` $R\\,f=\\{\\rho\\in\\mathbb C:\\|\\rho\\|\\le R,\\ f(\\rho)=0\\}$.\n\n`ZeroFactor` $f\\,z$: if $f$ is analytic at $z$ and vanishes there to finite order $m\\ge0$, it is $g(z)$, where $g$ is analytic at $z$ with $f(w)=(w-z)^{m}g(w)$ for $w$ near $z$ and $g(z)\\ne0$; otherwise $0$.\n\n`Cf` $r\\,f\\,z$: if `SetOfZeros r f` is finite, it equals\n$$\\frac{f(z)}{\\prod_{\\rho}(z-\\rho)^{m_\\rho}}\\ \\ (z\\notin Z_r),\\qquad \\frac{\\texttt{ZeroFactor}\\,f\\,z}{\\prod_{\\rho\\ne z}(z-\\rho)^{m_\\rho}}\\ \\ (z\\in Z_r),$$\nwhere $Z_r=$ `SetOfZeros r f` and the products run over $\\rho\\in Z_r$. If $Z_r$ is infinite, the value is $1$.\n\n`BlaschkeB` $r\\,R\\,f\\,z$: if `SetOfZeros r f` is finite, it is $C_f(z)\\prod_\\rho\\bigl(R-z\\bar\\rho/R\\bigr)^{m_\\rho}$; otherwise $1$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "To count zeros of an analytic function in a disk, one standard trick is to divide the zeros out. If $f$ has finitely many zeros $\\rho$ in the disk of radius $r$, then $f/\\prod(z-\\rho)^{m_\\rho}$ has no zeros there. The function `Cf` is this quotient, and at a zero itself it fills in the removable singularity by using the cofactor `ZeroFactor` (the value of the analytic $g$ with $f=(w-z)^{m}g$) divided by the remaining factors.\n\nThen one multiplies by a Blaschke-type factor $\\prod(R-z\\bar\\rho/R)^{m_\\rho}$ for the zeros, which is how a disk argument compares sizes on the circle $|z|=R$: `BlaschkeB` is that product times `Cf`. The set `SetOfZeros` $R\\,f$ is simply the zeros in $\\|\\rho\\|\\le R$.\n\nAll three constructed functions return the junk value $1$ (or $0$ for `ZeroFactor` when $f$ is not analytic of finite order) outside the intended case, namely when the zero set in the disk is infinite, so no finiteness hypotheses appear in their types.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "To count zeros of an analytic function in a disk, one standard trick is to divide the zeros out. If $f$ has finitely many zeros $\\rho$ in the disk of radius $r$, then $f/\\prod(z-\\rho)^{m_\\rho}$ has no zeros there. The function `Cf` is this quotient, and at a zero itself it fills in the removable singularity by using the cofactor `ZeroFactor` (the value of the analytic $g$ with $f=(w-z)^{m}g$) divided by the remaining factors.\n\nThen one multiplies by a Blaschke-type factor $\\prod(R-z\\bar\\rho/R)^{m_\\rho}$ for the zeros, which is how a disk argument compares sizes on the circle $|z|=R$: `BlaschkeB` is that product times `Cf`. The set `SetOfZeros` $R\\,f$ is simply the zeros in $\\|\\rho\\|\\le R$.\n\nOutside the intended case the functions take conventional values. `Cf` and `BlaschkeB` are $1$ when $f$ has infinitely many zeros in the disk of radius $r$. `ZeroFactor` is $0$ at a point where $f$ is not analytic, or near which $f$ vanishes identically. So all of them are defined for every $f$.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs a bound on the number of zeta zeros in a unit window, $N(t,t+1]\\le A_0\\log(|t|+3)$. The route goes through zero counting in a disk, and the theorem `ZerosBound` is the workhorse: for $f$ analytic on the closed unit disk with $f(0)=1$, finitely many zeros there, and $\\|f\\|\\le B$ on $\\|z\\|\\le R$, it bounds $\\sum_{\\|\\rho\\|\\le r}\\operatorname{ord}_\\rho f\\le\\log B/\\log(R/r)$. Its statement quantifies over the finite set `SetOfZeros r f` (obtained from `SetOfZeros 1 f` via `finiteSetOfZeros_mono`) and `analyticOrderNatAt`.\n\nSo `SetOfZeros` is the zero set being counted. `ZeroFactor`, `Cf` and `BlaschkeB` remove those zeros, producing a zero-free function: per the file's notes, `Cf` and its logarithmic derivative are used in the partial-fraction analysis of $\\zeta'/\\zeta$ (via `norm_logDeriv_Cf_le`). The totalized value $1$ in the infinite case means no extra hypothesis is carried by these definitions.",
-   "check": "mismatch",
-   "issue": "Says 'per the file's notes' Cf is used via norm_logDeriv_Cf_le in the partial-fraction analysis of zeta'/zeta, but no such notes or identifier appear in this file."
-  },
-  {
-   "angle": "example",
-   "text": "Take $f(z)=1-z$, so $f(0)=1$. Its only zero is $\\rho=1$, simple. With $r=\\tfrac12$: `SetOfZeros (1/2) f` is empty, so the product is empty and $C_f(z)=f(z)$. With $r=1$: `SetOfZeros 1 f=\\{1\\}`, so for $z\\ne1$, $C_f(z)=\\dfrac{1-z}{z-1}=-1$ (the factor $(z-1)^1$ is divided out), and at $z=1$ the empty product gives $C_f(1)=\\texttt{ZeroFactor}\\,f\\,1$, which is $g(1)$ for $f(w)=(w-1)g(w)$, namely $-1$. So $C_f\\equiv-1$: zero-free.\n\nNext, `BlaschkeB 1 R f z` $=C_f(z)\\,(R-z\\cdot\\bar1/R)=-(R-z/R)$.\n\nNow a failure case: $f$ with infinitely many zeros in $\\|\\rho\\|\\le r$, e.g. $f\\equiv0$. Then `Cf` and `BlaschkeB` return $1$, by definition. In general, `SetOfZeros` $R\\,f$ is $\\{\\rho:\\|\\rho\\|\\le R,\\ f(\\rho)=0\\}$ and the other three definitions generalize the computation above.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $f$ be an entire function that is not identically zero, and let $0<r<R$. Let $\\rho$ run over the distinct zeros of $f$ with $|\\rho|\\le r$. There are finitely many; write $m_\\rho$ for their multiplicities.\n\n- **Zeros removed.** $C_f$ is the unique entire function with\n$$f(z)=C_f(z)\\prod_\\rho(z-\\rho)^{m_\\rho}\\qquad\\text{for all }z .$$\nIt has no zeros in $|z|\\le r$.\n- **Cofactor at a point.** If $f$ vanishes to order $m\\ge0$ at $z$, the cofactor there is $\\displaystyle\\lim_{w\\to z}\\frac{f(w)}{(w-z)^m}$, which is never $0$.\n- **Blaschke-type function.** $\\displaystyle B(z)=C_f(z)\\prod_\\rho\\Bigl(R-\\frac{z\\bar\\rho}{R}\\Bigr)^{m_\\rho}$. In other words, $B$ is $f$ with each factor $z-\\rho$ replaced by $R-z\\bar\\rho/R$. The two factors have the same modulus on the circle $|z|=R$, so $|B|=|f|$ there.",
+   "check": "ok"
   }
  ],
  "Zeta23_Statement_SeamClosed": [
   {
    "angle": "formal",
-   "text": "Inside `namespace Zeta23`, two declarations.\n\n`zetaSeam : ZetaSeam` is a theorem, defined as `ZetaSeam.of_reflect zeta_reflect_zero zeta_mult_reflect`. `ZetaSeam` bundles four facts about the nontrivial zeros of $\\zeta$: multiplicities are $\\ge1$ (`one_le_mult`), finitely many zeros in each ordinate window (`finite_window`), invariance under $\\rho\\mapsto1-\\bar\\rho$ (`reflect_zero`), and equal multiplicities at $\\rho$ and $1-\\bar\\rho$ (`mult_reflect`). The file records that the first two come from `Zeta23/Statement/Seam.lean` and the last two from `Zeta23/ZetaReflect.lean`; no hypotheses are taken.\n\n`zetaZeroConfig : ZeroConfig` is `zetaZeros zetaSeam`, the abstract zero configuration with carrier $\\{\\rho\\mid\\texttt{IsNontrivialZero}\\ \\rho\\}$ and multiplicity function `zeroMult`; both identifications hold by `rfl`.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "There are two parts.\n\n`zetaSeam` is a theorem: it says that `ZetaSeam` holds. `ZetaSeam` bundles four facts about the nontrivial zeros of $\\zeta$: multiplicities are $\\ge1$ (`one_le_mult`), finitely many zeros in each ordinate window (`finite_window`), invariance under $\\rho\\mapsto1-\\bar\\rho$ (`reflect_zero`), and equal multiplicities at $\\rho$ and $1-\\bar\\rho$ (`mult_reflect`).\n\n`zetaZeroConfig : ZeroConfig` is `zetaZeros zetaSeam`, the abstract zero configuration (a set of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities satisfying the four properties above) whose points are the nontrivial zeros, meaning $\\zeta(\\rho)=0$ and $0<\\operatorname{Re}\\rho<1$, and whose multiplicity at $\\rho$ is the order of vanishing of $\\zeta$ there.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "The general part of the argument treats zeros abstractly: a `ZeroConfig` is a set of points in the strip with multiplicities, a reflection symmetry $\\rho\\mapsto1-\\bar\\rho$, and finitely many points per height window. To apply it to $\\zeta$ one has to check that the actual zeros satisfy the axioms. These axioms are collected in `ZetaSeam`, the \"seam\" between concrete analysis of `riemannZeta` and the abstract development.\n\nThis file says the seam is closed: all four fields are already proved, so `zetaSeam : ZetaSeam` needs no hypotheses. The reflection fields come from Schwarz reflection and the functional equation at the level of analytic order; the other two were discharged in an earlier file. Applying the generic constructor `zetaZeros` to it gives `zetaZeroConfig`, the nontrivial zeros of $\\zeta$ with multiplicity `zeroMult`, that is, the picture of the zeros of $\\zeta$ as an abstract point configuration, with no assumptions left over.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A `ZeroConfig` is a set of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities, a reflection symmetry $\\rho\\mapsto1-\\bar\\rho$, and finitely many points per height window. To apply it to $\\zeta$ one has to check that the actual zeros satisfy the axioms. These axioms are collected in `ZetaSeam`, the \"seam\" between the concrete function $\\zeta$ and the abstract notion of a zero configuration.\n\nThe seam is closed: all four facts are proved, so `zetaSeam` needs no hypotheses. The reflection fields come from Schwarz reflection and the functional equation at the level of analytic order. The result is `zetaZeroConfig`, the nontrivial zeros of $\\zeta$ with their orders of vanishing as multiplicities, that is, the picture of the zeros of $\\zeta$ as an abstract point configuration, with no assumptions left over.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "Many results in the proof are stated for an arbitrary `ZeroConfig` (counting, explicit-formula summability, matrix estimates). To use them for the actual zeta zeros, the proof needs one specific configuration, with no hypotheses. `zetaZeroConfig` is that configuration, and `zetaSeam` supplies its proof obligations.\n\nConcretely, theorems such as `zeta_local_zero_count`, `half_count_large` and `analyticOrderNatAt_gfun` are about $N(t,t+1]$ and $m_\\rho$ for $\\zeta$: the counting function there is the one of nontrivial zeros with multiplicity `zeroMult`, which matches this configuration's carrier $\\{\\rho\\mid\\texttt{IsNontrivialZero}\\ \\rho\\}$ and multiplicity (both `rfl`). The file's own comment says the Riemann–von Mangoldt count, the explicit-formula zero sums and the tail and zero-side matrix analysis are all stated at `zetaZeroConfig`, hypothesis-free. The definition builds it as `zetaZeros zetaSeam`, where `zetaSeam := ZetaSeam.of_reflect zeta_reflect_zero zeta_mult_reflect`.",
-   "check": "mismatch",
-   "issue": "Attributes to the file's comment a claim that RvM count, explicit-formula zero sums and tail/matrix analysis are stated at zetaZeroConfig; the comment only says ZeroConfig and [eq:trivialchain] are hypothesis-free."
-  },
-  {
-   "angle": "example",
-   "text": "Start with the functional equation's symmetry. If $\\rho=\\tfrac12+i\\gamma$ is a zero, then $1-\\bar\\rho=\\tfrac12+i\\gamma$ is as well when $\\rho$ is on the line, while for an off-line zero $\\rho=\\beta+i\\gamma$ the point $1-\\bar\\rho=(1-\\beta)+i\\gamma$ is a second zero at the same height. The seam field `reflect_zero` states that the zero set is preserved by this map, and `mult_reflect` that multiplicities agree: a double zero at $\\rho$ forces a double zero at $1-\\bar\\rho$.\n\nAnother seam field, `finite_window`, says that any horizontal window $T_1<\\gamma\\le T_2$ contains finitely many zeros, and `one_le_mult` that each zero has multiplicity at least $1$.\n\nA `ZeroConfig` abstracts exactly these properties. The definition `zetaZeroConfig := zetaZeros zetaSeam` instantiates it with the actual zeros of $\\zeta$: carrier $\\{\\rho\\mid\\texttt{IsNontrivialZero}\\ \\rho\\}$, multiplicity `zeroMult`, with the four facts above proved as theorems, not assumed.",
-   "check": "ok",
-   "issue": ""
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "The **zero configuration of $\\zeta$** is a set of points with multiplicities, built as follows.\n\n1. **Points.** Take all complex $\\rho$ with $\\zeta(\\rho)=0$ and $0<\\operatorname{Re}\\rho<1$.\n2. **Multiplicities.** Give $\\rho$ its order of vanishing $m_\\rho$: the integer $m$ for which $\\zeta(s)=(s-\\rho)^mh(s)$ near $\\rho$, with $h$ analytic and $h(\\rho)\\ne0$.\n3. **Properties.** Four facts hold, with no unproved assumption:\n   - every $m_\\rho$ is at least $1$;\n   - if $\\rho$ is in the set, so is its mirror image $1-\\bar\\rho$ in the line $\\operatorname{Re}s=\\frac12$;\n   - $\\rho$ and $1-\\bar\\rho$ have the same multiplicity;\n   - for all real $T_1,T_2$, only finitely many points satisfy $T_1<\\operatorname{Im}\\rho\\le T_2$.",
+   "check": "ok"
   }
  ],
  "Zeta23_WeilEF_FullLine": [
   {
    "angle": "formal",
-   "text": "For a test function $k:\\mathbb R\\to\\mathbb C$, a real $c$ and a real $t$, **`Fline k c t`** is the complex number\n\n$$F(t)=\\bigl[H_k(c+it)+H_k(1-c-it)\\bigr]\\cdot\\frac{\\Lambda'}{\\Lambda}(c+it),$$\n\nwhere `Hfn k` $=H_k$ is the vertical-line version of the transform of $k$, $\\Lambda$ is `completedRiemannZeta`, and $\\Lambda'/\\Lambda$ is `logDeriv completedRiemannZeta`. The definition places no hypothesis on $k$ or on $c$ (the file's results use $c>1$).\n\nThe related theorem `full_line_identity` uses it for $k$ of class $C^2$ with compact support and $1<c\\le 3/2$, asserting $\\frac1{2\\pi}\\int_{\\mathbb R}F(t)\\,dt=\\sum_\\rho m_\\rho H_k(\\rho)-H_k(0)-H_k(1)$, where the sum is a `tsum` over the nontrivial zeros of $\\zeta$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "For a test function $k:\\mathbb R\\to\\mathbb C$, a real $c$ and a real $t$, **`Fline k c t`** is the complex number\n$$F(t)=\\bigl[H(c+it)+H(1-c-it)\\bigr]\\cdot\\frac{\\Lambda'}{\\Lambda}(c+it).$$\nHere $H(s)=\\displaystyle\\int_{\\mathbb R}k(u)\\,e^{(s-1/2)u}\\,du$ is the transform of $k$ centered at $\\frac12$, and $\\Lambda(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ is the completed zeta function, so $\\Lambda'/\\Lambda$ is its logarithmic derivative. The definition places no hypothesis on $k$ or on $c$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "In the contour proof of the Weil explicit formula, one integrates $H(s)\\,\\Lambda'/\\Lambda(s)$ around a tall rectangle $1-c\\le\\operatorname{Re}s\\le c$, $|\\operatorname{Im}s|\\le R$. As $R\\to\\infty$ the top and bottom sides disappear and what remains is two vertical lines. The right line is $s=c+it$. The left line $s=1-c+it'$ can be folded onto the right one: the functional equation relates $\\Lambda'/\\Lambda(1-s)$ to $-\\Lambda'/\\Lambda(s)$, and the substitution $t\\mapsto-t$ turns the left integral into an integral on the right line.\n\nThe result is a single integral over the line $\\operatorname{Re}s=c$, with integrand $F(t)=\\bigl[H(c+it)+H(1-c-it)\\bigr]\\,\\Lambda'/\\Lambda(c+it)$, which is `Fline k c t`. The two $H$ terms are the original right-hand contribution and the folded left-hand one.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Let $k:\\mathbb R\\to\\mathbb C$ be a test function, $H(s)=\\int_{\\mathbb R}k(u)e^{(s-1/2)u}\\,du$ its transform, and $\\Lambda(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ the completed zeta function. To reach the Weil explicit formula, one takes $c>1$ and integrates $H(s)\\,\\Lambda'/\\Lambda(s)$ around a tall rectangle $1-c\\le\\operatorname{Re}s\\le c$, $|\\operatorname{Im}s|\\le R$. As $R\\to\\infty$ the top and bottom sides disappear and what remains is two vertical lines. The right line is $s=c+it$. The left line $s=1-c+it'$ can be folded onto the right one: the functional equation relates $\\Lambda'/\\Lambda(1-s)$ to $-\\Lambda'/\\Lambda(s)$, and the substitution $t\\mapsto-t$ turns the left integral into an integral on the right line.\n\nThe result is a single integral over the line $\\operatorname{Re}s=c$, with integrand $F(t)=\\bigl[H(c+it)+H(1-c-it)\\bigr]\\,\\Lambda'/\\Lambda(c+it)$, which is `Fline k c t`. The two $H$ terms are the original right-hand contribution and the folded left-hand one.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs the explicit formula's contour identity in the limit $R\\to\\infty$, as a statement about one integral over the whole line $\\operatorname{Re}s=c$. `Fline k c` is the integrand of that integral: `full_line_identity` states $\\frac1{2\\pi}\\int_{\\mathbb R}$ `Fline k c` $t\\,dt=\\sum_\\rho m_\\rho H_k(\\rho)-H_k(0)-H_k(1)$ for $C^2$ compactly supported $k$ and $1<c\\le3/2$, and it is the direct input to the literal Weil formula `EF_lit_zeta`.\n\nBy its definition, `Fline k c t` $=\\bigl(\\texttt{Hfn}\\,k\\,(c+tI)+\\texttt{Hfn}\\,k\\,(1-c-tI)\\bigr)\\cdot\\texttt{logDeriv completedRiemannZeta}\\,(c+tI)$. The theorem `Hfn_mirror` rewrites the second summand as the first for the reflected test function $k(-\\cdot)$, and `continuous_logDeriv_zeta_line` (for $c>1$) supports the integrability lemma `integrable_Fline`.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Fix $c=\\tfrac32$ and look at $t=0$. Then `Fline k (3/2) 0` is the number\n$$\\bigl[H_k(\\tfrac32)+H_k(-\\tfrac12)\\bigr]\\cdot\\frac{\\Lambda'}{\\Lambda}\\bigl(\\tfrac32\\bigr),$$\nsince $1-c-0\\cdot i=-\\tfrac12$. For general $t$ the two arguments are $\\tfrac32+it$ and $-\\tfrac12-it$: the second is the reflection $s\\mapsto1-s$ of the first. The factor $\\Lambda'/\\Lambda$ is evaluated only at the first.\n\nNow vary $t$ over $\\mathbb R$ and integrate: $\\frac1{2\\pi}\\int_{\\mathbb R}F(t)\\,dt$ is the left side of the `full_line_identity`, with $F=$ `Fline k c`, $H_k(s)=h_k((s-\\tfrac12)/i)$ and $h_k(z)=\\int k(u)e^{izu}du$, for $1<c\\le3/2$.\n\nIn general, **`Fline k c t`** is $[H_k(c+it)+H_k(1-c-it)]\\,\\Lambda'/\\Lambda(c+it)$ with `Hfn k` the transform factor and $\\Lambda=$ `completedRiemannZeta`.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $k:\\mathbb R\\to\\mathbb C$ be a compactly supported continuous function, $c$ a real number, and $\\Lambda(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ the completed zeta function. The **full-line integrand** is the function of $t\\in\\mathbb R$\n$$F(t)=2\\,\\frac{\\Lambda'}{\\Lambda}(c+it)\\int_{\\mathbb R}k(u)\\cosh\\bigl((c-\\tfrac12+it)u\\bigr)\\,du .$$\nThe hyperbolic cosine combines two terms: with $H(s)=\\int k(u)e^{(s-1/2)u}\\,du$, twice the integral equals $H(s)+H(1-s)$ at $s=c+it$. So $F$ involves only the even part of $k$.",
+   "check": "ok"
   }
  ],
  "MasulloRH_RationalTrace": [
   {
    "angle": "formal",
-   "text": "A function $\\varphi:\\mathbb R\\to\\mathbb C$ satisfies **`IsRationalTraceTest`** if it is $C^\\infty$, has compact support, its topological support lies in $(0,\\infty)$, and $\\varphi(1)=0$. Given such $\\varphi$, three further objects are defined.\n\nThe real-place integrand is\n$$\\texttt{realTraceIntegrand}\\,\\varphi\\,(t)=(\\varphi(t)+\\varphi(t^{-1}))\\cdot\\frac{\\sqrt t}{t^2-1},$$\nwith the second factor a real number cast to $\\mathbb C$. The prime-power term is indexed by a pair $(p,n)$ of a prime and a natural number; with $x=p^{\\,n+1}$ it equals $\\frac{\\log p}{\\sqrt x}(\\varphi(x)+\\varphi(x^{-1}))$.\n\nFor $\\alpha\\in\\mathbb R$, `ZetaZerosInTraceStrip α` is the subtype of $\\rho$ with $\\zeta(\\rho)=0$, $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$. The spectral term is\n$$\\texttt{zetaTraceTerm}\\,\\varphi\\,\\alpha\\,\\rho=\\operatorname{ord}_\\rho(\\zeta)\\cdot\\mathcal M\\varphi(\\rho-\\tfrac12),$$\nusing `analyticOrderNatAt` and Mathlib's Mellin transform $\\mathcal M\\varphi(s)=\\int_0^\\infty t^{s-1}\\varphi(t)\\,dt$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A function $\\varphi:\\mathbb R\\to\\mathbb C$ satisfies **`IsRationalTraceTest`** if it is $C^\\infty$, has compact support, its topological support lies in $(0,\\infty)$, and $\\varphi(1)=0$. Given such $\\varphi$, three further objects are defined.\n\nThe real-place integrand is\n$$\\texttt{realTraceIntegrand}\\,\\varphi\\,(t)=(\\varphi(t)+\\varphi(t^{-1}))\\cdot\\frac{\\sqrt t}{t^2-1},$$\nwith the second factor a real number cast to $\\mathbb C$. The prime-power term is indexed by a pair $(p,n)$ of a prime and a natural number; with $x=p^{\\,n+1}$ it equals $\\frac{\\log p}{\\sqrt x}(\\varphi(x)+\\varphi(x^{-1}))$.\n\nFor $\\alpha\\in\\mathbb R$, `ZetaZerosInTraceStrip α` is the subtype of $\\rho$ with $\\zeta(\\rho)=0$, $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$. The spectral term is\n$$\\texttt{zetaTraceTerm}\\,\\varphi\\,\\alpha\\,\\rho=\\operatorname{ord}_\\rho(\\zeta)\\cdot\\mathcal M\\varphi(\\rho-\\tfrac12),$$\nwhere $\\operatorname{ord}_\\rho(\\zeta)$ is the order of vanishing and the Mellin transform is $\\mathcal M\\varphi(s)=\\int_0^\\infty t^{s-1}\\varphi(t)\\,dt$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
+   "author": "Claude Sonnet",
    "text": "Think of a trace formula as a bookkeeping identity with a geometric side (primes and the real place) and a spectral side (zeta zeros), tested against a smooth probe $\\varphi$ living on the positive reals. Here the probe is **`IsRationalTraceTest`**: smooth, compactly supported inside $(0,\\infty)$, and zero at $1$ (the point where the integrand $1/(t^2-1)$ would blow up).\n\nThe geometric side sees $\\varphi$ at $t$ and $t^{-1}$ together. At the real place, $t>1$ contributes $(\\varphi(t)+\\varphi(t^{-1}))\\sqrt t/(t^2-1)$ (`realTraceIntegrand`). At primes, each prime power $x=p^{n+1}$ contributes $\\frac{\\log p}{\\sqrt x}(\\varphi(x)+\\varphi(x^{-1}))$ (`primePowerTraceTerm`, indexed by $(p,n)\\in\\text{Primes}\\times\\mathbb N$).\n\nThe spectral side sees $\\varphi$ through its Mellin transform evaluated at $\\rho-\\tfrac12$, once for each zero $\\rho$ of $\\zeta$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$, weighted by the analytic order (`zetaTraceTerm`).",
-   "check": "ok",
-   "issue": ""
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs a concrete, convergence-checked version of a rational-field trace formula in which every term is an explicit function of one test function $\\varphi$. The theorem `trace_formula_rational` takes $\\alpha>0$ and a test $\\varphi$ and asserts integrability of the real-place integrand on $(1,\\infty)$, summability of the prime-power and zeta terms, and an identity relating the real integral plus prime-power sum to $\\mathcal M\\varphi(\\tfrac12)+\\mathcal M\\varphi(-\\tfrac12)$ minus the zero sum. Companion theorems `realTraceIntegrand_integrable`, `primePowerTraceTerm_finite_support` and `spectral_trace_hasSum` state the pieces separately.\n\nThose statements are about the following objects. **`IsRationalTraceTest`** means smooth, compactly supported in $(0,\\infty)$, $\\varphi(1)=0$. The prime-power term is $\\frac{\\log p}{\\sqrt x}(\\varphi(x)+\\varphi(x^{-1}))$ with $x=p^{n+1}$. The zero sum runs over zeros of `riemannZeta` strictly inside $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$, each weighted by $\\operatorname{ord}_\\rho\\zeta\\cdot\\mathcal M\\varphi(\\rho-\\tfrac12)$.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take a bump $\\varphi$, smooth, with support inside $[\\tfrac32,\\tfrac52]$. It is smooth, compactly supported in $(0,\\infty)$, and $\\varphi(1)=0$, so it is an **`IsRationalTraceTest`**.\n\nPrime-power terms: $x=p^{n+1}$ must lie in the support or have $x^{-1}$ there. Since $x\\ge2$, only $x=2$ qualifies, from $(p,n)=(2,0)$, giving $\\frac{\\log 2}{\\sqrt2}\\varphi(2)$ (as $\\varphi(1/2)=0$). Every other pair contributes $0$, so the sum is finite.\n\nReal place: for $t>1$ only $t\\in[\\tfrac32,\\tfrac52]$ matters, where $\\sqrt t/(t^2-1)$ is bounded, so the integrand is integrable.\n\nSpectral side: for each zero $\\rho$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\tfrac12|<\\alpha$, the term is $\\operatorname{ord}_\\rho(\\zeta)\\int_0^\\infty t^{\\rho-3/2}\\varphi(t)\\,dt$.\n\nIn general, `realTraceIntegrand`, `primePowerTraceTerm`, `ZetaZerosInTraceStrip` and `zetaTraceTerm` are these same expressions for arbitrary admissible $\\varphi$ and $\\alpha$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Everything becomes simpler in the logarithmic variable $x=\\log t$. A **test function** is then a smooth, compactly supported $g:\\mathbb R\\to\\mathbb C$ with $g(0)=0$; it corresponds to $\\varphi(t)=g(\\log t)$ on $t>0$.\n\nThree kinds of term are attached to $g$.\n\n- **Real place.** At $x>0$ the integrand (with respect to $dt$, $t=e^x$) is $\\bigl(g(x)+g(-x)\\bigr)\\,\\dfrac{e^{-x/2}}{2\\sinh x}$.\n- **Primes.** The prime power $p^k$, $k\\ge1$, contributes $\\dfrac{\\log p}{p^{k/2}}\\bigl(g(k\\log p)+g(-k\\log p)\\bigr)$.\n- **Zeros.** Fix $\\alpha\\in\\mathbb R$. A zero $\\rho$ of $\\zeta$ with $0<\\operatorname{Re}\\rho<1$ and $|\\operatorname{Re}\\rho-\\frac12|<\\alpha$ contributes $m(\\rho)\\displaystyle\\int_{\\mathbb R}g(x)\\,e^{(\\rho-1/2)x}\\,dx$, where $m(\\rho)$ is its multiplicity.\n\nThe first two kinds see $g$ only through its even part, and the third through its two-sided Laplace transform.",
+   "check": "ok"
   }
  ],
  "Zeta23_Defs": [
   {
    "angle": "formal",
-   "text": "The file fixes the paper's data without mentioning $\\zeta$. The Fourier convention is $\\texttt{paperFT}\\,f\\,(z)=\\int_{\\mathbb R}f(u)e^{izu}\\,du$ for complex $z$, with `gammaOf` $\\rho=(\\rho-\\tfrac12)/i$ and `reflect` $\\rho=1-\\bar\\rho$.\n\nA **`ZeroConfig`** consists of a set `carrier` $\\subseteq\\mathbb C$, a multiplicity function `mult` $:\\mathbb C\\to\\mathbb N$, and axioms: $\\text{mult}\\ge1$ on the carrier; $0\\le\\operatorname{Re}\\rho\\le1$ there; the carrier is closed under `reflect`, with equal multiplicity; and for all $T_1,T_2$ the set $\\{\\rho:T_1<\\operatorname{Im}\\rho\\le T_2\\}$ meets the carrier in a finite set.\n\nFrom it: $N(T_1,T_2)=\\sum^{\\text{fin}}_{\\rho\\in\\text{window}}m_\\rho$, $N_d$ the count without multiplicity, $N_0,N_0^*,N_0^s,N^s$ the variants for $\\operatorname{Re}\\rho=\\tfrac12$ or $m_\\rho=1$, and\n$$W(f,g)=\\sum'_{\\rho\\in\\text{carrier}} m_\\rho\\,\\widehat f(\\gamma_\\rho)\\,\\overline{\\widehat g(\\bar\\gamma_\\rho)}.$$\n\nAlso defined: densities `mu`, `PiX`, `PX`, `nuX` $=\\mu+\\Pi_X+P_X$, and taper data (`TaperProfile`, `Params`, $L,X,\\varphi$, ...).",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "The Fourier convention is $\\texttt{paperFT}\\,f\\,(z)=\\int_{\\mathbb R}f(u)e^{izu}\\,du$ for complex $z$, with `gammaOf` $\\rho=(\\rho-\\tfrac12)/i$ and `reflect` $\\rho=1-\\bar\\rho$.\n\nA **`ZeroConfig`** consists of a set `carrier` $\\subseteq\\mathbb C$, a multiplicity function `mult` $:\\mathbb C\\to\\mathbb N$, and axioms: $\\text{mult}\\ge1$ on the carrier; $0\\le\\operatorname{Re}\\rho\\le1$ there; the carrier is closed under `reflect`, with equal multiplicity; and for all $T_1,T_2$ the set $\\{\\rho:T_1<\\operatorname{Im}\\rho\\le T_2\\}$ meets the carrier in a finite set.\n\nFrom it, for the window $T_1<\\operatorname{Im}\\rho\\le T_2$: $N(T_1,T_2)=\\sum_{\\rho\\in\\text{window}}m_\\rho$; $N_d$ is the number of distinct points; $N_0$ and $N_0^*$ count the points with $\\operatorname{Re}\\rho=\\tfrac12$ with and without multiplicity; $N_0^s$ counts the points with $\\operatorname{Re}\\rho=\\tfrac12$ and $m_\\rho=1$; $N^s$ counts all points with $m_\\rho=1$; and\n$$W(f,g)=\\sum_{\\rho\\in\\text{carrier}} m_\\rho\\,\\widehat f(\\gamma_\\rho)\\,\\overline{\\widehat g(\\bar\\gamma_\\rho)}.$$",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "Picture the nontrivial zeros of $\\zeta$ as a cloud of points in the strip $0\\le\\beta\\le1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$, with only finitely many in any horizontal band. The paper's combinatorial argument uses nothing else about them, so this file records exactly that and forgets $\\zeta$.\n\nThat cloud is a **`ZeroConfig`**: a set of distinct points `carrier`, a multiplicity $m_\\rho\\ge1$ at each, closure under `reflect` (same multiplicity), and local finiteness in the ordinate. Counting functions follow naturally: $N(T_1,T_2)$ adds multiplicities of zeros with $T_1<\\operatorname{Im}\\rho\\le T_2$, while $N_d$ counts each point once, and $N_0,N_0^*,N_0^s,N^s$ restrict to the critical line or to simple zeros.\n\nThe zeros are probed by Weil's pairing $W(f,g)=\\sum_\\rho m_\\rho\\,\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\bar\\gamma_\\rho)}$ with $\\gamma_\\rho=(\\rho-\\tfrac12)/i$ and $\\widehat f(z)=\\int f(u)e^{izu}du$. The same file defines the explicit densities `mu`, `PiX`, `PX`, `nuX` and the test-function parameters $L,X,\\varphi$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Picture the nontrivial zeros of $\\zeta$ as a cloud of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$, with only finitely many in any horizontal band.\n\nA **`ZeroConfig`** is any cloud of this kind, whether or not it comes from $\\zeta$: a set of distinct points `carrier`, a multiplicity $m_\\rho\\ge1$ at each, closure under `reflect` (same multiplicity), and local finiteness in the ordinate. Counting functions follow naturally: $N(T_1,T_2)$ adds multiplicities of zeros with $T_1<\\operatorname{Im}\\rho\\le T_2$, while $N_d$ counts each point once, and $N_0$ and $N_0^*$ count points on the critical line $\\operatorname{Re}\\rho=\\frac12$ with and without multiplicity. $N_0^s$ counts the points of multiplicity one on that line, and $N^s$ all points of multiplicity one.\n\nThe zeros are probed by Weil's pairing $W(f,g)=\\sum_\\rho m_\\rho\\,\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\bar\\gamma_\\rho)}$ with $\\gamma_\\rho=(\\rho-\\tfrac12)/i$ and $\\widehat f(z)=\\int f(u)e^{izu}du$.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "Several theorems about zero counts and sums need to be stated for any zero set, so they take a **`ZeroConfig`** `Z` as an argument, never $\\zeta$ itself. Examples: the bound $N(t,t+1)\\le A_0\\log(|t|+3)$ is phrased with `Z.N`, and `N_le_two_mul_half` says $N(T_1,T_2)\\le2\\sum_{\\operatorname{Re}\\rho\\ge1/2}m_\\rho$ over the window, using reflection to compare the two halves of the strip.\n\nThe summability results, which use `Z.mult` and `gammaOf`, are stated for the family $\\rho\\mapsto m_\\rho\\,\\widehat k(\\gamma_\\rho)$ over `Z.carrier`. The zero side of the Weil formula is `Z.W f g`, built from `paperFT`.\n\nA ZeroConfig with the required fields, then, is the interface through which these theorems use the zeros. The definitions `mu`, `PiX`, `PX`, `nuX`, and the taper structures `TaperProfile` and `Params` supply the explicit densities and test functions.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Start with a toy configuration: carrier $\\{\\tfrac12+i\\gamma,\\ \\tfrac12-i\\gamma\\}$ for one real $\\gamma>0$, with multiplicity $1$ each. Both points lie in the strip, each is its own reflection ($1-\\overline{\\tfrac12\\pm i\\gamma}=\\tfrac12\\pm i\\gamma$), and any horizontal band meets the carrier in at most two points. So it is a **`ZeroConfig`**. Then $N(\\gamma-1,\\gamma)=1$, and the zero at $\\tfrac12+i\\gamma$ has $\\gamma_\\rho=\\gamma$, real, since $\\operatorname{Re}\\rho=\\tfrac12$.\n\nMove one zero off the line, to $\\rho=\\beta+i\\gamma$ with $\\beta\\ne\\tfrac12$: the axioms force $1-\\beta+i\\gamma$ into the carrier with equal multiplicity. Now $\\gamma_\\rho=\\gamma-i(\\beta-\\tfrac12)$ has nonzero imaginary part.\n\nFor a test function $f$, `paperFT` $f\\,\\gamma_\\rho=\\int f(u)e^{i\\gamma_\\rho u}du$, and $W(f,g)$ sums $m_\\rho\\,\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\bar\\gamma_\\rho)}$ over the carrier. The real zeta zeros give the general case, the one the headline theorem concerns.",
-   "check": "mismatch",
-   "issue": "Claims N(gamma-1,gamma)=1 for the toy carrier {1/2+-i gamma} with any gamma>0, but for gamma<1/2 the point 1/2-i gamma also lies in (gamma-1,gamma], giving 2."
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Rotate the strip $0\\le\\operatorname{Re}\\rho\\le1$ by writing $\\rho=\\frac12+iz$. It becomes the horizontal strip $|\\operatorname{Im}z|\\le\\frac12$, the line $\\operatorname{Re}\\rho=\\frac12$ becomes the real axis, and the reflection $\\rho\\mapsto1-\\bar\\rho$ becomes complex conjugation.\n\nIn this picture a **zero configuration** is a set $\\mathcal Z$ of points in the strip $|\\operatorname{Im}z|\\le\\frac12$, each with a multiplicity $m(z)\\ge1$, such that\n\n- $\\mathcal Z$ is symmetric about the real axis, with $m(\\bar z)=m(z)$;\n- only finitely many points have real part in any bounded interval.\n\nThe counting functions on $T_1<\\operatorname{Re}z\\le T_2$ are: all points with multiplicity ($N$), distinct points ($N_d$), real points with multiplicity ($N_0$), distinct real points ($N_0^*$), real points of multiplicity one ($N_0^s$), and all points of multiplicity one ($N^s$).\n\nFor functions $f,g$ on $\\mathbb R$ with $\\widehat f(z)=\\int f(u)e^{izu}\\,du$, the configuration defines the pairing\n$$W(f,g)=\\sum_{z\\in\\mathcal Z}m(z)\\,\\widehat f(z)\\,\\overline{\\widehat g(\\bar z)} .$$",
+   "check": "ok"
   }
  ],
  "Zeta23_LinAlg_VonNeumann": [
   {
    "angle": "formal",
-   "text": "For a field $\\mathbb K$ that is $\\mathbb R$ or $\\mathbb C$ (any `RCLike`), a finite index type $n$ with decidable equality, and $W$ an $n\\times n$ matrix over $\\mathbb K$, the definition **`normSqMatrix`** gives the real $n\\times n$ matrix\n$$S_{ij}=\\|W_{ij}\\|^2,$$\nbuilt with `Matrix.of`. It is applied entrywise, so $S$ has real entries regardless of $\\mathbb K$, and it is $\\ge0$ entrywise.\n\nNo further structure on $W$ is assumed in the definition. Hermitian, unitary or other hypotheses appear only in theorems about it. The file's stated aim is von Neumann's trace inequality: for Hermitian $A,B$ with eigenvalues sorted decreasingly, $\\operatorname{Re}\\operatorname{tr}(AB)\\le\\sum_i a_ib_i$. The definition is the matrix of squared moduli used there.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "For a field $\\mathbb K$ that is $\\mathbb R$ or $\\mathbb C$ (any `RCLike`), a finite index type $n$ with decidable equality, and $W$ an $n\\times n$ matrix over $\\mathbb K$, the definition **`normSqMatrix`** gives the real $n\\times n$ matrix\n$$S_{ij}=\\|W_{ij}\\|^2.$$\nThe squared absolute value is taken entry by entry, so $S$ has real, nonnegative entries whether $\\mathbb K$ is $\\mathbb R$ or $\\mathbb C$.\n\nNo further structure on $W$ is assumed in the definition.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "A unitary matrix has unit-length rows and columns, so if you replace each entry by its squared modulus you get a matrix whose rows and columns sum to $1$ with nonnegative entries: a doubly stochastic matrix. This is the idea behind **`normSqMatrix`**: for a matrix $W$ over $\\mathbb R$ or $\\mathbb C$, it is the real matrix with entries $S_{ij}=\\|W_{ij}\\|^2$.\n\nWhy bother? If $A=U_aD_aU_a^H$ and $B=U_bD_bU_b^H$ are diagonalized, set $W=U_a^HU_b$. Then $\\operatorname{tr}(AB)=\\sum_{k,l}a_k\\,\\|W_{kl}\\|^2\\,b_l$, so the trace depends on $W$ only through $S$. Since doubly stochastic matrices are convex combinations of permutation matrices (Birkhoff--von Neumann), the rearrangement inequality bounds the sum by $\\sum_i a_ib_i$ when both lists are sorted decreasingly.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A unitary matrix has unit-length rows and columns, so if you replace each entry by its squared modulus you get a matrix whose rows and columns sum to $1$ with nonnegative entries: a doubly stochastic matrix. This is the idea behind **`normSqMatrix`**: for a matrix $W$ over $\\mathbb R$ or $\\mathbb C$, it is the real matrix with entries $S_{ij}=\\|W_{ij}\\|^2$.\n\nWhy bother? Let $A=U_aD_aU_a^H$ and $B=U_bD_bU_b^H$ be Hermitian matrices, with $U_a,U_b$ unitary and $D_a,D_b$ diagonal with real entries $a_k$ and $b_l$ (the eigenvalues). Set $W=U_a^HU_b$, which is again unitary. Then $\\operatorname{tr}(AB)=\\sum_{k,l}a_k\\,\\|W_{kl}\\|^2\\,b_l$, so the trace depends on $W$ only through $S$. Since doubly stochastic matrices are convex combinations of permutation matrices (Birkhoff--von Neumann), the rearrangement inequality bounds the sum by $\\sum_i a_ib_i$ when both lists are sorted decreasingly.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof's matrix-variational lower bound for the proportion of critical-line zeros relies on a linear-algebra layer, which includes von Neumann's trace inequality $\\operatorname{Re}\\operatorname{tr}(AB)\\le\\sum_ia_ib_i$ for Hermitian $A,B$ with decreasingly sorted eigenvalues. To prove it one writes $\\operatorname{tr}(AB)=\\sum_{k,l}a_k\\|W_{kl}\\|^2b_l$ with $W=U_a^HU_b$ unitary, and then needs to treat the array $\\|W_{kl}\\|^2$ as a single object so that Birkhoff--von Neumann and the rearrangement inequality can be applied.\n\nThat object is **`normSqMatrix`** $W$: the real matrix $S_{ij}=\\|W_{ij}\\|^2$, defined for any square matrix over $\\mathbb R$ or $\\mathbb C$ with a finite index type. The definition makes no claim about double stochasticity; that comes from unitarity of $W$ in the surrounding theorems.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $W=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$, a permutation matrix. Then $S=\\texttt{normSqMatrix}\\,W=W$ itself: entries $0$ and $1$ are unchanged by $\\|\\cdot\\|^2$.\n\nNow take the unitary $W=\\tfrac1{\\sqrt2}\\begin{pmatrix}1&i\\\\ i&1\\end{pmatrix}$. Its entries have modulus $1/\\sqrt2$, so\n$$S=\\begin{pmatrix}\\tfrac12&\\tfrac12\\\\ \\tfrac12&\\tfrac12\\end{pmatrix},$$\ndoubly stochastic, and the average of the two permutation matrices. With $A=\\operatorname{diag}(a_0,a_1)$ and $B=\\operatorname{diag}(b_0,b_1)$ one gets $\\sum_{k,l}a_kS_{kl}b_l=\\tfrac12(a_0+a_1)(b_0+b_1)$, which is at most $a_0b_0+a_1b_1$ when $a_0\\ge a_1$ and $b_0\\ge b_1$.\n\nIn general **`normSqMatrix`** $W$ is $S_{ij}=\\|W_{ij}\\|^2$ for any square matrix $W$ over $\\mathbb R$ or $\\mathbb C$. Because $\\|\\cdot\\|^2$ is applied entry by entry, the output is a real matrix even when $W$ is complex, and its entries are nonnegative. The definition itself assumes nothing else about $W$; unitarity is used only in the theorems that follow.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $W$ be an $n\\times n$ matrix, real or complex, and let $e_1,\\dots,e_n$ be the standard basis. The **squared-norm matrix** of $W$ is the real matrix $S$ whose entry $S_{ij}$ is the squared length of the component of $We_j$ in the direction $e_i$:\n$$S_{ij}=|\\langle e_i,We_j\\rangle|^2 .$$\nEquivalently, $S$ is the entrywise product of $W$ with its complex conjugate. So column $j$ of $S$ adds up to $\\|We_j\\|^2$, and if $W$ is unitary, every row and every column of $S$ adds up to $1$.",
+   "check": "ok"
   }
  ],
  "Zeta23_Hypotheses": [
   {
    "angle": "formal",
-   "text": "This file defines the project's analytic inputs as `Prop`-valued objects; there are no Lean axioms. For an abstract `ZeroConfig` $Z$:\n\n**`ExplicitFormulaPaper`** $Z$: for every $L>0$ and $f,g$ of class $C^2$ with `tsupport` in $[-L/2,L/2]$, the family $\\rho\\mapsto Z.\\text{Wsummand}\\,f\\,g\\,\\rho$ is summable, $\\tau\\mapsto\\widehat f(\\tau)\\overline{\\widehat g(\\tau)}\\,\\nu_{e^L}(\\tau)$ is integrable, and $Z.W\\,f\\,g=\\int_{\\mathbb R}\\widehat f\\,\\overline{\\widehat g}\\,\\nu_{e^L}$.\n\n`RiemannVonMangoldt` $Z$ has two fields: $|N(T,2T)-\\tfrac{T}{2\\pi}\\ell_1(T)|\\le C\\log T$ for $T\\ge T_0$, and $N(t,t+1)\\le A_0\\log(|t|+3)$ for all real $t$ with $A_0\\ge1$.\n\n`ChebyshevMertens` collects bounds on sums of $\\Lambda(n)$ (and variants) over $n\\le x$. `MVHilbert` $C$ is the Montgomery--Vaughan weighted Hilbert inequality. `GammaFacts` lists properties of `mu`. These fit into a bundle `PaperInputs` $Z$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "These are classical statements of analytic number theory, made about an abstract zero configuration $Z$: a set of points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities $m_\\rho\\ge1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and with finitely many points in each bounded range of heights. Write $\\widehat f(z)=\\int_{\\mathbb R}f(u)e^{izu}\\,du$ and $\\gamma_\\rho=(\\rho-\\frac12)/i$, let $N(a,b)$ be the number of points with $a<\\operatorname{Im}\\rho\\le b$, with multiplicity, and put $\\ell_1(T)=\\log\\frac{T}{2\\pi}+2\\log2-1$. Let $\\mu(\\tau)=\\frac1{2\\pi}\\operatorname{Re}\\frac{\\Gamma'}{\\Gamma}(\\frac14+\\frac{i\\tau}2)-\\frac{\\log\\pi}{2\\pi}$, and for $X>1$ and $s=\\frac12+i\\tau$ let\n$$\\nu_X(\\tau)=\\mu(\\tau)+\\frac{1}{2\\pi(\\frac14+\\tau^2)}+\\frac1\\pi\\operatorname{Re}\\frac{X^s-1}{s}-\\frac1\\pi\\sum_{n\\le X}\\frac{\\Lambda(n)}{\\sqrt n}\\cos(\\tau\\log n).$$\n\n**`ExplicitFormulaPaper`** $Z$: for every $L>0$ and $f,g$ of class $C^2$ supported in $[-L/2,L/2]$, the sum $W(f,g)=\\sum_\\rho m_\\rho\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\overline{\\gamma_\\rho})}$ converges absolutely, $\\tau\\mapsto\\widehat f(\\tau)\\overline{\\widehat g(\\tau)}\\,\\nu_{e^L}(\\tau)$ is integrable, and $W(f,g)=\\int_{\\mathbb R}\\widehat f\\,\\overline{\\widehat g}\\,\\nu_{e^L}$.\n\n`RiemannVonMangoldt` $Z$ has two parts: there are constants $C,T_0$ with $|N(T,2T)-\\tfrac{T}{2\\pi}\\ell_1(T)|\\le C\\log T$ for all $T\\ge T_0$, and there is a constant $A_0\\ge1$ with $N(t,t+1)\\le A_0\\log(|t|+3)$ for all real $t$.\n\n`ChebyshevMertens` collects bounds on sums of $\\Lambda(n)$ (and variants) over $n\\le x$. `MVHilbert` $C$ is the Montgomery--Vaughan weighted Hilbert inequality. `GammaFacts` says that $\\mu$ is even, smooth and nondecreasing on $[0,\\infty)$, with $\\mu(0)>-1$, and satisfies Stirling-type estimates for $\\mu$, $\\mu'$, $\\int_T^{2T}\\mu$ and $\\int_T^{2T}\\mu^2$. `PaperInputs` $Z$ is all of these together, with some constant $C>0$ in the Hilbert inequality.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "Every proof rests on something taken from the literature. This file draws the line precisely: classical facts the paper quotes (Weil's explicit formula, Riemann--von Mangoldt, Chebyshev--Mertens bounds, the Montgomery--Vaughan Hilbert inequality, Stirling for $\\Gamma'/\\Gamma$) are written as `Prop`s, and anything the paper itself derives is excluded.\n\nThe facts are fields of structures, not axioms, so every headline theorem takes the bundle `PaperInputs` $Z$ as an explicit hypothesis, for an abstract zero configuration $Z$.\n\nThe central one, **`ExplicitFormulaPaper`**, says: for every $L>0$ and $C^2$ functions $f,g$ supported in $[-L/2,L/2]$, the zero sum $W(f,g)$ converges and equals $\\int\\widehat f\\,\\overline{\\widehat g}\\,\\nu_{e^L}\\,d\\tau$. Others: `RiemannVonMangoldt` (zero counts $N(T,2T)$ and unit windows), `ChebyshevMertens` (bounds on $\\Lambda$-sums), `MVHilbert` $C$ (a bilinear Hilbert-type bound with constant $C$), and `GammaFacts` (evenness, smoothness, Stirling-type behaviour of `mu`).",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "`PaperInputs` $Z$ collects classical facts from analytic number theory into one explicit hypothesis about an abstract zero configuration $Z$: a set of points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities $m_\\rho$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ and finite in each bounded range of heights, modelled on the nontrivial zeros of $\\zeta$.\n\nThe central one, **`ExplicitFormulaPaper`**, says: for every $L>0$ and $C^2$ functions $f,g$ supported in $[-L/2,L/2]$, the sum over zeros $W(f,g)=\\sum_\\rho m_\\rho\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\overline{\\gamma_\\rho})}$ converges absolutely and equals $\\int_{\\mathbb R}\\widehat f\\,\\overline{\\widehat g}\\,\\nu_{e^L}\\,d\\tau$. Here $\\widehat f(z)=\\int f(u)e^{izu}du$, $\\gamma_\\rho=(\\rho-\\frac12)/i$, and $\\nu_{e^L}$ is an explicit density made of a Gamma-factor term $\\mu$, a term from the pole of $\\zeta$, and a sum over prime powers up to $e^L$. Others: `RiemannVonMangoldt` (the number of points with height in $(T,2T]$, and the number in a window of height $1$), `ChebyshevMertens` (bounds on $\\Lambda$-sums), `MVHilbert` $C$ (a bilinear Hilbert-type bound with constant $C$), and `GammaFacts` (evenness, smoothness, Stirling-type behaviour of $\\mu(\\tau)=\\frac1{2\\pi}\\operatorname{Re}\\frac{\\Gamma'}{\\Gamma}(\\frac14+\\frac{i\\tau}2)-\\frac{\\log\\pi}{2\\pi}$).",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The theorems that consume this file need classical analytic facts about zeros and primes, but must not hide them. Each needed fact is therefore a hypothesis the theorem visibly takes, packaged as `PaperInputs` $Z$ for a `ZeroConfig` $Z$, so the trust boundary is exactly this file and no Lean axioms are added.\n\nWhich pieces get used: the Weil formula **`ExplicitFormulaPaper`** $Z$ turns the zero sum $Z.W\\,f\\,g$ into an integral against $\\nu_X$ for $f,g\\in C^2$ supported in $[-L/2,L/2]$, for each $L>0$. `RiemannVonMangoldt` $Z$ supplies the count of zeros up to height $2T$ and the local bound $N(t,t+1)\\le A_0\\log(|t|+3)$. `ChebyshevMertens` bounds sums of $\\Lambda(n)$ over $n\\le x$. `MVHilbert` $C$ gives a weighted Hilbert inequality. `GammaFacts` gives evenness, smoothness, monotonicity on $[0,\\infty)$ and Stirling-type bounds for $\\mu$.",
-   "check": "mismatch",
-   "issue": "Says RiemannVonMangoldt supplies the count of zeros 'up to height 2T', but the field concerns N(T,2T), the window T<Im<=2T."
-  },
-  {
-   "angle": "example",
-   "text": "Take the smallest piece, `RiemannVonMangoldt` $Z$. It has two fields. The first is asymptotic: for large $T$, the number $N(T,2T)$ of zeros with ordinates in $(T,2T]$ (with multiplicity) differs from $\\tfrac{T}{2\\pi}\\ell_1(T)$ by at most $C\\log T$, where $\\ell_1=\\log(T/2\\pi)+2\\log2-1$. The second is local: there is $A_0\\ge1$ with $N(t,t+1)\\le A_0\\log(|t|+3)$ for every real $t$, including negative ones.\n\nBoth are statements any zero configuration might or might not satisfy, so they are not built into `ZeroConfig`.\n\nNow generalize. **`ExplicitFormulaPaper`**, `ChebyshevMertens` (bounds like $\\sum_{n\\le x}\\Lambda(n)\\le Cx$), `MVHilbert` $C$ and `GammaFacts` are likewise stated as `Prop`s, each about the objects of the paper, and the bundle `PaperInputs` $Z$ gathers the inputs.",
-   "check": "ok",
-   "issue": ""
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "Let $\\mathcal Z$ be a set of points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities $m_\\rho$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ and finite in each bounded range of heights. Write $\\widehat f(z)=\\int f(u)e^{izu}du$ and $\\gamma_\\rho=(\\rho-\\frac12)/i$, and let $N(a,b)$ be the number of points with height in $(a,b]$, with multiplicity. The **analytic inputs** for $\\mathcal Z$ are the following five statements.\n\n1. **Explicit formula.** For every $L>0$ and all $C^2$ functions $f,g$ supported in $[-\\frac L2,\\frac L2]$,\n$$\\sum_\\rho m_\\rho\\widehat f(\\gamma_\\rho)\\overline{\\widehat g(\\overline{\\gamma_\\rho})}=\\int_{\\mathbb R}\\widehat f(\\tau)\\overline{\\widehat g(\\tau)}\\,\\nu(\\tau)\\,d\\tau ,$$\nwith both sides absolutely convergent. Here $\\nu$ is an explicit real density depending on $L$, the sum of a Gamma-factor term $\\mu(\\tau)=\\frac1{2\\pi}\\operatorname{Re}\\frac{\\Gamma'}{\\Gamma}(\\frac14+\\frac{i\\tau}2)-\\frac{\\log\\pi}{2\\pi}$, the pole term $\\frac{1}{2\\pi(1/4+\\tau^2)}+\\frac1\\pi\\operatorname{Re}\\frac{e^{Ls}-1}{s}$ with $s=\\frac12+i\\tau$, and the prime sum $-\\frac1\\pi\\sum_{n\\le e^L}\\frac{\\Lambda(n)}{\\sqrt n}\\cos(\\tau\\log n)$, where $\\Lambda$ is the von Mangoldt function.\n2. **Zero counts.** $N(T,2T)=\\frac{T}{2\\pi}\\bigl(\\log\\frac{T}{2\\pi}+2\\log2-1\\bigr)+O(\\log T)$, and $N(t,t+1)\\le A_0\\log(|t|+3)$ for all real $t$, for some constant $A_0\\ge1$.\n3. **Prime sums.** Chebyshev and Mertens type estimates for sums of $\\Lambda(n)$ and $\\Lambda(n)^2$ over $n\\le x$, with weights such as $1/\\sqrt n$ and $1/n$.\n4. **Hilbert-type inequality.** For some constant $C>0$: if $\\lambda_1,\\dots,\\lambda_R$ are distinct reals and $0<\\delta_r\\le|\\lambda_r-\\lambda_s|$ for all $s\\ne r$, then for all complex $x_r,z_r$\n$$\\Bigl|\\sum_{r\\ne s}\\frac{x_r\\overline{z_s}}{\\lambda_r-\\lambda_s}\\Bigr|\\le C\\Bigl(\\sum_r\\frac{|x_r|^2}{\\delta_r}\\Bigr)^{1/2}\\Bigl(\\sum_r\\frac{|z_r|^2}{\\delta_r}\\Bigr)^{1/2}.$$\n5. **Facts about $\\mu$.** It is even, smooth and nondecreasing on $[0,\\infty)$, with $\\mu(0)>-1$. It satisfies $\\mu(\\tau)=\\frac1{2\\pi}\\log\\frac{|\\tau|}{2\\pi}+O(\\tau^{-2})$ and $\\mu'(\\tau)=O(1/|\\tau|)$ for $|\\tau|\\ge1$, with matching estimates for $\\int_T^{2T}\\mu$ and $\\int_T^{2T}\\mu^2$.",
+   "check": "ok"
   }
  ],
  "Zeta23_ExplicitFormula": [
   {
    "angle": "formal",
-   "text": "For $k:\\mathbb R\\to\\mathbb C$ and $h=\\texttt{paperFT}\\,k$, the file defines\n$$\\texttt{gammaBracket}(r)=\\operatorname{Re}\\,\\psi\\!\\left(\\tfrac14+\\tfrac{ir}{2}\\right)-\\log\\pi,$$\nwith $\\psi$ = `Complex.digamma`, and\n$$\\texttt{literatureRHS}\\,k=h(\\tfrac i2)+h(-\\tfrac i2)-\\sum'_{n:\\mathbb N}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(k(\\log n)+k(-\\log n)\\bigr)+\\frac1{2\\pi}\\int_{\\mathbb R}h(r)\\,\\texttt{gammaBracket}(r)\\,dr.$$\n\nFor a zero configuration $Z$, **`EF_lit`** $Z$ is the proposition: for every $k$ with `ContDiff ℝ 2 k` and `HasCompactSupport k`, the family $\\rho\\mapsto m_\\rho\\,h(\\gamma_\\rho)$ over `Z.carrier` is summable and its `tsum` equals `literatureRHS k`.\n\nHelpers: $\\tilde g(u)=\\overline{g(-u)}$ (`tilde`), `weilTest` $f\\,g=f\\star\\tilde g$ (convolution for Lebesgue measure), and $E_L=\\mathbf 1_{[-L,L]}(u)\\,e^{|u|/2}$ (`EL`). The definitions are noncomputable, and `literatureRHS` is a complex number for each $k$. `EF_lit` is a `Prop`, not a theorem: it is a statement about $Z$, and the file treats it as the hypothesis from which the paper's normalisation is derived. The $n=0$ term of the sum vanishes because $\\Lambda(0)=0$ and the division by $\\sqrt0$ is totalized to $0$ in Lean.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "For $k:\\mathbb R\\to\\mathbb C$ let $h(z)=\\int_{\\mathbb R}k(u)e^{izu}\\,du$ for $z\\in\\mathbb C$, and define\n$$\\texttt{gammaBracket}(r)=\\operatorname{Re}\\,\\psi\\!\\left(\\tfrac14+\\tfrac{ir}{2}\\right)-\\log\\pi,$$\nwith $\\psi$ = `Complex.digamma`, and\n$$\\texttt{literatureRHS}\\,k=h(\\tfrac i2)+h(-\\tfrac i2)-\\sum'_{n:\\mathbb N}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(k(\\log n)+k(-\\log n)\\bigr)+\\frac1{2\\pi}\\int_{\\mathbb R}h(r)\\,\\texttt{gammaBracket}(r)\\,dr.$$\n\nLet $Z$ be a zero configuration: a set of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities at least $1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and with finitely many points in each window $T_1<\\operatorname{Im}\\rho\\le T_2$. Write $m_\\rho$ for the multiplicity and $\\gamma_\\rho=(\\rho-\\tfrac12)/i$. Then **`EF_lit`** $Z$ is the proposition: for every $k$ with `ContDiff ℝ 2 k` and `HasCompactSupport k`, the family $\\rho\\mapsto m_\\rho\\,h(\\gamma_\\rho)$ over `Z.carrier` is summable and its `tsum` equals `literatureRHS k`.\n\nHelpers: $\\tilde g(u)=\\overline{g(-u)}$ (`tilde`), `weilTest` $f\\,g=f\\star\\tilde g$ (convolution for Lebesgue measure), and $E_L(u)=\\mathbf 1_{[-L,L]}(u)\\,e^{|u|/2}$ (`EL`). The $n=0$ term of the sum vanishes because $\\Lambda(0)=0$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "Weil's explicit formula says that zeros of $\\zeta$ and prime powers are two views of one object. Pick a smooth compactly supported test function $k$ and let $h(z)=\\int k(u)e^{izu}du$. Summing $h$ over zeros (at $\\gamma_\\rho=(\\rho-\\tfrac12)/i$, with multiplicity) equals a sum over prime powers plus two correction terms: the pole contributions $h(\\pm i/2)$ and an archimedean integral.\n\nThe right side is **`literatureRHS`** $k$:\n$$h(\\tfrac i2)+h(-\\tfrac i2)-\\sum_n\\tfrac{\\Lambda(n)}{\\sqrt n}\\bigl(k(\\log n)+k(-\\log n)\\bigr)+\\tfrac1{2\\pi}\\int h(r)\\,\\texttt{gammaBracket}(r)\\,dr,$$\nwhere `gammaBracket` is $\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi$, the Gamma-factor contribution. The $n$-sum is written over all of $\\mathbb N$; $\\Lambda(0)=\\Lambda(1)=0$ and $k$ has compact support, so only finitely many terms survive.\n\n**`EF_lit`** $Z$ states that this identity holds for every $C^2$ compactly supported $k$, with the zero sum summable. For the paper's two-function version, `weilTest` takes $k=f\\star\\tilde g$ with $\\tilde g(u)=\\overline{g(-u)}$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Weil's explicit formula says that zeros of $\\zeta$ and prime powers are two views of one object. Pick a smooth compactly supported test function $k$ and let $h(z)=\\int k(u)e^{izu}du$. Summing $h$ over zeros (at $\\gamma_\\rho=(\\rho-\\tfrac12)/i$, with multiplicity) equals a sum over prime powers plus two correction terms: the pole contributions $h(\\pm i/2)$ and an archimedean integral.\n\nThe right side is **`literatureRHS`** $k$:\n$$h(\\tfrac i2)+h(-\\tfrac i2)-\\sum_n\\tfrac{\\Lambda(n)}{\\sqrt n}\\bigl(k(\\log n)+k(-\\log n)\\bigr)+\\tfrac1{2\\pi}\\int h(r)\\,\\texttt{gammaBracket}(r)\\,dr,$$\nwhere `gammaBracket` is $\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi$, the Gamma-factor contribution, with $\\psi=\\Gamma'/\\Gamma$ the digamma function and $\\Lambda$ the von Mangoldt function. The $n$-sum is written over all of $\\mathbb N$; $\\Lambda(0)=\\Lambda(1)=0$ and $k$ has compact support, so only finitely many terms survive.\n\nThe formula makes sense with any symmetric, locally finite set $Z$ of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$, with multiplicities, in place of the zeros of $\\zeta$. **`EF_lit`** $Z$ states that, for every $C^2$ compactly supported $k$, the sum over $Z$ converges absolutely and the identity holds. For a version with two functions, `weilTest` takes $k=f\\star\\tilde g$ with $\\tilde g(u)=\\overline{g(-u)}$.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The paper's explicit-formula input, `ExplicitFormulaPaper`, is stated for pairs $f,g$ and the density $\\nu_X$. The project obtains it from the standard literature form, for a single test function. The theorem `EF_lit_zeta` proves `EF_lit (zetaZeros hs)` for zeta from a bundle `ZetaSeam` of zero facts, and `explicitFormulaPaper_of_lit` carries `EF_lit` to the paper form.\n\nSo the bridging object is **`EF_lit`** $Z$: for every $k$ that is $C^2$ with compact support, $\\sum_\\rho m_\\rho\\,\\widehat k(\\gamma_\\rho)$ converges and equals **`literatureRHS`** $k$, namely\n$$h(\\tfrac i2)+h(-\\tfrac i2)-\\sum_n\\tfrac{\\Lambda(n)}{\\sqrt n}(k(\\log n)+k(-\\log n))+\\tfrac1{2\\pi}\\int h\\cdot\\texttt{gammaBracket}.$$\nThe vocabulary `tilde` ($\\overline{g(-u)}$) and `weilTest` ($f\\star\\tilde g$) is what reduces the pair form to this one.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $k$ supported in $[-1,1]$. Then $k(\\pm\\log n)\\ne0$ only when $\\log n\\le1$, i.e. $n\\le2$. Since $\\Lambda(1)=0$, the prime sum has a single term, $n=2$:\n$$-\\frac{\\log2}{\\sqrt2}\\bigl(k(\\log2)+k(-\\log2)\\bigr).$$\nSo **`literatureRHS`** $k$ equals $h(\\tfrac i2)+h(-\\tfrac i2)$, minus that one prime term, plus $\\tfrac1{2\\pi}\\int h(r)\\,\\texttt{gammaBracket}(r)\\,dr$, where $\\texttt{gammaBracket}(r)=\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi$.\n\nThe zero side is $\\sum_\\rho m_\\rho\\,h(\\gamma_\\rho)$ with $\\gamma_\\rho=(\\rho-\\tfrac12)/i$. If a zero is on the critical line, $\\gamma_\\rho$ is real; the equality of the two sides for this $k$ is one instance of **`EF_lit`**. `EF_lit` $Z$ asserts it for every $C^2$ compactly supported $k$ and also requires summability of the zero side.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $Z$ be a set of points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities $m_\\rho\\ge1$, symmetric (with multiplicity) under $\\rho\\mapsto1-\\bar\\rho$ and with finitely many points in each bounded range of heights $\\operatorname{Im}\\rho$. For a $C^2$ function $k:\\mathbb R\\to\\mathbb C$ with compact support, put $h(z)=\\int k(u)e^{izu}\\,du$, and let $\\Gamma_{\\mathbb R}(s)=\\pi^{-s/2}\\Gamma(s/2)$. The **explicit formula** for $Z$ is the statement that, for every such $k$, the sum on the left converges absolutely and\n$$\\sum_\\rho m_\\rho\\,h\\!\\left(\\tfrac{\\rho-1/2}{i}\\right)=2\\int_{\\mathbb R}k(u)\\cosh\\tfrac u2\\,du-\\sum_p\\sum_{j\\ge1}\\frac{\\log p}{p^{j/2}}\\bigl(k(j\\log p)+k(-j\\log p)\\bigr)+\\frac1\\pi\\int_{\\mathbb R}h(r)\\,\\operatorname{Re}\\frac{\\Gamma_{\\mathbb R}'}{\\Gamma_{\\mathbb R}}\\bigl(\\tfrac12+ir\\bigr)\\,dr .$$\nThe three terms on the right come from the pole of $\\zeta$, the prime powers and the Gamma factor.\n\nTwo auxiliary functions go with it. For $f,g:\\mathbb R\\to\\mathbb C$, the **correlation** $k(x)=\\int f(x+v)\\,\\overline{g(v)}\\,dv$ is the test function used to turn the formula into one for pairs. The **truncated weight** is $E_L(u)=e^{|u|/2}$ for $|u|\\le L$ and $0$ otherwise.",
+   "check": "ok"
   }
  ],
  "Zeta23_WeilEF_VerticalLine": [
   {
    "angle": "formal",
-   "text": "Fix a test function $k:\\mathbb R\\to\\mathbb C$. Two definitions are given.\n\nThe test function on vertical lines is\n$$\\texttt{Hfn}\\,k\\,(s)=\\texttt{paperFT}\\,k\\!\\left(\\frac{s-\\tfrac12}{i}\\right),\\qquad s\\in\\mathbb C,$$\nwhere $\\texttt{paperFT}\\,k\\,(z)=\\int_{\\mathbb R}k(u)e^{izu}\\,du$. So it is $H(s)=h((s-\\tfrac12)/i)$ with $h=\\widehat k$.\n\nThe tilted test function, for $b\\in\\mathbb R$, is\n$$\\texttt{tilt}\\,k\\,b\\,(u)=k(u)\\cdot e^{bu},$$\nwith the real exponential cast to $\\mathbb C$. No regularity of $k$ is required in the definitions themselves; the surrounding file notes that tilting preserves $C_c^2$. Both are plain functions: `Hfn k` maps $\\mathbb C\\to\\mathbb C$ and `tilt k b` maps $\\mathbb R\\to\\mathbb C$. If $k$ has compact support, the integral in `paperFT` is over a bounded range, so `Hfn k` is defined by an honest integral at every complex $s$. The center $\\tfrac12$ makes real arguments correspond to $\\operatorname{Re}s=\\tfrac12$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Fix a test function $k:\\mathbb R\\to\\mathbb C$. Two definitions are given.\n\nThe test function on vertical lines is\n$$\\texttt{Hfn}\\,k\\,(s)=\\texttt{paperFT}\\,k\\!\\left(\\frac{s-\\tfrac12}{i}\\right),\\qquad s\\in\\mathbb C,$$\nwhere $\\texttt{paperFT}\\,k\\,(z)=\\int_{\\mathbb R}k(u)e^{izu}\\,du$. So it is $H(s)=h((s-\\tfrac12)/i)$ with $h=\\widehat k$.\n\nThe tilted test function, for $b\\in\\mathbb R$, is\n$$\\texttt{tilt}\\,k\\,b\\,(u)=k(u)\\cdot e^{bu},$$\nwith the real exponential cast to $\\mathbb C$. No regularity of $k$ is required in the definitions themselves; tilting preserves $C_c^2$. Both are plain functions: `Hfn k` maps $\\mathbb C\\to\\mathbb C$ and `tilt k b` maps $\\mathbb R\\to\\mathbb C$. If $k$ is continuous with compact support, the integral defining `Hfn k` converges at every complex $s$. The center $\\tfrac12$ makes real arguments correspond to $\\operatorname{Re}s=\\tfrac12$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "To evaluate a zeta-related contour integral along a vertical line $s=c+it$, one needs the test transform at complex arguments. Away from the critical line, $\\widehat k$ is evaluated at $t-ib$ with $b=c-\\tfrac12$, a point off the real axis.\n\n**`Hfn`** $k$ packages this: $H(s)=\\widehat k((s-\\tfrac12)/i)$, the transform recentred so that the critical line $\\operatorname{Re}s=\\tfrac12$ corresponds to real arguments.\n\nThe trick is that a complex shift of the argument equals a real argument of a modified function. Multiplying $k$ by an exponential gives **`tilt`** $k\\,b$, $u\\mapsto k(u)e^{bu}$, and, as the file notes, $\\widehat k(t-ib)=\\widehat{k_b}(t)$ for $k_b$ the tilt. Thus the line integral of $H$ becomes an ordinary Fourier inversion of the tilted function, with no contour shift needed on the prime side.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Let $k:\\mathbb R\\to\\mathbb C$ be a test function with transform $\\widehat k(z)=\\int_{\\mathbb R}k(u)e^{izu}\\,du$. To evaluate a zeta-related contour integral along a vertical line $s=c+it$, one needs $\\widehat k$ at complex arguments. Away from the critical line, $\\widehat k$ is evaluated at $t-ib$ with $b=c-\\tfrac12$, a point off the real axis.\n\n**`Hfn`** $k$ packages this: $H(s)=\\widehat k((s-\\tfrac12)/i)$, the transform recentred so that the critical line $\\operatorname{Re}s=\\tfrac12$ corresponds to real arguments.\n\nThe trick is that a complex shift of the argument equals a real argument of a modified function. Multiplying $k$ by an exponential gives **`tilt`** $k\\,b$, $u\\mapsto k(u)e^{bu}$, and $\\widehat k(t-ib)=\\widehat{k_b}(t)$ for $k_b$ the tilt. Thus the line integral of $H$ becomes an ordinary Fourier inversion of the tilted function, with no contour shift needed.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "In the contour proof of the explicit formula, $H(s)$ is integrated against $\\zeta'/\\zeta$ along vertical lines. Theorems such as `Hfn_mirror` (relating $H_k(1-c-it)$ to $H_{k(-\\cdot)}(c+it)$), `differentiable_paperFT` (analyticity of $H$) and `EF_lit_zeta` consume **`Hfn`**, which is defined as\n$$H(s)=\\texttt{paperFT}\\,k\\,((s-\\tfrac12)/i).$$\n\nFor the prime side on a line $\\operatorname{Re}s=c>1$ the file's device is to write $H(c+it)$ as the transform at the real point $t$ of a modified function. That function is **`tilt`** $k\\,b$, with $b=c-\\tfrac12$:\n$$k_b(u)=k(u)\\,e^{bu}.$$\nFourier inversion of $k_b$ then evaluates the line integral against $n^{-c-it}$ without shifting contours; this is stated in the file's header comment.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Let $k$ be a bump supported in $[-1,1]$ and take $c=\\tfrac32$, so $b=c-\\tfrac12=1$. A point on the line is $s=\\tfrac32+it$.\n\nThen $(s-\\tfrac12)/i=(1+it)/i=t-i$. So **`Hfn`** $k\\,(s)=\\widehat k(t-i)=\\int k(u)e^{i(t-i)u}du=\\int k(u)e^{u}e^{itu}du$.\n\nThe factor $e^{u}$ is exactly the tilt: with $b=1$, **`tilt`** $k\\,1\\,(u)=k(u)e^{u}$, so $\\texttt{Hfn}\\,k\\,(\\tfrac32+it)=\\widehat{k_1}(t)$, the transform of the tilted function at the real argument $t$. In general, for $s=c+it$ and $b=c-\\tfrac12$,\n$$\\texttt{Hfn}\\,k\\,(s)=\\texttt{paperFT}\\,(\\texttt{tilt}\\,k\\,b)\\,(t),\\qquad \\texttt{tilt}\\,k\\,b\\,(u)=k(u)e^{bu}.$$\nThis is the identity the file's header comment records. Check at $b=0$: the tilt is $k$ itself and $s=\\tfrac12+it$ gives $\\widehat k(t)$, the ordinary transform at a real point. For $b\\ne0$ the exponential weight $e^{bu}$ stays bounded on the support of $k$, so the tilted function remains smooth and compactly supported.",
-   "check": "ok",
-   "issue": ""
-  }
- ],
- "ConnesRZ_weil_defs": [
-  {
-   "angle": "formal",
-   "text": "For a test function $g:\\mathbb R\\to\\mathbb C$ (`IsTest`: $C^\\infty$ with compact support), the **Mellin-type transform** `mellinHat` is $\\hat g(z)=\\int_{\\mathbb R} g(t)\\,e^{(z-1/2)t}\\,dt$. The **Weil distribution** `weilDistribution` is the complex number\n$$W(g)=\\hat g(0)+\\hat g(1)-\\sum_{n\\ge 2}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(g(\\log n)+g(-\\log n)\\bigr)+\\frac1{2\\pi}\\int_{\\mathbb R}\\hat g(\\tfrac12+ir)\\bigl(\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi\\bigr)dr,$$\nwith $\\psi=\\Gamma'/\\Gamma$ (`logDeriv Complex.Gamma`), the sum being `primeSum` (a `tsum` over $n:\\mathbb N$) and the integral part `archTerm`. The **zero sum** `zeroSum` is $\\sum_\\rho m_\\rho\\hat g(\\rho)$ over the subtype `IsCriticalZero` ($\\zeta(s)=0$, $0<\\operatorname{Re}s<1$), with $m_\\rho$ = `zeroMult` = `analyticOrderNatAt riemannZeta`, a natural number. All integrals and `tsum`s are Lean's totalized ones, so they return $0$ when not integrable or summable. `starInv` ($g^*(t)=\\overline{g(-t)}$) and `conv` (convolution on $\\mathbb R$) are also defined.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "intuition",
-   "text": "Write positive reals as $u=e^t$, so functions on the multiplicative group $\\mathbb R_{>0}$ become functions $g(t)$ on the line. Then $\\hat g(z)$ is a Mellin transform: it pairs $g$ with the character $u^{z-1/2}$. On the critical line $z=\\tfrac12+ir$ it is just the Fourier transform $\\int g(t)e^{irt}\\,dt$.\n\nTwo descriptions of one quantity are in play. On the spectral side, $g$ is probed at every nontrivial zero $\\rho$ of $\\zeta$, each weighted by its multiplicity: `zeroSum`. On the arithmetic side, $g$ is probed at logarithms of prime powers (`primeSum`, weights $\\Lambda(n)/\\sqrt n$, symmetric in $\\pm\\log n$), at the two poles $z=0,1$ of the completed zeta function, and along the critical line against the Gamma-factor term `archTerm`. Combining these four pieces as $\\hat g(0)+\\hat g(1)-\\text{primes}+\\text{arch}$ gives `weilDistribution`.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "role",
-   "text": "The proof needs one identity relating zeros of $\\zeta$ to primes, and these definitions are its two sides. `ConnesRZ.explicit_formula` states that for every `IsTest` function the family $\\rho\\mapsto m_\\rho\\hat g(\\rho)$ over `IsCriticalZero` points has `HasSum` equal to `weilDistribution g`; the other consumers use the same two objects: `actual_zero_reciprocal_square_summable` bounds $m_\\rho/(1+|\\gamma_\\rho|^2)$ over the same index set, and the `MasulloRH` theorems compare `weilDistribution` of a pulled-back test $u\\mapsto\\varphi(e^u)$ with a spectral sum or a geometric expression. So `IsCriticalZero` fixes the index set, `zeroMult` the weights, `mellinHat` the evaluation at zeros, and `weilDistribution` the target. Concretely, $W(g)$ is built from $\\hat g(0)$, $\\hat g(1)$, the prime-power sum (`primeSum`) and the Gamma integral (`archTerm`), all with Lean's totalized conventions.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $g$ to be a smooth bump supported in $[-1,1]$. Then $g(\\pm\\log n)=0$ once $\\log n>1$, so `primeSum` only sees $n=2$ (and $n=1$, which has $\\Lambda(1)=0$); the prime term reduces to $\\Lambda(2)2^{-1/2}(g(\\log2)+g(-\\log2))$, and $n=0$ also contributes $0$ since $\\Lambda(0)=0$. The transform $\\hat g(z)=\\int_{-1}^{1}g(t)e^{(z-1/2)t}dt$ is an entire function of $z$. At $z=\\tfrac12+ir$ it equals $\\int g(t)e^{irt}\\,dt$, which is how `archTerm` uses it against $\\operatorname{Re}\\psi(\\tfrac14+\\tfrac{ir}2)-\\log\\pi$. In general, `weilDistribution g` is $\\hat g(0)+\\hat g(1)-\\texttt{primeSum}\\,g+\\texttt{archTerm}\\,g$ for any smooth compactly supported $g$, and `zeroSum g` is $\\sum_\\rho m_\\rho\\hat g(\\rho)$ over zeros with $0<\\operatorname{Re}\\rho<1$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $k:\\mathbb R\\to\\mathbb C$ be a compactly supported continuous function.\n\n- The **vertical-line transform** of $k$ is its two-sided Laplace transform, centered at $\\frac12$:\n$$H(s)=\\int_{\\mathbb R}k(u)\\,e^{(s-1/2)u}\\,du,\\qquad s\\in\\mathbb C .$$\n- For real $b$, the **tilted function** is $k_b(u)=e^{bu}k(u)$.\n\nThe two are linked. On the vertical line $\\operatorname{Re}s=\\frac12+b$, the function $H$ is the Fourier transform of $k_b$: $H(\\tfrac12+b+it)=\\int k_b(u)e^{itu}\\,du$ for real $t$.",
+   "check": "ok"
   }
  ],
  "Zeta23_LinAlg_HermitianPosPart": [
   {
    "angle": "formal",
-   "text": "Work over an `RCLike` field $\\mathbb K$ ($\\mathbb R$ or $\\mathbb C$) and a finite index type $n$. For a Hermitian matrix $A$ (hypothesis `hA : A.IsHermitian`) with Mathlib's spectral decomposition $A=U\\,\\mathrm{diag}(\\lambda)\\,U^H$, where $U$ = `hA.eigenvectorUnitary` and $\\lambda$ = `hA.eigenvalues` (real), define for $f:\\mathbb R\\to\\mathbb R$\n$$\\texttt{specMap}\\,hA\\,f := U\\,\\mathrm{diag}\\bigl(f(\\lambda_i)\\bigr)\\,U^H,$$\nthe conjugation of the diagonal matrix by $U$, with the real values cast into $\\mathbb K$. Then **`hermPosPart`** $A_+:=\\texttt{specMap}\\,hA\\,(\\cdot)^+$ and **`hermNegPart`** $A_-:=\\texttt{specMap}\\,hA\\,(\\cdot)^-$, where $x^+=\\max(x,0)$ and $x^-=\\max(-x,0)$. Both are matrices of the same size as $A$. The Lean source records, as properties, that $A=A_+-A_-$, both parts are positive semidefinite, $A_+A_-=0$, and $\\operatorname{rank}A_+$ equals the number of positive eigenvalues.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Work over an `RCLike` field $\\mathbb K$ ($\\mathbb R$ or $\\mathbb C$) and a finite index type $n$. For a Hermitian matrix $A$ (hypothesis `hA : A.IsHermitian`) with spectral decomposition $A=U\\,\\mathrm{diag}(\\lambda)\\,U^H$, where $U$ = `hA.eigenvectorUnitary` and $\\lambda$ = `hA.eigenvalues` (real), define for $f:\\mathbb R\\to\\mathbb R$\n$$\\texttt{specMap}\\,hA\\,f := U\\,\\mathrm{diag}\\bigl(f(\\lambda_i)\\bigr)\\,U^H,$$\nthe conjugation of the diagonal matrix by $U$, with the real values cast into $\\mathbb K$. Then **`hermPosPart`** $A_+:=\\texttt{specMap}\\,hA\\,(\\cdot)^+$ and **`hermNegPart`** $A_-:=\\texttt{specMap}\\,hA\\,(\\cdot)^-$, where $x^+=\\max(x,0)$ and $x^-=\\max(-x,0)$. Both are matrices of the same size as $A$. They satisfy the following: $A=A_+-A_-$, both parts are positive semidefinite, $A_+A_-=0$, and $\\operatorname{rank}A_+$ equals the number of positive eigenvalues.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
+   "author": "Claude Sonnet",
    "text": "A Hermitian matrix is a list of real stretching factors along orthogonal directions. Some directions are stretched upward ($\\lambda>0$), some downward ($\\lambda<0$), some killed. The natural way to split $A$ is to keep the upward directions in one matrix and the downward ones in another, so that $A$ is a positive piece minus a positive piece with the two living on orthogonal subspaces.\n\nThat is what the definitions do. `specMap hA f` rebuilds the matrix after replacing each eigenvalue $\\lambda_i$ by $f(\\lambda_i)$ while keeping the eigenvectors: spectral functional calculus. Choosing $f(x)=\\max(x,0)$ gives the positive part **`hermPosPart`** $A_+$, which zeroes every non-positive direction; choosing $f(x)=\\max(-x,0)$ gives **`hermNegPart`** $A_-$, the size of the downward directions. Thus $A=A_+-A_-$, and counting positive eigenvalues is the same as taking the rank of $A_+$.",
-   "check": "ok",
-   "issue": ""
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof's linear-algebra part (the rank, trace and counting inequalities, per the file header) needs to split a Hermitian matrix into positive and negative pieces and track which eigenvalue goes where. The theorems that consume it include the assembly of the decomposition $\\hat A=P+Q$ and the counting inequalities of §4. The file notes that this explicit spectral construction, rather than an abstract functional-calculus object, is chosen because the eigenvalue bookkeeping stays visible, which the rank–trace argument needs. So the definition supplies: `specMap` (apply a real function to the spectrum), `hermPosPart` ($A_+$, eigenvalues $\\max(\\lambda,0)$) and `hermNegPart` ($A_-$, eigenvalues $\\max(-\\lambda,0)$), with $A=A_+-A_-$ and $\\operatorname{rank}A_+=n_+(A)$ recorded in the source.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $A=\\mathrm{diag}(3,-2,0)$ over $\\mathbb R$. It is already Hermitian, so the eigenvalues are $3,-2,0$ in some order and $U$ is a permutation matrix. Then $A_+=\\mathrm{diag}(3,0,0)$ because $\\max(3,0)=3$, $\\max(-2,0)=0$, $\\max(0,0)=0$, and $A_-=\\mathrm{diag}(0,2,0)$ because $\\max(-3,0)=0$, $\\max(2,0)=2$. Indeed $A_+-A_-=A$, $A_+A_-=0$, and $\\operatorname{rank}A_+=1$, the number of positive eigenvalues.\n\nFor a general Hermitian $A=U\\,\\mathrm{diag}(\\lambda)\\,U^H$, the same recipe is applied in the eigenbasis: `hermPosPart` is $U\\,\\mathrm{diag}(\\lambda^+)\\,U^H$ and `hermNegPart` is $U\\,\\mathrm{diag}(\\lambda^-)\\,U^H$, both built from `specMap`, the real values $\\lambda_i^\\pm$ being cast into the scalar field $\\mathbb K$. Nothing else changes: the same unitary $U$ is used for $A$, $A_+$ and $A_-$, which is why they commute.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $A$ be a Hermitian matrix. There is exactly one way to write\n$$A=A_+-A_-$$\nwith $A_+$ and $A_-$ positive semidefinite and $A_+A_-=0$. The matrices $A_+$ and $A_-$ are the **positive part** and **negative part** of $A$. They can also be computed from the absolute value $|A|=(A^2)^{1/2}$, as\n$$A_+=\\tfrac12(|A|+A),\\qquad A_-=\\tfrac12(|A|-A).$$\n\nMore generally, a real function $f$ can be applied to $A$: take any polynomial $q$ that agrees with $f$ at every eigenvalue of $A$, and set $f(A)=q(A)$. The result does not depend on the choice of $q$. The positive and negative parts are the cases $f(x)=\\max(x,0)$ and $f(x)=\\max(-x,0)$.",
+   "check": "ok"
   }
  ],
  "Zeta23_Tail_Basic": [
   {
    "angle": "formal",
-   "text": "In the namespace `Zeta23.Tail`, four objects are defined. For reals $T,\\gamma$, `distI` is $\\mathrm{dist}(\\gamma,[T,2T])=\\max(0,\\max(T-\\gamma,\\gamma-2T))$, so it is $0$ on $[T,2T]$. `InTail T γ` is the proposition\n$$\\gamma\\le T-\\sqrt T\\ \\ \\text{or}\\ \\ 2T+\\sqrt T<\\gamma,$$\ni.e. $\\gamma\\notin(T-\\sqrt T,\\,2T+\\sqrt T]$; it includes every $\\gamma\\le0$. `T₀` is the constant $300$. Finally **`LocalCount`** $\\gamma\\,m\\,A_0$, for a family of ordinates $\\gamma:\\iota\\to\\mathbb R$ and multiplicities $m:\\iota\\to\\mathbb N$, is a structure with two fields: `one_le` ($1\\le A_0$) and `window`: for every real $t$ and every **finite** $s\\subseteq\\iota$ with $t<\\gamma_\\rho\\le t+1$ for all $\\rho\\in s$,\n$$\\sum_{\\rho\\in s} m_\\rho\\le A_0\\log(|t|+3).$$\nFinite sub-families are used so that no summability is assumed.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Four objects are defined. For reals $T,\\gamma$, `distI` is $\\max(0,\\max(T-\\gamma,\\gamma-2T))$. For $T\\ge0$ this is the distance from $\\gamma$ to $[T,2T]$. `InTail T γ` is the proposition\n$$\\gamma\\le T-\\sqrt T\\ \\ \\text{or}\\ \\ 2T+\\sqrt T<\\gamma,$$\ni.e. $\\gamma\\notin(T-\\sqrt T,\\,2T+\\sqrt T]$; for $T\\ge1$ it includes every $\\gamma\\le0$. `T₀` is the constant $300$. Finally **`LocalCount`** $\\gamma\\,m\\,A_0$, for a family of ordinates $\\gamma:\\iota\\to\\mathbb R$ and multiplicities $m:\\iota\\to\\mathbb N$, is a structure with two fields: `one_le` ($1\\le A_0$) and `window`: for every real $t$ and every **finite** $s\\subseteq\\iota$ with $t<\\gamma_\\rho\\le t+1$ for all $\\rho\\in s$,\n$$\\sum_{\\rho\\in s} m_\\rho\\le A_0\\log(|t|+3).$$\nFinite sub-families are used so that no summability is assumed.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "Picture the ordinates $\\gamma$ of the zeros as points on a line, each carrying a multiplicity. The tail estimates single out a window $I=[T,2T]$, thicken it by $\\sqrt T$ on each side, and ask how much of a sum comes from points outside the thickened window; `distI` measures how far a point is from $I$, and `InTail` says the point is outside the thickened window (including all non-positive ordinates).\n\nTo control such far-away contributions one needs to know the zeros cannot pile up: any unit interval $(t,t+1]$ carries total multiplicity at most $A_0\\log(|t|+3)$. **`LocalCount`** is exactly that statement, for an abstract family, written for finite subfamilies so no convergence is presupposed. The constant `T₀` $=300$ is a fixed explicit cutoff standing in for \"$T$ large\".",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Picture the ordinates (imaginary parts) $\\gamma$ of the zeros of a function such as the Riemann zeta function as points on a line, each carrying a multiplicity. Single out a window $I=[T,2T]$, thicken it by $\\sqrt T$ on each side, and ask how much of a sum comes from points outside the thickened window; `distI` measures how far a point is from $I$, and `InTail` says the point is outside the thickened window (for $T\\ge1$ this includes all non-positive ordinates).\n\nTo control such far-away contributions one needs to know the zeros cannot pile up: any unit interval $(t,t+1]$ carries total multiplicity at most $A_0\\log(|t|+3)$, where $A_0\\ge1$ is a constant. **`LocalCount`** is exactly that statement, with $A_0\\ge1$ included, for an abstract family, written for finite subfamilies so no convergence is presupposed. The constant `T₀` $=300$ is a fixed explicit cutoff standing in for \"$T$ large\".",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The tail bounds of Theorem A's proof need two inputs: a way to say which zeros are far from the window, and a bound on how many zeros can lie in a unit ordinate window. `InTail` and `distI` supply the first, `T₀` is the explicit threshold for \"$T$ large\", and **`LocalCount`** supplies the second. Its `window` field says any finite set of indices with ordinates in $(t,t+1]$ has total multiplicity at most $A_0\\log(|t|+3)$. The source says `LocalCount` is instantiated from a zero configuration by `LocalCount.ofWindowCount`, and that these definitions feed the files `Tail/Grid.lean`, `Tail/Count.lean` and `Tail.lean`; theorems such as `Zeta23.Tail.NII_le`, `TailHyp.partial_sum_le` and `zero_sum_inv_sq_gen` consume it. Stating it for finite sub-families keeps the hypothesis weak.",
-   "check": "mismatch",
-   "issue": "Claims the source says LocalCount feeds Tail/Grid.lean, Tail/Count.lean and names theorems (NII_le, partial_sum_le, zero_sum_inv_sq_gen), but the file mentions only LocalCount.ofWindowCount and Tail.lean."
-  },
-  {
-   "angle": "example",
-   "text": "Take $T=400$. Then $\\sqrt T=20$, so the thickened window is $(380,\\,820]$ and `InTail 400 γ` holds exactly when $\\gamma\\le380$ or $\\gamma>820$. For $\\gamma=300$, `distI 400 300` $=\\max(0,\\max(100,-500))=100$; for $\\gamma=500$ it is $0$; for $\\gamma=900$ it is $100$. Note that `InTail` does not equal \"`distI` $>0$\": $\\gamma=390$ has `distI` $=10$ but is not in the tail.\n\nFor `LocalCount`, take $t=0$ and ordinates $\\gamma_\\rho$: the finite subfamilies $s$ with all $\\gamma_\\rho\\in(0,1]$ must satisfy $\\sum_{s}m_\\rho\\le A_0\\log 3$. In general, one asks this for every $t$, with bound $A_0\\log(|t|+3)$ and $A_0\\ge1$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $T\\ge0$, $I=[T,2T]$, and let $(\\gamma_\\rho)$ be a family of real numbers with multiplicities $m_\\rho\\in\\mathbb N$.\n\n- **Distance to the window.** $D(\\gamma)=\\min_{x\\in I}|\\gamma-x|$.\n- **Tail.** A number $\\gamma$ is in the tail if it lies outside $(T-\\sqrt T,\\,2T+\\sqrt T]$. So every $\\gamma$ with $D(\\gamma)>\\sqrt T$ is in the tail, every $\\gamma$ with $D(\\gamma)<\\sqrt T$ is not, and of the two points at distance exactly $\\sqrt T$ only the lower one is (for $T>0$).\n- **Local count condition** with constant $A_0\\ge1$. For every real $t$, the total multiplicity in the interval $(t,t+1]$ is at most logarithmic:\n$$\\sum_{\\rho:\\ t<\\gamma_\\rho\\le t+1}m_\\rho\\;\\le\\;A_0\\log(|t|+3).$$\n\n\"Large $T$\" means $T\\ge T_0$ with the fixed value $T_0=300$.",
+   "check": "ok"
   }
  ],
  "Zeta23_RvM_LocalCount": [
   {
    "angle": "formal",
-   "text": "In `Zeta23.RvM` two objects are defined. `gfun s₀ c u z` is the rescaled function\n$$g(z):=\\zeta(s_0+c\\,z)\\cdot u,\\qquad s_0,c,u,z\\in\\mathbb C,$$\nwith `riemannZeta` evaluated at $s_0+cz$ and multiplied by the constant $u$. `NhalfR t`, for real $t$, is the real number\n$$N_{1/2}(t):=\\sum^{\\text{fin}}_{\\rho\\in\\text{window}(t,\\,t+1)\\,\\cap\\,\\{\\operatorname{Re}\\rho\\ge1/2\\}} m_\\rho,$$\na `finsum` over the points of `zetaZeroConfig.window t (t+1)` (the zeros with ordinate in $(t,t+1]$) having real part $\\ge1/2$, with `zeroMult ρ` cast to $\\mathbb R$. Being a `finsum`, it is $0$ if the index set is infinite; the source's goal is the bound $N(t,t+1]\\le A_0\\log(|t|+3)$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Two objects are defined. `gfun s₀ c u z` is the rescaled function\n$$g(z):=\\zeta(s_0+c\\,z)\\cdot u,\\qquad s_0,c,u,z\\in\\mathbb C,$$\nthat is, $\\zeta$ evaluated at $s_0+cz$ and multiplied by the constant $u$. `NhalfR t`, for real $t$, is the real number\n$$N_{1/2}(t):=\\sum^{\\text{fin}}_{\\rho\\in\\text{window}(t,\\,t+1)\\,\\cap\\,\\{\\operatorname{Re}\\rho\\ge1/2\\}} m_\\rho,$$\nwhere $\\text{window}(t,t+1)$ is the set of nontrivial zeros $\\rho$ of $\\zeta$ with $t<\\operatorname{Im}\\rho\\le t+1$, and $m_\\rho$ is the multiplicity of $\\rho$ as a zero of $\\zeta$. The superscript means that the sum would be read as $0$ if it had infinitely many nonzero terms; here there are only finitely many.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "To count zeros of $\\zeta$ in a short vertical window, a Jensen-type disc count is available for functions of a disc variable. So the plan is to make a disc: pick a center $s_0$ to the right of the critical strip, rescale by $c$, and normalize by the constant $u$ so that $g(0)$ is controlled. That is `gfun`: it transports $\\zeta$ to a disc picture where the big disc avoids the pole and stays where growth bounds hold. The zeros in the window that lie on or right of the critical line land in a small disc.\n\n`NhalfR t` is the quantity to be counted: zeros with $\\operatorname{Re}\\rho\\ge\\tfrac12$ and ordinate in $(t,t+1]$, with multiplicity. Counting only those and doubling, via the symmetry $\\rho\\mapsto1-\\bar\\rho$, gives the full window count, so no estimate for $\\zeta$ far left of the strip is ever needed.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "To count zeros of $\\zeta$ in a short vertical window, a Jensen-type disc count is available for functions of a disc variable. So the plan is to make a disc: pick a center $s_0$ to the right of the critical strip, rescale by $c$, and normalize by the constant $u$ so that $g(0)$ is controlled. That is `gfun`, the function $g(z)=\\zeta(s_0+cz)\\,u$, defined for any complex $s_0,c,u$. With a suitable choice of $s_0$ and $c$, a disc around $0$ in the variable $z$ corresponds to a disc around $s_0$ that avoids the pole of $\\zeta$ at $1$ and contains the zeros to be counted.\n\n`NhalfR t` is the quantity to be counted: zeros with $\\operatorname{Re}\\rho\\ge\\tfrac12$ and ordinate in $(t,t+1]$, with multiplicity. By the symmetry $\\rho\\mapsto1-\\bar\\rho$, twice this number is an upper bound for the count of all zeros in the strip with ordinate in $(t,t+1]$; it can be larger, because zeros on the line $\\operatorname{Re}\\rho=\\frac12$ are counted twice.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs a bound on how many zeros of $\\zeta$ lie in each unit ordinate window, $N(t,t+1]\\le A_0\\log(|t|+3)$; the tail estimates and the zero-sum summability of the explicit formula consume it (the source names the tail bound and the explicit-formula summability). This module proves it for `zetaZeroConfig` in a route that never evaluates $\\zeta$ left of $\\sigma\\approx0.19$. The two definitions are the working parts of that route. `NhalfR t` isolates the half-window with $\\operatorname{Re}\\rho\\ge\\tfrac12$, which is then doubled using the reflection symmetry. `gfun s₀ c u` rescales $\\zeta$ into $g(z)=\\zeta(s_0+cz)\\,u$ so a Jensen-type disc zero count (the ported `ZerosBound`) applies to it, giving the bound on `NhalfR`.",
-   "check": "mismatch",
-   "issue": "Claims the source names the tail bound and explicit-formula summability as consumers, but the file header names no consumers."
-  },
-  {
-   "angle": "example",
-   "text": "Fix $t=100$. The window is $(100,101]$ and `NhalfR 100` adds up the multiplicities of those zeros $\\rho$ with $100<\\operatorname{Im}\\rho\\le101$ and $\\operatorname{Re}\\rho\\ge\\tfrac12$. A simple zero at $\\tfrac12+100.5\\,i$ contributes $1$. A hypothetical zero at $\\tfrac14+100.5\\,i$ would be excluded by the condition $\\operatorname{Re}\\rho\\ge\\tfrac12$, but its reflection $1-\\bar\\rho=\\tfrac34+100.5\\,i$ has the same ordinate and is counted; this is why doubling the half-count covers the whole window.\n\nFor the rescaling, take $s_0=2+(t+\\tfrac12)i$ with $t=100$, a point inside the half-plane of convergence at the window's height. Then `gfun s₀ c u z` is $\\zeta(s_0+cz)\\,u$: the disc $|z|<r$ in the $z$-plane corresponds to a disc of radius about $|c|r$ around $s_0$ in the $s$-plane.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "For real $t$, let $N(t)$ be the number of zeros of $\\zeta$ in the critical strip with height in $(t,t+1]$, counted with multiplicity, and let $N_0(t)$ be the number of those on the line $\\operatorname{Re}s=\\frac12$. The **right-half count** is\n$$N_{1/2}(t)=\\tfrac12\\bigl(N(t)+N_0(t)\\bigr).$$\nThis counts, with multiplicity, exactly the zeros with $\\operatorname{Re}\\rho\\ge\\frac12$: the zeros off the line come in pairs $\\rho,\\,1-\\bar\\rho$ of equal multiplicity and height, with one member on each side.\n\nThe **rescaled zeta function** with center $s_0$, scale $c$ and constant $u$ (all complex) is $g(z)=u\\,\\zeta(s_0+cz)$. For $c\\ne0$ and $u\\ne0$, its zeros are the points $(\\rho-s_0)/c$ with $\\rho$ a zero of $\\zeta$, so $g$ shows the zeros of $\\zeta$ near $s_0$ as zeros near $0$.",
+   "check": "ok"
   }
  ],
  "Zeta23_GammaFacts_Series": [
   {
    "angle": "formal",
-   "text": "For $n\\in\\mathbb N$ and $z\\in\\mathbb C$, **`wTerm`** is\n$$\\mathrm{wTerm}(n,z):=\\Bigl(1+\\frac{z}{n+1}\\Bigr)e^{-z/(n+1)}-1,$$\nso that $1+\\mathrm{wTerm}(n,z)=(1+\\tfrac{z}{n+1})e^{-z/(n+1)}$: the $n$th Weierstrass elementary factor of genus one, with zero at $z=-(n+1)$ (index shifted by one). It is a plain total function $\\mathbb N\\to\\mathbb C\\to\\mathbb C$ in the namespace `Zeta23.DigammaSeries`, with no hypotheses, so it is defined at every $z$ including the poles of $\\Gamma$ at nonpositive integers. The file header records the intended use: a bound $\\|\\mathrm{wTerm}(n,z)\\|\\le3(\\|z\\|/(n+1))^2$ for $n+1\\ge\\|z\\|$ (M-test input), the Weierstrass product $\\Gamma(z)^{-1}=z\\,e^{\\gamma z}\\prod_n(1+\\mathrm{wTerm}(n,z))$, and, by logarithmic differentiation, the series $\\psi(z)=-\\gamma-\\tfrac1z+\\sum_{n\\ge0}\\bigl(\\tfrac1{n+1}-\\tfrac1{z+n+1}\\bigr)$.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "For $n\\in\\mathbb N$ and $z\\in\\mathbb C$, **`wTerm`** is\n$$\\mathrm{wTerm}(n,z):=\\Bigl(1+\\frac{z}{n+1}\\Bigr)e^{-z/(n+1)}-1,$$\nso that $1+\\mathrm{wTerm}(n,z)=(1+\\tfrac{z}{n+1})e^{-z/(n+1)}$: the $n$th Weierstrass elementary factor of genus one, with zero at $z=-(n+1)$ (index shifted by one). It is a plain total function $\\mathbb N\\to\\mathbb C\\to\\mathbb C$ with no hypotheses, so it is defined at every $z$ including the poles of $\\Gamma$ at nonpositive integers. It is useful because of a bound $\\|\\mathrm{wTerm}(n,z)\\|\\le3(\\|z\\|/(n+1))^2$ for $n+1\\ge\\|z\\|$, the Weierstrass product $\\Gamma(z)^{-1}=z\\,e^{\\gamma z}\\prod_n(1+\\mathrm{wTerm}(n,z))$, and, by logarithmic differentiation, the series $\\psi(z)=-\\gamma-\\tfrac1z+\\sum_{n\\ge0}\\bigl(\\tfrac1{n+1}-\\tfrac1{z+n+1}\\bigr)$ for $z\\ne0,-1,-2,\\dots$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
+   "author": "Claude Sonnet",
    "text": "$1/\\Gamma$ is an entire function whose zeros are exactly $0,-1,-2,\\dots$, so it should factor as a product of one linear factor per zero. A bare product $\\prod(1+z/(n+1))$ diverges, so each factor is multiplied by $e^{-z/(n+1)}$, which fixes the first-order behaviour and makes the product converge. **`wTerm`** is that corrected factor with the leading $1$ removed: $1+\\mathrm{wTerm}(n,z)=(1+\\tfrac z{n+1})e^{-z/(n+1)}$.\n\nThe subtraction of $1$ matters because convergence of $\\prod(1+a_n)$ is governed by $\\sum\\|a_n\\|$. Expanding, $(1+w)e^{-w}=1+O(w^2)$ for $w=z/(n+1)$, so $\\mathrm{wTerm}(n,z)$ is of size $\\|z\\|^2/(n+1)^2$, summable in $n$. Taking the logarithmic derivative of the resulting product then yields the digamma partial-fraction series.",
-   "check": "ok",
-   "issue": ""
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs facts about $\\Gamma'/\\Gamma$ (the digamma function $\\psi$) that Mathlib lacked, the H-Γ fields, feeding the prime side of Theorem A through a vertical-line Stirling estimate. The route (from the file header) is: bound $\\mathrm{wTerm}$ to get the M-test; prove a finite identity for the inverse of `GammaSeq`; pass to the limit to get the Weierstrass product for $1/\\Gamma$; apply `Complex.logDeriv_tprod_eq_tsum` to obtain `digamma_series`. So the single definition **`wTerm`** is the term of that product: each step consumes $1+\\mathrm{wTerm}(n,z)$ as the factor, and the final series for $\\psi(z)$ (valid off $\\mathbb Z_{\\le0}$) is what the later Stirling estimate uses.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $n=0$ and $z=1$. Then $\\mathrm{wTerm}(0,1)=(1+1)e^{-1}-1=2/e-1\\approx-0.264$. For $n=1$, $z=1$: $(1+\\tfrac12)e^{-1/2}-1\\approx0.9098-1=-0.090$. These are small and shrink like $1/(n+1)^2$, matching the bound $3(\\|z\\|/(n+1))^2$ (the bound gives $3$ at $n=0$ and $3/4$ at $n=1$, well above the actual sizes).\n\nAt $z=-(n+1)$ the factor is $(1+\\tfrac z{n+1})=0$, so $1+\\mathrm{wTerm}(n,-(n+1))=0$ and $\\mathrm{wTerm}(n,-(n+1))=-1$: the zero of $1/\\Gamma$ at $-(n+1)$. In general $\\mathrm{wTerm}(n,z)=(1+\\tfrac z{n+1})e^{-z/(n+1)}-1$ for all $n\\in\\mathbb N$, $z\\in\\mathbb C$, and the infinite product of the factors $1+\\mathrm{wTerm}(n,z)$ is what the file assembles into the Weierstrass product for $1/\\Gamma$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "For $n\\in\\mathbb N$ and $z\\in\\mathbb C$, put $w=z/(n+1)$. The **offset Weierstrass factor** is\n$$a_n(z)=-\\int_0^{w}v\\,e^{-v}\\,dv ,$$\nwhere the integral is along the segment from $0$ to $w$. Carrying out the integration gives $1+a_n(z)=(1+w)e^{-w}$, the usual Weierstrass factor with its zero at $z=-(n+1)$. The integral form shows directly that $a_n(z)$ is of order $w^2$ when $w$ is small: its expansion begins $-\\frac{w^2}2+\\frac{w^3}3-\\cdots$.",
+   "check": "ok"
   }
  ],
  "Zeta23_WeilEF_ZeroSummability": [
   {
    "angle": "formal",
-   "text": "In `Zeta23.WeilEF` two items are defined. The **total weight** `totalWeight` is the real number\n$$W:=\\sum_{n\\in\\mathbb Z}\\frac{\\log(|n|+3)}{1+n^2},$$\na `tsum` over the integers (so Lean's totalized convention applies if it were not summable; it is a convergent series, with the term bound $\\log(|n|+3)/(1+n^2)\\le4|n|^{-3/2}$ for $n\\ne0$ given by `weight_le`). The **unit-window key** `key y` of an ordinate $y\\in\\mathbb R$ is the integer\n$$\\mathrm{key}(y):=\\lceil y\\rceil-1,$$\nso that $\\mathrm{key}(y)<y\\le\\mathrm{key}(y)+1$: it names the half-open unit interval $(n,n+1]$ containing $y$. Both are plain definitions in `Zeta23.WeilEF`; the generic summability theorems for any zero configuration with a local count are stated around them.",
-   "check": "mismatch",
-   "issue": "Cites a specific bound log(|n|+3)/(1+n^2) <= 4|n|^{-3/2} given by weight_le, an identifier and constant not present in this file."
+   "author": "Claude Opus",
+   "text": "Two objects are defined. For $y\\in\\mathbb R$, the **unit-window key** is the integer\n$$\\operatorname{key}(y)=\\lceil y\\rceil-1,$$\nwhich is the unique integer $n$ with $n<y\\le n+1$. The **total weight** is the real number\n$$W=\\sum_{n\\in\\mathbb Z}\\frac{\\log(|n|+3)}{1+n^2}.$$\nThe series has positive terms and converges, since $\\log(|n|+3)$ grows more slowly than any positive power of $|n|$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "To show that a sum over zeros converges, sort the zeros into buckets by height: bucket $n$ holds the zeros with ordinate in $(n,n+1]$. The function **`key`** does the sorting: $\\lceil y\\rceil-1$ is the unique integer $n$ with $n<y\\le n+1$, matching the half-open windows used in the zero counts.\n\nInside bucket $n$ the number of zeros is at most $A_0\\log(|n|+3)$ by the local count, and each term has size about $1/(1+n^2)$ (for the sum with weights $m_\\rho/(1+|\\gamma_\\rho|^2)$). So bucket $n$ contributes at most a constant times $\\log(|n|+3)/(1+n^2)$. Adding over all buckets gives a constant multiple of **`totalWeight`**, a fixed finite number, so the zero sum converges.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "To show that a sum over zeros converges, sort the zeros into buckets by height: bucket $n$ holds the zeros with ordinate in $(n,n+1]$. The function **`key`** does the sorting: $\\lceil y\\rceil-1$ is the unique integer $n$ with $n<y\\le n+1$.\n\nTake the sum of $m_\\rho/(1+|\\gamma_\\rho|^2)$ over the nontrivial zeros $\\rho$ of $\\zeta$, where $m_\\rho$ is the multiplicity and $\\gamma_\\rho=(\\rho-\\tfrac12)/i$. By a classical bound, bucket $n$ holds at most $A_0\\log(|n|+3)$ zeros, counted with multiplicity, for some constant $A_0$, and each contributes about $1/(1+n^2)$. So bucket $n$ contributes at most a constant times $\\log(|n|+3)/(1+n^2)$. Adding over all buckets bounds the sum by a constant multiple of **`totalWeight`**, the finite number $\\sum_{n\\in\\mathbb Z}\\frac{\\log(|n|+3)}{1+n^2}$, so the zero sum converges.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs the zero side of the Weil explicit formula to converge absolutely; `EF_zero_sum_summable_gen` states that $\\rho\\mapsto m_\\rho\\,\\widehat k(\\gamma_\\rho)$ is summable for any `ZeroConfig` with the local count $N(t,t+1)\\le A_0\\log(|t|+3)$, and `zero_sum_inv_sq_gen` states the same for $m_\\rho/(1+|\\gamma_\\rho|^2)$. These two definitions are the bookkeeping. `key` assigns each ordinate to its unit window so the local count can be applied one window at a time, and `totalWeight` is the series $\\sum_{n\\in\\mathbb Z}\\log(|n|+3)/(1+n^2)$ that dominates the bucket sums. The elementary bound `weight_le` shows the series converges, giving summability. The source says `EF_zero_sum_summable_gen` supplies the summability clause of `EF_lit_zeta` and feeds `zero_sum_limit`.",
-   "check": "mismatch",
-   "issue": "Says 'the source says' EF_zero_sum_summable_gen feeds EF_lit_zeta and zero_sum_limit, and cites weight_le, none of which appear in this file."
-  },
-  {
-   "angle": "example",
-   "text": "Take ordinates $y=0.5$, $y=1$, $y=1.2$, $y=-0.3$. Then $\\mathrm{key}(0.5)=\\lceil0.5\\rceil-1=0$, $\\mathrm{key}(1)=1-1=0$ (the right endpoint belongs to its window), $\\mathrm{key}(1.2)=2-1=1$, and $\\mathrm{key}(-0.3)=\\lceil-0.3\\rceil-1=0-1=-1$, since $-1<-0.3\\le0$.\n\nNow the weights. Bucket $n=0$ has weight $\\log3/1\\approx1.099$; $n=\\pm1$ each give $\\log4/2\\approx0.693$; $n=\\pm2$ each give $\\log5/5\\approx0.322$; and so on, decaying roughly like $\\log|n|/n^2$. The partial sum over $|n|\\le2$ is $\\approx1.099+1.386+0.644=3.13$. `totalWeight` is the sum of this series over all $n\\in\\mathbb Z$, which converges, and zeros with ordinate $\\gamma_\\rho$ go into bucket $\\mathrm{key}(\\gamma_\\rho)$, which is how the local count is applied window by window.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "- The **window key** of a real number $y$ is the greatest integer strictly less than $y$. So the numbers with key $n$ are exactly those in $(n,n+1]$; for example, both $2.5$ and $3$ have key $2$.\n- The **total weight** is the finite number\n$$W=\\log3+2\\sum_{n=1}^{\\infty}\\frac{\\log(n+3)}{1+n^2}.$$\nIt is the sum of $\\dfrac{\\log(|n|+3)}{1+n^2}$ over all integers $n$, with the terms for $n$ and $-n$ combined.",
+   "check": "ok"
   }
  ],
  "Zeta23_Tail": [
   {
    "angle": "formal",
-   "text": "The tail module is built from a few objects. The bound **`theta0`** is the real number\n$$\\theta_0(A_0,K,T)=\\frac{4A_0K^2\\log(4T)}{T}$$\nfor $A_0,K,T\\in\\mathbb R$. The vector **`uvec`** sends a complex $\\rho$ to $u_\\rho\\in\\mathbb C^{d}$, where $d$ is `P.d T`, with entries $(u_\\rho)_k=\\hat\\varphi(\\gamma_\\rho-\\tau_k)$ for $k<d$. The structure **`TailHyp`** is a `Prop` bundling $T_0\\le T$, $2\\le L$, $1\\le A_0$, $0\\le C_1$, the local count $N(t,t+1)\\le A_0\\log(|t|+3)$ for all real $t$, and a decay bound $\\|\\hat\\varphi(r-iy)\\|\\le e^{L/4}C_1/\\|r-iy\\|^2$ for $|y|\\le 1/2$ with $r-iy\\ne0$. From it come $K=e^{L/4}C_1$ and `sA`, the finite set of zeros whose ordinate lies in the window $I'$. The lemma `finite_notTail` says there are finitely many such zeros.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "The setting is a set of points $\\rho$ (called zeros) in the strip $0\\le\\operatorname{Re}\\rho\\le1$, with multiplicities $m_\\rho\\ge1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and finitely many in each bounded range of heights $\\operatorname{Im}\\rho$. $N(t_1,t_2)$ counts those with $t_1<\\operatorname{Im}\\rho\\le t_2$, with multiplicity. For a height $T$, a scale $L$ and a real even cutoff function $\\varphi$, put $\\hat\\varphi(z)=\\int\\varphi(u)e^{izu}\\,du$, $\\gamma_\\rho=(\\rho-\\frac12)/i$, $d=\\lfloor LT/2\\pi\\rfloor$, $\\tau_k=T+2\\pi k/L$, $I'=(T-\\sqrt T,2T+\\sqrt T]$ and $T_0=300$.\n\nThe bound **`theta0`** is the real number\n$$\\theta_0(A_0,K,T)=\\frac{4A_0K^2\\log(4T)}{T}$$\nfor $A_0,K,T\\in\\mathbb R$. The vector **`uvec`** sends a complex $\\rho$ to $u_\\rho\\in\\mathbb C^{d}$, with entries $(u_\\rho)_k=\\hat\\varphi(\\gamma_\\rho-\\tau_k)$ for $k<d$. The structure **`TailHyp`** is a `Prop` bundling $T_0\\le T$, $2\\le L$, $1\\le A_0$, $0\\le C_1$, the local count $N(t,t+1)\\le A_0\\log(|t|+3)$ for all real $t$, and a decay bound $\\|\\hat\\varphi(r-iy)\\|\\le e^{L/4}C_1/\\|r-iy\\|^2$ for $|y|\\le 1/2$ with $r-iy\\ne0$. From it come $K=e^{L/4}C_1$ and `sA`, the finite set of zeros whose ordinate lies in the window $I'$. There are finitely many such zeros.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "Zeros of $\\zeta$ far above or below the window of interest each contribute a small rank-one piece $u_\\rho u_\\rho^{T}$ to a matrix. These far zeros form the \"tail\". The picture is that each piece shrinks like the inverse square of the distance, because $\\hat\\varphi$ decays that fast, while the number of zeros per unit height grows only logarithmically. So the whole tail is small. This module makes that picture explicit. The vector $u_\\rho$ records how $\\rho$ looks from each grid point $\\tau_k$, namely $\\hat\\varphi(\\gamma_\\rho-\\tau_k)$. The decay hypothesis gives a pointwise bound of order $K|\\gamma-\\tau_k|^{-2}$ with $K=e^{L/4}C_1$. The resulting size of the tail is the number\n$$\\theta_0=\\frac{4A_0K^2\\log(4T)}{T},$$\nwhich is `theta0`. The bundle `TailHyp` collects the assumptions behind the picture. The finiteness lemma `finite_notTail` covers the complementary window zeros.",
-   "check": "mismatch",
-   "issue": "Says each rank-one piece u_rho u_rho^T shrinks like the inverse square of the distance, but entries of u_rho decay like distance^-2 so the pieces decay like distance^-4 (the file's own Grid bound uses |gamma-tau_k|^-4)."
+   "author": "Claude Opus",
+   "text": "Take a set of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$ and a window of heights $[T,2T]$. The question is how much the points far from the window can matter, and the answer combines two effects.\n\nFirst, each point $\\rho$ is seen only through samples of the transform $\\widehat\\varphi(z)=\\int\\varphi(u)e^{izu}\\,du$ of a fixed cutoff function $\\varphi$. With $\\gamma_\\rho=(\\rho-\\frac12)/i$, whose real part is the height of $\\rho$, and grid points $\\tau_k$ spaced along the window, the samples form the vector $u_\\rho=(\\widehat\\varphi(\\gamma_\\rho-\\tau_k))_k$. Since $|\\widehat\\varphi(z)|$ is assumed to be at most $K/|z|^2$ near the real axis, a point far from the window has a tiny vector.\n\nSecond, the points cannot pile up: any interval of heights $(t,t+1]$ holds at most $A_0\\log(|t|+3)$ of them, counted with multiplicity.\n\nThe finitely many points within about $\\sqrt T$ of the window are set aside, and the rest form the tail. The size allowed for the tail is $\\theta_0=4A_0K^2\\log(4T)/T$: the decay enters through $K^2$, the crowding through $A_0\\log(4T)$, and for fixed $K$ and $A_0$ the bound shrinks as $T$ grows.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs the tail of the zero-side matrix to be negligible, in two forms. Every eigenvalue of $\\tilde E=E/L$ must satisfy $|\\lambda_i|\\le\\theta_0$, and the trace norm of $\\hat E$ must be at most $\\theta_0/(aL)$. Downstream, `Assembly.TailInputs` consumes these two bounds, and the summability theorem for the explicit-formula zero sum uses this module's hypotheses too. The module therefore fixes the size parameter first: **`theta0`** $=4A_0K^2\\log(4T)/T$, which is $4A_0C_1^2X^{1/2}\\log(4T)/D_0^2$ with $K^2=C_1^2X^{1/2}$ and $D_0^2=T$. It then fixes the input vectors **`uvec`** $=(\\hat\\varphi(\\gamma_\\rho-\\tau_k))_{k<d}$. It finally bundles the standing assumptions as **`TailHyp`**: the unit-window zero count with constant $A_0\\ge1$, and the decay bound for $\\hat\\varphi$ with $K=e^{L/4}C_1$. The lemma `finite_notTail` makes the complementary window sum a finite one.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take a zero $\\rho$ with ordinate $\\gamma$ and a single grid point $\\tau_k$. The decay hypothesis with $y=0$ gives $|\\hat\\varphi(\\gamma-\\tau_k)|\\le K/|\\gamma-\\tau_k|^2$, where $K=e^{L/4}C_1$. A zero at distance $10$ from $\\tau_k$ therefore has an entry at most $K/100$. Squaring and summing over $k$ gives a quartic decay in the distance, which is the shape that the grid and counting sub-lemmas then sum over all tail zeros. After that bookkeeping the single constant left is $\\theta_0$. For example, with $A_0=1$, $K=1$ and $T=e^{2}$, we get $\\theta_0=4\\log(4e^{2})/e^{2}$. In general, **`uvec`** collects these entries into $u_\\rho\\in\\mathbb C^{d}$, **`theta0`** is $4A_0K^2\\log(4T)/T$, and **`TailHyp`** records the hypotheses used above. The zeros inside the window form a finite set, by `finite_notTail`.",
-   "check": "ok",
-   "issue": ""
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "We are given points $\\rho$ in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities, symmetric under $\\rho\\mapsto1-\\bar\\rho$, finitely many in each bounded range of heights $\\operatorname{Im}\\rho$, and a large height $T$. Write $\\gamma_\\rho=(\\rho-\\frac12)/i$, whose real part is the height of $\\rho$.\n\n1. **Test function.** Take a scale $L>0$ and a real, even cutoff function $\\varphi(u)=\\varrho\\bigl((L/2-|u|)/w\\bigr)$, where $\\varrho$ is a fixed profile and $w$ a fixed ramp width, and let $\\widehat\\varphi(z)=\\int\\varphi(u)e^{izu}\\,du$.\n2. **Grid.** Let $\\tau_k=T+2\\pi k/L$ for $0\\le k<d$, where $d=\\lfloor LT/2\\pi\\rfloor$. These points lie in $[T,2T]$.\n3. **Evaluation vector.** Each point $\\rho$ gives the vector $u_\\rho=\\bigl(\\widehat\\varphi(\\gamma_\\rho-\\tau_k)\\bigr)_{0\\le k<d}\\in\\mathbb C^d$.\n4. **Tail.** The points with height in $(T-\\sqrt T,\\,2T+\\sqrt T]$ form a finite set. All the others make up the tail.\n5. **Assumptions.** $T\\ge300$, $L\\ge2$, $A_0\\ge1$ and $C_1\\ge0$. For every real $t$, at most $A_0\\log(|t|+3)$ points, counted with multiplicity, have height in $(t,t+1]$. And $|\\widehat\\varphi(z)|\\le e^{L/4}C_1/|z|^2$ whenever $z\\ne0$ and $|\\operatorname{Im}z|\\le\\frac12$.\n6. **Tail bound.** With $K=e^{L/4}C_1$, set $\\theta_0=\\dfrac{4A_0K^2\\log(4T)}{T}$.",
+   "check": "ok"
   }
  ],
  "Zeta23_LinAlg_PosIndex": [
   {
    "angle": "formal",
-   "text": "Let $\\mathbb K$ be an `RCLike` field ($\\mathbb R$ or $\\mathbb C$), $n$ a finite type with decidable equality, and $A$ an $n\\times n$ matrix over $\\mathbb K$ with proof `hA` that $A$ is Hermitian. The **positive index** `posIndex hA` is the natural number\n$$n_+(A)=\\#\\{i\\in n:\\ 0<\\lambda_i(A)\\},$$\nwhere $\\lambda_i$ is Mathlib's `hA.eigenvalues`, indexed by $n$ and real-valued. The same file defines `rtrace`$(A)=\\operatorname{Re}\\operatorname{tr}A$ and `frobSq`$(A)=\\operatorname{Re}\\operatorname{tr}(A^{H}A)$, which equals $\\sum_{i,j}|A_{ij}|^2$. It also defines `eigEquiv`, an equivalence $\\mathrm{Fin}(\\#n)\\simeq n$ chosen from the equality of cardinalities. The definition of `posIndex` is just the eigenvalue count. The identification with the largest dimension of a subspace on which $x\\mapsto x^{H}Ax$ is positive definite is Sylvester's law of inertia, which the file's doc comment only cites.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Let $\\mathbb K$ be an `RCLike` field ($\\mathbb R$ or $\\mathbb C$), $n$ a finite type with decidable equality, and $A$ an $n\\times n$ matrix over $\\mathbb K$ with proof `hA` that $A$ is Hermitian. The **positive index** `posIndex hA` is the natural number\n$$n_+(A)=\\#\\{i\\in n:\\ 0<\\lambda_i(A)\\},$$\nwhere the $\\lambda_i$ are the eigenvalues of $A$, indexed by $n$ and real. Two companions are `rtrace`$(A)=\\operatorname{Re}\\operatorname{tr}A$ and `frobSq`$(A)=\\operatorname{Re}\\operatorname{tr}(A^{H}A)$, which equals $\\sum_{i,j}|A_{ij}|^2$. A third is `eigEquiv`, an equivalence $\\mathrm{Fin}(\\#n)\\simeq n$ chosen from the equality of cardinalities. The definition of `posIndex` is just the eigenvalue count. The identification with the largest dimension of a subspace on which $x\\mapsto x^{H}Ax$ is positive definite is Sylvester's law of inertia.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "A Hermitian matrix splits space into a part where it pushes vectors up, a part where it pushes them down and a part it kills. The **positive index** counts the dimensions of the first part. By Sylvester's law of inertia, this is the largest dimension of a subspace on which the quadratic form $x\\mapsto x^{H}Ax$ is positive definite. So it measures how many independent directions are strictly positive for $A$. In Lean it is simply\n$$n_+(A)=\\#\\{i:\\ \\lambda_i(A)>0\\},$$\nthe number of strictly positive eigenvalues of $A$ in Mathlib's enumeration, for $A$ Hermitian over $\\mathbb R$ or $\\mathbb C$. Zero eigenvalues are not counted. Two companions travel with it: `rtrace`, the real part of the trace, and `frobSq`, the squared Frobenius norm $\\operatorname{Re}\\operatorname{tr}(A^{H}A)$. These are the two quantities that the rank-trace inequality compares.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A Hermitian matrix splits space into a part where it pushes vectors up, a part where it pushes them down and a part it kills. The **positive index** counts the dimensions of the first part. By Sylvester's law of inertia, this is the largest dimension of a subspace on which the quadratic form $x\\mapsto x^{H}Ax$ is positive definite. So it measures how many independent directions are strictly positive for $A$. It is simply\n$$n_+(A)=\\#\\{i:\\ \\lambda_i(A)>0\\},$$\nthe number of strictly positive eigenvalues of $A$, for $A$ Hermitian over $\\mathbb R$ or $\\mathbb C$. Zero eigenvalues are not counted. Two companions travel with it: `rtrace`, the real part of the trace, and `frobSq`, the squared Frobenius norm $\\operatorname{Re}\\operatorname{tr}(A^{H}A)$.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof needs a way to turn trace information about a Hermitian matrix into a count of positive directions. That requires a precise definition of the count, so `posIndex` supplies it. Several downstream results use it, including a Weyl-type bound relating the positive index of a matrix to that of a small perturbation. The definition is the eigenvalue count $n_+(A)=\\#\\{i:\\lambda_i(A)>0\\}$ for a Hermitian $A$ over $\\mathbb R$ or $\\mathbb C$. The companion quantities are `rtrace`$(A)=\\operatorname{Re}\\operatorname{tr}A$ and `frobSq`$(A)=\\operatorname{Re}\\operatorname{tr}(A^HA)$. The rank-trace inequality of paper §3 uses them. Together they let the method pass from traces of the mollified Gram matrix to a lower bound for the number of critical-line zeros. The reindexing `eigEquiv` is a bookkeeping device that matches the two eigenvalue enumerations, one indexed by $n$ and one by $\\mathrm{Fin}(\\#n)$.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take the diagonal matrix $A=\\mathrm{diag}(3,-1,0,2)$ over $\\mathbb R$. It is Hermitian, with eigenvalues $3,-1,0,2$ in some order. Exactly two of them are strictly positive, so $n_+(A)=2$. The zero eigenvalue is not counted, and neither is the negative one. Its trace is $4$, so `rtrace`$(A)=4$. Its squared Frobenius norm is $9+1+0+4=14$, which is `frobSq`$(A)$. Now generalize. For any Hermitian $A$ over an `RCLike` field, indexed by a finite type $n$, **`posIndex`** is the number of indices $i$ with $0<\\lambda_i(A)$, where $\\lambda_i$ is Mathlib's `hA.eigenvalues`. By Sylvester's law of inertia this equals the maximal dimension of a subspace on which $x^{H}Ax>0$ for nonzero $x$. In the example that dimension is $2$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $A$ be a Hermitian matrix, real or complex. Its **positive index** $n_+(A)$ is the largest dimension of a subspace $V$ on which the form is positive definite, meaning that\n$$x^{H}Ax>0\\qquad\\text{for every nonzero }x\\in V .$$\n\nTwo other quantities can be read off the eigenvalues $\\lambda_1,\\dots,\\lambda_n$ of $A$, listed with multiplicity: the **trace** $\\sum_i\\lambda_i$, and the **squared Frobenius norm** $\\|A\\|_F^2=\\sum_i\\lambda_i^2$.",
+   "check": "ok"
   }
  ],
  "Zeta23_FromPNTPlus_Rectangle": [
   {
    "angle": "formal",
-   "text": "For corners $z,w\\in\\mathbb C$, **`RectangleBorder`** $z\\,w\\subseteq\\mathbb C$ is the union of four sets:\n$$[\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times_{\\mathbb C}\\{\\operatorname{Im}z\\}\\ \\cup\\ \\{\\operatorname{Re}z\\}\\times_{\\mathbb C}[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!]\\ \\cup\\ [\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times_{\\mathbb C}\\{\\operatorname{Im}w\\}\\ \\cup\\ \\{\\operatorname{Re}w\\}\\times_{\\mathbb C}[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!].$$\nHere $[\\![a,b]\\!]$ is the unordered interval between $a$ and $b$, so $a\\le b$ is not required. The product $A\\times_{\\mathbb C}B$ is the set of complex numbers $x+iy$ with $x\\in A$ and $y\\in B$. The four pieces are the bottom side, the left side, the top side and the right side. The result is a set, not a path or a contour integral. Because the intervals are unordered, the set is unchanged when the corners are swapped or when each is reflected. It is ported from the PrimeNumberTheoremAnd project.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "For corners $z,w\\in\\mathbb C$, **`RectangleBorder`** $z\\,w\\subseteq\\mathbb C$ is the union of four sets:\n$$[\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times_{\\mathbb C}\\{\\operatorname{Im}z\\}\\ \\cup\\ \\{\\operatorname{Re}z\\}\\times_{\\mathbb C}[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!]\\ \\cup\\ [\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times_{\\mathbb C}\\{\\operatorname{Im}w\\}\\ \\cup\\ \\{\\operatorname{Re}w\\}\\times_{\\mathbb C}[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!].$$\nHere $[\\![a,b]\\!]$ is the unordered interval between $a$ and $b$, so $a\\le b$ is not required. The product $A\\times_{\\mathbb C}B$ is the set of complex numbers $x+iy$ with $x\\in A$ and $y\\in B$. When $\\operatorname{Re}z\\le\\operatorname{Re}w$ and $\\operatorname{Im}z\\le\\operatorname{Im}w$, the four pieces are, in order, the bottom, left, top and right sides. The result is a set, not a path or a contour integral. Because the intervals are unordered, the set is unchanged when $z$ and $w$ are swapped, or replaced by the other pair of opposite corners.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
+   "author": "Claude Sonnet",
    "text": "Picture an axis-parallel rectangle in the complex plane, with opposite corners $z$ and $w$. Its border is the four line segments you would walk if you traced its outline. **`RectangleBorder`** $z\\,w$ is exactly that outline, as a subset of $\\mathbb C$. The bottom and top sides sit at heights $\\operatorname{Im}z$ and $\\operatorname{Im}w$. The left and right sides sit at $\\operatorname{Re}z$ and $\\operatorname{Re}w$. Each side runs over the unordered interval between the two coordinates. This means it does not matter which corner is lower or to the left: the same set results. The interior is not included, only the border, and the corners are the points where the sides meet. The set is what contour-integration arguments need to talk about, when they integrate a function around such a rectangle and compare with residues inside.",
-   "check": "ok",
-   "issue": ""
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The zero-counting side of the proof needs to talk about contours that are rectangles, for example when a log-derivative is integrated around a box to count zeros inside it. The proof therefore first needs a name for the rectangle's outline. **`RectangleBorder`** $z\\,w$ is that name. It is the union of the bottom, left, top and right sides determined by the corners $z,w\\in\\mathbb C$. The Lean sides are $[\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times\\{\\operatorname{Im}z\\}$, $\\{\\operatorname{Re}z\\}\\times[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!]$, $[\\![\\operatorname{Re}z,\\operatorname{Re}w]\\!]\\times\\{\\operatorname{Im}w\\}$ and $\\{\\operatorname{Re}w\\}\\times[\\![\\operatorname{Im}z,\\operatorname{Im}w]\\!]$. The unordered intervals mean no orientation convention is imposed on the corners. According to the description, it underlies `ResidueCalcOnRectangles`, `RectangleLogDeriv` and the `ZetaBounds` port.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Take $z=0$ and $w=2+i$. The border is the union of four segments. The bottom is $[0,2]$ on the real axis. The left is the vertical segment from $0$ to $i$. The top is the horizontal segment from $i$ to $2+i$. The right is the vertical segment from $2$ to $2+i$. The point $1+\\tfrac12 i$ is inside the rectangle but not on the border. Now swap the corners to $z=2+i$ and $w=0$. Since the intervals $[\\![0,2]\\!]$ and $[\\![0,1]\\!]$ are unordered, the same four segments appear, so the set is the same. In general, for any $z,w\\in\\mathbb C$, **`RectangleBorder`** $z\\,w$ is the union of the four sides at real parts $\\operatorname{Re}z,\\operatorname{Re}w$ and imaginary parts $\\operatorname{Im}z,\\operatorname{Im}w$. If the two corners share a real or imaginary part, the rectangle degenerates to a segment, and the formula still applies.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $z,w\\in\\mathbb C$, and let $R$ be the closed rectangle with sides parallel to the axes that has $z$ and $w$ as opposite corners. The **border** of $R$ is the set of points of $R$ that share a coordinate with one of these corners:\n$$\\{\\,s\\in R:\\ \\operatorname{Re}s\\in\\{\\operatorname{Re}z,\\operatorname{Re}w\\}\\ \\text{ or }\\ \\operatorname{Im}s\\in\\{\\operatorname{Im}z,\\operatorname{Im}w\\}\\,\\}.$$\nThis is the topological boundary of $R$. If $z$ and $w$ lie on a common horizontal or vertical line, $R$ is a segment or a point and the border is all of $R$.",
+   "check": "ok"
   }
  ],
  "Zeta23_Statement": [
   {
    "angle": "formal",
-   "text": "A complex number $\\rho$ is a **nontrivial zero**, `IsNontrivialZero`, when $\\zeta(\\rho)=0$ and $0<\\operatorname{Re}\\rho<1$, with $\\zeta$ Mathlib's `riemannZeta`. Its multiplicity is `zeroMult` $\\rho=\\mathrm{toNat}(\\text{analyticOrderAt }\\zeta\\ \\rho)$, so an infinite order is sent to $0$. The window is `zerosIn` $T_1T_2=\\{\\rho\\text{ nontrivial}: T_1<\\operatorname{Im}\\rho\\le T_2\\}$. On it the file defines six counts. `Ncount` is the `finsum` of `zeroMult` over the window. `Ndist` is the `ncard` of the window. `N0` and `N0star` are the same two counts restricted to $\\operatorname{Re}\\rho=1/2$. `N0simple` restricts further to $m_\\rho=1$. `Nsimple` restricts to $m_\\rho=1$ without the line condition. The structure `ZetaSeam` bundles four facts: $1\\le m_\\rho$ at every nontrivial zero, closure of zeros and of multiplicities under $\\rho\\mapsto1-\\bar\\rho$, and finiteness of each window. These let `zetaZeros` be a `ZeroConfig` with carrier exactly the nontrivial zeros.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "A complex number $\\rho$ is a **nontrivial zero**, `IsNontrivialZero`, when $\\zeta(\\rho)=0$ and $0<\\operatorname{Re}\\rho<1$. Its multiplicity is $m_\\rho=$ `zeroMult` $\\rho=\\mathrm{toNat}(\\text{analyticOrderAt }\\zeta\\ \\rho)$, so an infinite order is sent to $0$. The window is `zerosIn` $(T_1,T_2)=\\{\\rho\\text{ nontrivial}: T_1<\\operatorname{Im}\\rho\\le T_2\\}$. On it there are six counts. `Ncount` is the `finsum` of `zeroMult` over the window. `Ndist` is the `ncard` of the window. `N0` and `N0star` are the same two counts restricted to $\\operatorname{Re}\\rho=1/2$. `N0simple` restricts further to $m_\\rho=1$. `Nsimple` restricts to $m_\\rho=1$ without the line condition. The structure `ZetaSeam` bundles four facts: $1\\le m_\\rho$ at every nontrivial zero, invariance of the set of nontrivial zeros under $\\rho\\mapsto1-\\bar\\rho$, equality of the multiplicities at $\\rho$ and $1-\\bar\\rho$, and finiteness of each window. Given these facts, `zetaZeros` is the set of nontrivial zeros together with the multiplicity function `zeroMult`, regarded as an abstract zero configuration: a set of points in the strip $0\\le\\operatorname{Re}\\rho\\le1$ with multiplicities at least $1$, symmetric under $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and with finitely many points in each window $T_1<\\operatorname{Im}\\rho\\le T_2$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "The headline theorems say that a positive proportion of zeros of $\\zeta$ lie on the critical line. Before that can be said, the zeros must be counted. This file does the counting directly against Mathlib. A zero in the open critical strip is **nontrivial**, `IsNontrivialZero`. Its multiplicity `zeroMult` is the order of vanishing. Slicing by height gives windows $T_1<\\operatorname{Im}\\rho\\le T_2$, called `zerosIn`. Counting a window with multiplicity gives `Ncount`. Counting distinct points gives `Ndist`. Restricting to the line $\\operatorname{Re}\\rho=1/2$ gives `N0` and `N0star`. Restricting further to simple zeros gives `N0simple`, and counting simple zeros anywhere in the strip gives `Nsimple`. The quantity bounded by Theorem A is `N0star`. A small structure, `ZetaSeam`, records the classical facts that let all this be viewed as an abstract zero configuration, `zetaZeros`.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "To ask what share of the zeros of $\\zeta$ lie on the critical line, one must first count them. A zero in the open critical strip is **nontrivial**, `IsNontrivialZero`. Its multiplicity `zeroMult` is the order of vanishing. Slicing by height gives windows $T_1<\\operatorname{Im}\\rho\\le T_2$, called `zerosIn`. Counting a window with multiplicity gives `Ncount`. Counting distinct points gives `Ndist`. Restricting to the line $\\operatorname{Re}\\rho=1/2$ gives `N0` and `N0star`. Restricting further to simple zeros gives `N0simple`, and counting simple zeros anywhere in the strip gives `Nsimple`. A small structure, `ZetaSeam`, records the classical facts that let all this be viewed as an abstract zero configuration, `zetaZeros`.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The proof works with an abstract zero configuration, but the main theorem is about the actual $\\zeta$. This file is the bridge. It defines the actual objects that Theorems A, B and C are phrased with: nontrivial zeros, their multiplicities `zeroMult`, and the windowed counts `Ncount`, `Ndist`, `N0`, `N0star`, `N0simple` and `Nsimple`. The explicit-formula theorem `EF_lit_zeta` takes the bundle `ZetaSeam` as an hypothesis. The unit-window count `zeta_local_zero_count` is stated with `Ncount`. The bundle `ZetaSeam` supplies $1\\le m_\\rho$, the symmetry $\\rho\\mapsto1-\\bar\\rho$ with equal multiplicities, and local finiteness. From it, `zetaZeros hs` has carrier exactly $\\{\\rho:\\zeta(\\rho)=0,\\ 0<\\operatorname{Re}\\rho<1\\}$ and multiplicity exactly `zeroMult`. So results proved for an abstract configuration apply to the true zeros, and counts of `Ncount` type are literal counts for $\\zeta$.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Consider the first zero of $\\zeta$ on the critical line, near $\\rho=\\tfrac12+14.13i$. It satisfies `IsNontrivialZero`, since $\\zeta(\\rho)=0$ and $0<\\tfrac12<1$. If $\\zeta$ vanishes to order $1$ there, then `zeroMult` $\\rho=1$, so it contributes $1$ to `Ncount`, `Ndist`, `N0`, `N0star`, `N0simple` and `Nsimple` for any window $(T_1,T_2]$ containing $14.13$. Had the order been $2$, it would add $2$ to `Ncount` and `N0` but still only $1$ to `Ndist` and `N0star`, and it would not be counted in `N0simple` or `Nsimple`. A zero off the line would count in `Ncount`, `Ndist` and possibly `Nsimple`, but never in the `N0` family. In general, the window is $\\{\\rho:\\ T_1<\\operatorname{Im}\\rho\\le T_2\\}$ and each count is a sum or cardinality over it, as above.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $\\xi(s)=\\frac12s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ and $\\Xi(z)=\\xi(\\frac12+iz)$. The **nontrivial zeros** of $\\zeta$ are the points $\\rho=\\frac12+iz$ where $z$ is a zero of the entire function $\\Xi$, and the multiplicities agree. In these terms the critical line is the real axis, and the height of $\\rho$ is $\\operatorname{Re}z$.\n\nFor $T_1<T_2$, consider the zeros $z$ of $\\Xi$ with $T_1<\\operatorname{Re}z\\le T_2$. The six **counting functions** are:\n\n- $N$: all of them, with multiplicity;\n- $N_d$: all of them, each counted once;\n- $N_0$: the real ones, with multiplicity;\n- $N_0^*$: the real ones, each counted once;\n- $N_0^s$: the real ones that are simple;\n- $N^s$: all the simple ones.\n\nFour classical facts make the zeros a symmetric, locally finite set with multiplicities: each multiplicity is a finite number at least $1$, the zeros are symmetric under $z\\mapsto\\bar z$, symmetric zeros have equal multiplicity, and only finitely many satisfy $T_1<\\operatorname{Re}z\\le T_2$.",
+   "check": "ok"
   }
  ],
  "Zeta23_GammaFacts_StirlingVert": [
   {
    "angle": "formal",
-   "text": "Two remainder terms are defined. For $w\\in\\mathbb C$ and $m\\in\\mathbb R$, **`eps`** is the interval integral\n$$\\varepsilon_m(w)=\\int_m^{m+1}\\frac{(x-m)^2}{(m+w)^2\\,(x+w)}\\,dx,$$\nwith the integrand viewed in $\\mathbb C$ and $x-m$ cast from $\\mathbb R$. For $w\\in\\mathbb C$ and $n\\in\\mathbb N$, **`rho`** is\n$$\\rho_n(w)=\\frac{1}{(n+1+w)^2\\,(n+2+w)}.$$\nBoth are totalized by Lean's convention that division by zero is $0$. So `rho` gives $0$ when a factor vanishes, and `eps` is not guaranteed meaningful where $x+w$ or $m+w$ vanishes on the interval. These are bookkeeping definitions only. They carry no hypothesis on $w$. Bounds on them are proved elsewhere in the file under conditions on $w$ that are stated in the file's comments.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "Two remainder terms are defined. For $w\\in\\mathbb C$ and $m\\in\\mathbb R$, **`eps`** is the interval integral\n$$\\varepsilon_m(w)=\\int_m^{m+1}\\frac{(x-m)^2}{(m+w)^2\\,(x+w)}\\,dx,$$\nwith the integrand viewed in $\\mathbb C$ and $x-m$ cast from $\\mathbb R$. For $w\\in\\mathbb C$ and $n\\in\\mathbb N$, **`rho`** is\n$$\\rho_n(w)=\\frac{1}{(n+1+w)^2\\,(n+2+w)}.$$\nDivision by zero is read as $0$. So `rho` gives $0$ when a factor vanishes, and `eps` gives $0$ when $w$ is real and $-w\\in[m,m+1]$, since a non-integrable integral is also read as $0$.",
+   "check": "ok"
   },
   {
    "angle": "intuition",
-   "text": "To estimate the digamma function $\\psi$ on a vertical line, one compares $\\sum 1/(m+w)$ with the integral $\\int dx/(x+w)=\\log(x+w)$. On each unit interval $[m,m+1]$, expand $1/(x+w)$ to second order around $x=m$. The exact algebra reads\n$$\\frac1{x+w}=\\frac1{m+w}-\\frac{x-m}{(m+w)^2}+\\frac{(x-m)^2}{(m+w)^2(x+w)}.$$\nIntegrating, the first two terms give $\\frac1{m+w}-\\frac1{2(m+w)^2}$ and the leftover is **`eps`**, $\\varepsilon_m(w)$, the part that is too small to matter. The file's comments say it is at most $1/(3|m+w|^2|\\operatorname{Im}w|)$. A second leftover, **`rho`**, $\\rho_n=1/(z_n^2z_{n+1})$ with $z_n=n+1+w$, is the analogous second-order term in the telescoping step. Both are therefore the error terms in the picture of replacing a sum by its logarithmic integral.",
-   "check": "ok",
-   "issue": ""
+   "author": "Claude Sonnet",
+   "text": "To estimate the digamma function $\\psi$ on a vertical line, one compares $\\sum 1/(m+w)$ with the integral $\\int dx/(x+w)=\\log(x+w)$. On each unit interval $[m,m+1]$, expand $1/(x+w)$ to second order around $x=m$. The exact algebra reads\n$$\\frac1{x+w}=\\frac1{m+w}-\\frac{x-m}{(m+w)^2}+\\frac{(x-m)^2}{(m+w)^2(x+w)}.$$\nIntegrating, the first two terms give $\\frac1{m+w}-\\frac1{2(m+w)^2}$ and the leftover is **`eps`**, $\\varepsilon_m(w)$, the part that is too small to matter. It is at most $1/(3|m+w|^2|\\operatorname{Im}w|)$ when $\\operatorname{Im}w\\ne0$. A second leftover, **`rho`**, $\\rho_n=1/(z_n^2z_{n+1})$ with $z_n=n+1+w$, is the error when $1/z_n^2$ is replaced by the telescoping difference $\\frac1{z_n}-\\frac1{z_{n+1}}$. Both are therefore the error terms in the picture of replacing a sum by its logarithmic integral.",
+   "check": "ok"
   },
   {
-   "angle": "role",
-   "text": "The prime-side traces of Theorem A need Stirling-type control of the Gamma factor, in the Lean field `GammaFacts.stirling`, namely $\\mu(\\tau)=\\frac1{2\\pi}\\log\\frac{|\\tau|}{2\\pi}+O(\\tau^{-2})$ for $|\\tau|\\ge1$. That is obtained from $\\psi(w)=\\log w-\\frac1{2w}+O(1/(\\operatorname{Im}w)^2)$ on vertical lines, proved from the partial-fraction series without Euler-Maclaurin. The two remainders are the objects the proof sums and bounds. **`eps`** $\\varepsilon_m(w)=\\int_m^{m+1}\\frac{(x-m)^2}{(m+w)^2(x+w)}dx$ is what remains on the $m$-th unit interval. **`rho`** $\\rho_n(w)=1/\\big((n+1+w)^2(n+2+w)\\big)$ is the telescoping remainder. Summability of these remainders and their tail-sum bounds are what turn the exact per-interval identity into the stated Stirling bound. Neither definition carries a hypothesis on $w$; the hypotheses enter only in the lemmas that bound them.",
-   "check": "ok",
-   "issue": ""
-  },
-  {
-   "angle": "example",
-   "text": "Fix $w=i\\tau$ with $\\tau$ large, and look at the interval $m=0$. Then\n$$\\varepsilon_0(w)=\\int_0^1\\frac{x^2}{w^2(x+w)}\\,dx,$$\nwhich is small because both $w^2$ and $x+w$ are of size at least $|\\tau|$ in modulus. Its size is of order $1/|\\tau|^{3}$, consistent with the stated bound $1/(3|m+w|^2|\\operatorname{Im}w|)$. For the sequence part, take the same $w$ and $n=0$: $\\rho_0=1/\\big((1+w)^2(2+w)\\big)$. In general, for $w\\in\\mathbb C$ and $m\\in\\mathbb R$, **`eps`** is $\\int_m^{m+1}\\frac{(x-m)^2}{(m+w)^2(x+w)}dx$. For $n\\in\\mathbb N$, **`rho`** is $\\rho_n=\\frac1{(n+1+w)^2(n+2+w)}$. Where a denominator vanishes, Lean returns $0$ for `rho` by its division convention. Both definitions are plain formulas, and all estimates on them are separate lemmas proved for suitable $w$.",
-   "check": "ok",
-   "issue": ""
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $w\\in\\mathbb C$ with $\\operatorname{Im}w\\ne0$.\n\nFor real $m$, the first remainder is the error in a second-order approximation of a difference of logarithms (principal branch):\n$$\\varepsilon_m(w)=\\log(m+1+w)-\\log(m+w)-\\frac1{m+w}+\\frac1{2(m+w)^2}.$$\nAs an integral, it is $\\displaystyle\\varepsilon_m(w)=\\frac1{(m+w)^2}\\int_0^1\\frac{v^2}{m+w+v}\\,dv$.\n\nFor $n\\in\\mathbb N$, put $z=n+1+w$. The second remainder is the error in replacing $1/z^2$ by a telescoping difference:\n$$\\rho_n(w)=\\frac1{z^2}-\\Bigl(\\frac1z-\\frac1{z+1}\\Bigr)=\\frac1{z^2(z+1)}.$$",
+   "check": "ok"
   }
  ],
  "EthierKurtz_itoStepSum": [
   {
    "angle": "formal",
+   "author": "Claude Sonnet",
    "text": "Given a process $W$, a time $t\\ge 0$, a level $n\\in\\mathbb N$ and random coefficients $a_0,a_1,\\dots$ (functions of $\\omega$), `itoStepSum` is\n$$\\sum_{k=0}^{2^n-1} a_k(\\omega)\\,\\Big(W\\big(\\tfrac{(k+1)t}{2^n},\\omega\\big)-W\\big(\\tfrac{kt}{2^n},\\omega\\big)\\Big).$$\nThe partition of $[0,t]$ is uniform with $2^n$ pieces, indexed $k=0,\\dots,2^n-1$. Each coefficient $a_k$ multiplies the increment of $W$ over the $k$-th piece, so it is paired with the left endpoint $kt/2^n$ of that piece. The definition itself imposes no measurability, boundedness or Brownian property; it is just this finite sum. If $t=0$ every increment is $0$, so the sum is $0$.",
-   "origin": "Written for this definition",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
    "angle": "intuition",
-   "text": "This is the basic finite approximation to a stochastic integral $\\int_0^t H\\,dW$. Chop $[0,t]$ into $2^n$ equal pieces. On each piece, freeze the integrand at a single random value $a_k$ and multiply it by how much $W$ moved over that piece. Adding these up gives the total \"gain\" if you hold $a_k$ units of $W$ during piece $k$.\n\nPrecisely, `itoStepSum` equals $\\sum_{k=0}^{2^n-1} a_k(\\omega)\\,[W((k+1)t/2^n)-W(kt/2^n)]$. The coefficient sits at the left end of its piece (the Itô convention). The definition places no conditions on $a_k$ or $W$; conditions such as \"$a_k$ is known at the start of the piece\" are imposed elsewhere. Refining $n$ gives finer sums.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "This is the basic finite approximation to a stochastic integral $\\int_0^t H\\,dW$. Chop $[0,t]$ into $2^n$ equal pieces. On each piece, freeze the integrand at a single random value $a_k$ and multiply it by how much $W$ moved over that piece. Adding these up gives the total \"gain\" if you hold $a_k$ units of $W$ during piece $k$.\n\nPrecisely, `itoStepSum` equals $\\sum_{k=0}^{2^n-1} a_k(\\omega)\\,[W((k+1)t/2^n)-W(kt/2^n)]$. The coefficient sits at the left end of its piece (the Itô convention). The definition places no conditions on $a_k$ or $W$; conditions such as \"$a_k$ is known at the start of the piece\" are not part of it. Refining $n$ gives finer sums.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
-   "angle": "example",
-   "text": "Take $t=1$, $n=1$. Then there are $2^1=2$ pieces, $[0,\\tfrac12]$ and $[\\tfrac12,1]$, and the sum is\n$$a_0\\,(W_{1/2}-W_0)+a_1\\,(W_1-W_{1/2}).$$\nIf $a_0=2$, $a_1=-1$ on some outcome $\\omega$ with $W_0=0$, $W_{1/2}=0.3$, $W_1=0.1$, the value is $2(0.3)+(-1)(-0.2)=0.8$.\n\nIn general, for $t\\ge0$ and $n\\in\\mathbb N$, `itoStepSum` is\n$$\\sum_{k=0}^{2^n-1} a_k(\\omega)\\big(W(\\tfrac{(k+1)t}{2^n},\\omega)-W(\\tfrac{kt}{2^n},\\omega)\\big),$$\nwith each coefficient $a_k$ paired with the increment over the piece starting at $kt/2^n$. No assumptions are placed on $a_k$ or $W$.",
-   "origin": "Written for this definition",
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $W$ be a process, $t\\ge0$, $n\\in\\mathbb N$, and let $a_0,a_1,\\dots$ be random coefficients. Put $t_k=kt/2^n$. Define a running total by $G_0=0$ and\n$$G_{k+1}=G_k+a_k\\,(W_{t_{k+1}}-W_{t_k}),\\qquad 0\\le k<2^n.$$\nThe **left-point dyadic stochastic sum** is the final total $G_{2^n}$: what you have gained at time $t$ if you hold $a_k$ units of $W$ from time $t_k$ to time $t_{k+1}$.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   }
  ],
  "EthierKurtz_itoStepValue": [
   {
    "angle": "formal",
+   "author": "Claude Sonnet",
    "text": "For $t\\ge0$, $n\\in\\mathbb N$, random coefficients $a_k(\\omega)$ and a real time $u$, `itoStepValue` is\n$$\\sum_{k=0}^{2^n-1} a_k(\\omega)\\,\\mathbf 1\\Big\\{\\tfrac{kt}{2^n}<u\\le\\tfrac{(k+1)t}{2^n}\\Big\\}.$$\nSo it is a step function of $u$ taking the value $a_k(\\omega)$ on the half-open interval $\\big(\\tfrac{kt}{2^n},\\tfrac{(k+1)t}{2^n}\\big]$, which is open on the left and closed on the right. These $2^n$ intervals partition $(0,t]$. The value is $0$ for $u\\le 0$ (including $u=0$) and for $u>t$; if $t=0$ it is $0$ everywhere. The definition places no measurability or boundedness assumptions on $a_k$.",
-   "origin": "Written for this definition",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
    "angle": "intuition",
-   "text": "This is the \"simple integrand\" that gets plugged into a stochastic integral: a strategy that changes its value only at $2^n$ equally spaced times in $[0,t]$ and stays constant in between. On the $k$-th stretch it holds the random value $a_k(\\omega)$, and outside $(0,t]$ it is switched off.\n\nPrecisely, `itoStepValue` equals $a_k(\\omega)$ when $\\tfrac{kt}{2^n}<u\\le\\tfrac{(k+1)t}{2^n}$ for $k=0,\\dots,2^n-1$, and $0$ otherwise. Each stretch is open at its left end and closed at its right end, so the stretches do not overlap and exactly one applies for each $u\\in(0,t]$. The value $a_k$ is attached to the left end of its stretch, which is where one would require it to be known in advance for a predictable strategy. That requirement is not part of this definition.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "This is the \"simple integrand\" that gets plugged into a stochastic integral: a strategy that is constant on each of $2^n$ equal stretches of $(0,t]$ and can change its value only at the points $kt/2^n$, $0\\le k\\le2^n$, that separate them. On the $k$-th stretch it holds the random value $a_k(\\omega)$, and outside $(0,t]$ it is switched off.\n\nPrecisely, `itoStepValue` equals $a_k(\\omega)$ when $\\tfrac{kt}{2^n}<u\\le\\tfrac{(k+1)t}{2^n}$ for $k=0,\\dots,2^n-1$, and $0$ otherwise. Each stretch is open at its left end and closed at its right end, so the stretches do not overlap and exactly one applies for each $u\\in(0,t]$. The value $a_k$ is attached to the left end of its stretch, which is where one would require it to be known in advance for a predictable strategy. That requirement is not part of this definition.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
-   "angle": "example",
-   "text": "Take $t=2$, $n=2$. Then there are $4$ pieces of length $\\tfrac12$:\n$(0,\\tfrac12],\\ (\\tfrac12,1],\\ (1,\\tfrac32],\\ (\\tfrac32,2]$, with values $a_0,a_1,a_2,a_3$. So at $u=0.5$ the value is $a_0(\\omega)$ (right endpoint included), at $u=0.5001$ it is $a_1(\\omega)$, and at $u=0$ or $u=2.5$ it is $0$.\n\nIn general, `itoStepValue` at $u$ is\n$$\\sum_{k=0}^{2^n-1} a_k(\\omega)\\,\\mathbf 1\\Big\\{\\tfrac{kt}{2^n}<u\\le\\tfrac{(k+1)t}{2^n}\\Big\\},$$\na step function equal to $a_k(\\omega)$ on the $k$-th interval of the uniform $2^n$-piece partition of $(0,t]$ and $0$ elsewhere. No hypotheses on the $a_k$ are built into it.",
-   "origin": "Written for this definition",
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $t>0$, $n\\in\\mathbb N$, and let $a_0,a_1,\\dots$ be random coefficients. The **dyadic step integrand** is the function of time\n$$u\\;\\longmapsto\\;\\begin{cases}a_k,\\quad k=\\lceil 2^n u/t\\rceil-1, & 0<u\\le t,\\\\ 0, & \\text{otherwise.}\\end{cases}$$\nSo the index $k$ is found by rescaling $(0,t]$ to $(0,2^n]$ and rounding up. Equivalently, it is the left-continuous function on $(0,t]$ that can jump only at the times $kt/2^n$ and equals $a_k$ just after time $kt/2^n$. For $t=0$ it is identically $0$.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   }
  ],
  "EthierKurtz_HasBrownianItoIntegral": [
   {
    "angle": "formal",
-   "text": "`HasBrownianItoIntegral` is a statement about a measure $P$, a family of $\\sigma$-algebras $(\\mathcal F_s)_{s\\ge0}$ and processes $W,H,J$. It says two things.\n\n(1) For every $t$ and every $\\omega$, $u\\mapsto H(u,\\omega)^2$ is Lebesgue integrable on $[0,t]$.\n\n(2) For every $t\\ge0$ there are coefficients $a_{n,k}$ ($n\\in\\mathbb N$, $0\\le k<2^n$) such that: each $a_{n,k}$ is $\\mathcal F_{kt/2^n}$-measurable; for each $n$ the $a_{n,k}$ are bounded by one constant $C_n$ over all $k,\\omega$; the squared error $\\int_0^t(\\text{step}_n-H)^2\\,du\\to0$ in $P$-measure as $n\\to\\infty$, where $\\text{step}_n$ equals $a_{n,k}$ on $(kt/2^n,(k+1)t/2^n]$; and the sums $\\sum_k a_{n,k}(W_{(k+1)t/2^n}-W_{kt/2^n})\\to J(t)$ in $P$-measure.\n\nThe Lean does not itself assume $W$ is a Brownian motion.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "`HasBrownianItoIntegral` is a statement about a measure $P$, a family of $\\sigma$-algebras $(\\mathcal F_s)_{s\\ge0}$ and processes $W,H,J$. It says two things.\n\n(1) For every $t$ and every $\\omega$, $u\\mapsto H(u,\\omega)^2$ is Lebesgue integrable on $[0,t]$.\n\n(2) For every $t\\ge0$ there are coefficients $a_{n,k}$ ($n\\in\\mathbb N$, $0\\le k<2^n$) such that: each $a_{n,k}$ is $\\mathcal F_{kt/2^n}$-measurable; for each $n$ the $a_{n,k}$ are bounded by one constant $C_n$ over all $k,\\omega$; the squared error $\\int_0^t(\\text{step}_n-H)^2\\,du\\to0$ in $P$-measure as $n\\to\\infty$, where $\\text{step}_n$ equals $a_{n,k}$ on $(kt/2^n,(k+1)t/2^n]$; and the sums $\\sum_k a_{n,k}(W_{(k+1)t/2^n}-W_{kt/2^n})\\to J(t)$ in $P$-measure.\n\n$W$ is not assumed to be a Brownian motion.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
    "angle": "intuition",
-   "text": "This says \"$J$ is the Itô integral $\\int_0^t H\\,dW$\" without assuming any integration theory. The meaning is operational: $J(t)$ is whatever you get by approximating $H$ with simple strategies and summing up gains.\n\nFor each time $t$, find strategies that change value only at the $2^n$ dyadic times $kt/2^n$, holding a bounded value $a_{n,k}$ that is known at time $kt/2^n$ (measurable with respect to $\\mathcal F_{kt/2^n}$). Two things must happen as $n\\to\\infty$. First, the strategy approaches $H$ in the sense that $\\int_0^t(\\text{step}_n-H)^2du\\to0$ in probability. Second, the left-endpoint sums $\\sum_k a_{n,k}(W_{(k+1)t/2^n}-W_{kt/2^n})$ converge in probability to $J(t)$.\n\nA side condition requires $H(\\cdot,\\omega)^2$ to be integrable on every $[0,t]$, for every $\\omega$. The Lean states nothing about $W$ being Brownian.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "This says \"$J$ is the Itô integral $\\int_0^t H\\,dW$\" without assuming any integration theory. The meaning is operational: $J(t)$ is whatever you get by approximating $H$ with simple strategies and summing up gains.\n\nFor each time $t$, find strategies that change value only at the $2^n$ dyadic times $kt/2^n$, holding a bounded value $a_{n,k}$ that is known at time $kt/2^n$ (measurable with respect to $\\mathcal F_{kt/2^n}$). Two things must happen as $n\\to\\infty$. First, the strategy approaches $H$ in the sense that $\\int_0^t(\\text{step}_n-H)^2du\\to0$ in probability. Second, the left-endpoint sums $\\sum_k a_{n,k}(W_{(k+1)t/2^n}-W_{kt/2^n})$ converge in probability to $J(t)$.\n\nA side condition requires $H(\\cdot,\\omega)^2$ to be integrable on every $[0,t]$, for every $\\omega$. $W$ is not assumed to be Brownian.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
-   "angle": "example",
-   "text": "Take $H\\equiv1$ and $t=1$. Use $a_{n,k}=1$ for all $n,k$: these are bounded, and trivially measurable at each time. The step function is $1$ on $(0,1]$, so $\\int_0^1(\\text{step}_n-1)^2du=0$ for every $n$ (and $H^2=1$ is integrable). The sums telescope:\n$$\\sum_{k<2^n}(W_{(k+1)/2^n}-W_{k/2^n})=W_1-W_0.$$\nSo `HasBrownianItoIntegral` holds with $J(1)=W_1-W_0$ (up to a null set).\n\nIn general, the statement is: $H(\\cdot,\\omega)^2$ is integrable on each $[0,t]$, and for each $t$ there are bounded coefficients $a_{n,k}$, $\\mathcal F_{kt/2^n}$-measurable, whose dyadic step functions converge to $H$ in integrated squared error in probability and whose sums $\\sum_k a_{n,k}(W_{(k+1)t/2^n}-W_{kt/2^n})$ converge in probability to $J(t)$.",
-   "origin": "Written for this definition",
+   "angle": "steps",
+   "author": "Claude Opus",
+   "text": "Let $P$ be a measure (usually a probability measure) on the space of outcomes, $W$, $H$ and $J$ real processes indexed by times $s\\ge0$, and $(\\mathcal F_s)_{s\\ge0}$ a family of $\\sigma$-algebras. We say what it means for $J$ to be the **Itô integral of $H$ against $W$**.\n\n1. **Integrability.** For every outcome and every $t\\ge0$, the function $u\\mapsto H_u^2$ is integrable on $[0,t]$.\n2. **Step approximations.** Fix $t$ and cut $[0,t]$ at the times $t_k=kt/2^n$. A level-$n$ approximation is $H^{(n)}_u=a_{n,k}$ for $t_k<u\\le t_{k+1}$, where each $a_{n,k}$ is $\\mathcal F_{t_k}$-measurable and, for each $n$, the $a_{n,k}$ are bounded by a constant.\n3. **Their integrals.** The integral of $H^{(n)}$ is the finite sum $J^{(n)}=\\sum_{k<2^n}a_{n,k}\\,(W_{t_{k+1}}-W_{t_k})$.\n4. **The limit.** For every $t\\ge0$ such approximations can be chosen with $\\int_0^t(H^{(n)}_u-H_u)^2\\,du\\to0$ and $J^{(n)}\\to J_t$, both in $P$-measure (that is, in probability when $P$ is a probability measure), as $n\\to\\infty$.\n\n$W$ is not required to be a Brownian motion.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   }
  ],
  "MahlerConjecture": [
   {
    "angle": "formal",
-   "text": "For a finite index type $I$ and a set $K\\subseteq\\mathbb R^I$ (functions $I\\to\\mathbb R$), `coordinatePolar` is\n$$K^\\circ=\\Big\\{p\\in\\mathbb R^I:\\ \\sum_{i\\in I}p_i v_i\\le 1\\ \\text{ for all } v\\in K\\Big\\}.$$\nThis is the polar set of $K$ for the standard coordinate dot product. No assumption is made on $K$: it need not be convex, symmetric, bounded or measurable, and it may be empty (then $K^\\circ=\\mathbb R^I$). Despite the name `MahlerConjecture`, the block defines only this polar set. It states no volume product and no conjecture.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "For a finite index type $I$ and a set $K\\subseteq\\mathbb R^I$ (functions $I\\to\\mathbb R$), `coordinatePolar` is\n$$K^\\circ=\\Big\\{p\\in\\mathbb R^I:\\ \\sum_{i\\in I}p_i v_i\\le 1\\ \\text{ for all } v\\in K\\Big\\}.$$\nThis is the polar set of $K$ for the standard coordinate dot product. No assumption is made on $K$: it need not be convex, symmetric, bounded or measurable, and it may be empty (then $K^\\circ=\\mathbb R^I$).",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
    "angle": "intuition",
-   "text": "The polar set records every linear \"measurement\" that stays small on $K$. Each vector $p$ acts as a measuring stick $v\\mapsto\\sum_i p_iv_i$, and $p$ belongs to the polar if that stick never reads more than $1$ on any point of $K$. Big sets $K$ give small polars, since more points impose more constraints, and a tiny set gives a huge polar.\n\nPrecisely, for a finite index type $I$ and $K\\subseteq(I\\to\\mathbb R)$, `coordinatePolar` is $\\{p:\\ \\sum_i p_iv_i\\le1\\ \\text{for all}\\ v\\in K\\}$. The condition is one-sided ($\\le1$, with no absolute value), and nothing is assumed about $K$. The file is titled `MahlerConjecture` and sits in a namespace for the symmetric Mahler problem, but it defines only this polar set and states no conjecture.",
-   "origin": "Written for this definition",
+   "author": "Claude Sonnet",
+   "text": "The polar set records every linear \"measurement\" that stays small on $K$. Each vector $p$ acts as a measuring stick $v\\mapsto\\sum_i p_iv_i$, and $p$ belongs to the polar if that stick never reads more than $1$ on any point of $K$. Big sets $K$ give small polars, since more points impose more constraints, and a tiny set gives a huge polar.\n\nPrecisely, for a finite index type $I$ and $K\\subseteq(I\\to\\mathbb R)$, `coordinatePolar` is $\\{p:\\ \\sum_i p_iv_i\\le1\\ \\text{for all}\\ v\\in K\\}$. The condition is one-sided ($\\le1$, with no absolute value), and nothing is assumed about $K$.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   },
   {
-   "angle": "example",
-   "text": "Take $I=\\{1,2\\}$, so vectors are points in $\\mathbb R^2$, and $K=\\{(1,0),(0,2)\\}$. A vector $p=(p_1,p_2)$ is in the polar when $p_1\\le1$ (from $v=(1,0)$) and $2p_2\\le1$ (from $v=(0,2)$). So the polar is $\\{p_1\\le1,\\ p_2\\le\\tfrac12\\}$, an unbounded quadrant. If $K=\\{(1,0),(-1,0)\\}$, the polar is $\\{|p_1|\\le1\\}$, a vertical strip.\n\nIn general, for finite $I$ and any $K\\subseteq\\mathbb R^I$, `coordinatePolar` is $\\{p:\\ \\sum_{i}p_iv_i\\le1\\ \\text{for every}\\ v\\in K\\}$. There is no absolute value, and no convexity, symmetry or boundedness assumption on $K$. For $K=\\varnothing$ the polar is all of $\\mathbb R^I$. No Mahler conjecture is stated.",
-   "origin": "Written for this definition",
+   "angle": "equivalent",
+   "author": "Claude Opus",
+   "text": "Let $I$ be a finite index set and $K\\subseteq\\mathbb R^I$. Each vector $v$ determines the set\n$$H_v=\\{p\\in\\mathbb R^I:\\ p\\cdot v\\le1\\},$$\nwhich is a closed half-space containing the origin (or all of $\\mathbb R^I$ when $v=0$). The **polar set** of $K$ is the intersection of these sets over all points of $K$:\n$$K^\\circ=\\bigcap_{v\\in K}H_v.$$\nIn particular $K^\\circ$ is always closed, convex and contains $0$, whatever $K$ is.",
    "check": "ok",
-   "issue": ""
+   "origin": "Written for this definition"
   }
  ]
 }
